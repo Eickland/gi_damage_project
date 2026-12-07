@@ -306,7 +306,7 @@ MITYA_COMBO_DICT = {
                 occ(1, ON),
             ]),
             stellar_conduct(IMPLOSION_NAME, "em", IMPLOSION_EM, "electro", [
-                occ(10, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
+                occ(10, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL, INST, SUCROSE_PASSIVE, VV_ELECTRO),
                 occ(2, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED),
             ], kind="charged"),
             elemental("Взрыв стихии (АТК)", "atk", DD_BURST_ATK_MV, "electro", "burst", [
@@ -318,22 +318,22 @@ MITYA_COMBO_DICT = {
         ),
         constellation_patches={
             1: {IMPLOSION_NAME: lambda s: replace(s, occurrences=[
-                occ(11, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED),
+                occ(11, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED, INST, SUCROSE_PASSIVE, VV_ELECTRO),
                 occ(2, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
             ])},
             5: {IMPLOSION_NAME: lambda s: replace(s, mv=C5_IMPLOSION_EM)},
             6: {IMPLOSION_NAME: lambda s: replace(s, occurrences=[
-                occ(11, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
+                occ(11, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL, INST, SUCROSE_PASSIVE, VV_ELECTRO),
                 occ(2, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED),
                 occ(14 * C6_HIT_FACTOR - 13, ON, NOBLE,SEVEN_SACRED),
             ])},
         },
         constellation_sources=_c4_dd(ON, OFFENSIVE_DIRECTIVE, SEVEN_SACRED, CATS_TAIL),
     ),
-    # ДД: Одетта EE / Валера E CA Q / Сахароза EdQ / Митя hE CA Q CA /
-    #     Сахароза Ed / Митя CA — все удары Мити под баффами Сахарозы
-    #     (A1 +50 МС, A4 +20% её МС, «Тайные истории драконоборцев» +48% АТК)
-    #     и Изумрудной тенью (электро).
+    # ДД: Одетта EE / Валера E CA Q / Сахароза EdQ / Митя hE CA Q /
+    #     Сахароза Ed / Митя CA CA — все удары Мити под обновлёнными баффами
+    #     Сахарозы (A1 +50 МС, A4 +20% её МС, «Тайные истории драконоборцев»
+    #     +48% АТК) и Изумрудной тенью (электро).
     "dd_overload_sucrose": with_rotation(
         MITYA_DD_KIT,
         sources=(
@@ -341,8 +341,7 @@ MITYA_COMBO_DICT = {
                 occ(1, ON, NOBLE, INST, SUCROSE_PASSIVE, VV_ELECTRO, TTDS_FULL, TTDS_HALF),
             ]),
             stellar_conduct(IMPLOSION_NAME, "em", IMPLOSION_EM, "electro", [
-                occ(10, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
-                occ(2, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED),
+                occ(12, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
             ], kind="charged"),
             elemental("Взрыв стихии (АТК)", "atk", DD_BURST_ATK_MV, "electro", "burst", [
                 occ(1, ON, NOBLE, INST, SUCROSE_PASSIVE, VV_ELECTRO, TTDS_FULL, TTDS_HALF),
@@ -353,14 +352,12 @@ MITYA_COMBO_DICT = {
         ),
         constellation_patches={
             1: {IMPLOSION_NAME: lambda s: replace(s, occurrences=[
-                occ(11, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
-                occ(2, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED),
+                occ(13, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
             ])},
             5: {IMPLOSION_NAME: lambda s: replace(s, mv=C5_IMPLOSION_EM)},
             6: {IMPLOSION_NAME: lambda s: replace(s, occurrences=[
-                occ(11, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
-                occ(2, ON, OFFENSIVE_DIRECTIVE,SEVEN_SACRED),
-                occ(14 * C6_HIT_FACTOR - 13, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO,SEVEN_SACRED),
+                occ(13, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
+                occ(14 * C6_HIT_FACTOR - 13, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO,SEVEN_SACRED,CATS_TAIL),
             ])},
         },
         constellation_sources=_c4_dd(ON, INST, SUCROSE_PASSIVE, VV_ELECTRO,

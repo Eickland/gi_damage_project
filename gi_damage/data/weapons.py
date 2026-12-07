@@ -395,22 +395,27 @@ BOUGH = Weapon(
         1: {
             S.ATK_PCT: 0.06*3,
             S.SSW_BONUS: 0.08*3,
+            S.SC_BONUS: 0.08*3,
         },
         2: {
             S.ATK_PCT: 0.075*3,
             S.SSW_BONUS: 0.1*3,
+            S.SC_BONUS: 0.1*3,
         },
         3: {
             S.ATK_PCT: 0.09*3,
             S.SSW_BONUS: 0.12*3,
+            S.SC_BONUS: 0.12*3,
         },
         4: {
             S.ATK_PCT: 0.105*3,
             S.SSW_BONUS: 0.14*3,
+            S.SC_BONUS: 0.14*3,
         },
         5: {
             S.ATK_PCT: 0.12*3,
             S.SSW_BONUS: 0.16*3,
+            S.SC_BONUS: 0.16*3,
         },
     },
     note="Оружие из баннера",

@@ -27,7 +27,7 @@ from ...data.artifacts import *
 from ...data.artifacts_presets import *
 from ...data.tags import *
 from ...data.characters.danika import C2_ACTIVE_STACKS, C2_OTHER_STACKS, tag_stellar_conduct_hits
-from ...data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME, DD_TIME_SHORT
+from ...data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME_15, DD_TIME_SHORT
 from ...data.characters.danika import DANIKA_COMBO_DICT
 from ...data.characters.yae import YAE_COMBO_DICT
 from ...data.characters.odette import (odette_burst_buffs, ODETTE_BURST_TIME,
@@ -40,10 +40,10 @@ TEAM_BUFFS = (
 )
 
 #: Время каждого персонажа в ротации (секунды)
-TIMES = {"Анастасия": DD_TIME_SHORT, "Даника": 3.25, "Яэ Мико": 2.4, "Одетта": 2.4}
+TIMES = {"Анастасия": DD_TIME_15, "Даника": 3.25, "Яэ Мико": 2.4, "Одетта": 2.4}
 
-ROTATION = "Одетта EE/Яэ EEE/Даника EQ/Анастасия hEQ (N5 sE)×3"
-ROTATION_SHORT = ROTATION.replace("hEQ (N5 sE)×3", "hEQ N5sE N5sE sE")
+ROTATION = "Одетта EE/Яэ EEE/Даника EQ/Анастасия hE N3 Q N5 N5 N3sE N3sE N3sE"
+ROTATION_SHORT = "Одетта EE/Яэ EEE/Даника EQ/Анастасия hEQ N5sE N5sE sE"
 
 MAIN_ATK = {S.ATK_PCT: 0.466 * 2, S.CRIT_VALUE: 0.622}       # АТК/АТК/крит
 MAIN_EM = {S.BASE_EM: 187.0 * 2, S.CRIT_VALUE: 0.622}        # МС/МС/крит
@@ -51,7 +51,7 @@ FULL_ATK = {S.ATK_PCT: 0.466 * 3}                            # АТК/АТК/А�
 
 
 #: Комбо с +1 стаком Polestar (Requiem Анастасии): полное и короткое
-ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc"]
+ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_15"]
 ANASTASIA_SHORT = ANASTASIA_COMBO_DICT["dd_sc_short"]
 DANIKA = DANIKA_COMBO_DICT["support_eq"]
 YAE = YAE_COMBO_DICT["yae_sc_long_combo"]   # ротация > 21 с — длинное комбо
@@ -68,7 +68,7 @@ def _c2(build: Build, hits: int) -> Build:
 
 
 def anastasia_build(constellation: int = 0, weapon=ARTEMISIA, artifacts=(STELLAR_SET,),
-                    main_stats=MAIN_ATK, danika_c2_hits: int = 0, short: bool = True,
+                    main_stats=MAIN_ATK, danika_c2_hits: int = 0, short: bool = False,
                     extra_buffs: Sequence[Buff] = ()) -> Build:
     """short=True — короткое комбо hEQ N5sE N5sE sE (13.2 с)."""
     return _c2(Build(
@@ -129,7 +129,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT, artifacts=(HEART_O
 
 
 def make_team(name: str, anastasia_c: int = 0, anastasia_weapon=ARTEMISIA,
-              anastasia_artifacts=(DISENCHANTMENT,), short: bool = True,
+              anastasia_artifacts=(DISENCHANTMENT,), short: bool = False,
               danika_c: int = 0, danika_weapon=ATONEMENT, danika_artifacts=(MILLELITH,),
               yae_c: int = 1, yae_weapon=ECHOES.at(5), yae_artifacts=(DISENCHANTMENT,),
               odette_c: int = 0, odette_weapon=SILVER_LIGHT, odette_artifacts=(HEART_OF_FORGE,)) -> Team:

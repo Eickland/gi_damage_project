@@ -111,8 +111,8 @@ YAE_COMBO_DICT = {
                       ], extra_tags=(SESSHOU_SAKURA,)),
             stellar_conduct("Усиленная молния — звёздный проводник", "atk",
                             ENHANCED_SC_ATK, "electro", [
-                              occ(4, OFF, NOBLE, ELEGY,DECODING,SEVEN_SACRED),
-                              occ(3, OFF),
+                              occ(4, OFF, NOBLE, ELEGY,DECODING,SEVEN_SACRED,FROSTGLOW),
+                              occ(3, OFF,INST),
                             ], kind="skill"),
             stellar_conduct("A1: доп. молния — звёздный проводник", "atk",
                             A1_SC_ATK, "electro", [
@@ -133,8 +133,8 @@ YAE_COMBO_DICT = {
                       ], extra_tags=(SESSHOU_SAKURA,)),
             stellar_conduct("Усиленная молния — звёздный проводник", "atk",
                             ENHANCED_SC_ATK, "electro", [
-                              occ(4, OFF, NOBLE, ELEGY,SEVEN_SACRED),
-                              occ(2, OFF),
+                              occ(4, OFF, NOBLE, ELEGY,SEVEN_SACRED,FROSTGLOW),
+                              occ(2, OFF,INST),
                             ], kind="skill"),
             stellar_conduct("A1: доп. молния — звёздный проводник", "atk",
                             A1_SC_ATK, "electro", [
@@ -155,8 +155,52 @@ YAE_COMBO_DICT = {
                       ], extra_tags=(SESSHOU_SAKURA,)),
             stellar_conduct("Усиленная молния — звёздный проводник", "atk",
                             ENHANCED_SC_ATK, "electro", [
-                              occ(4, OFF, NOBLE, ELEGY,SEVEN_SACRED),
+                              occ(4, OFF, NOBLE, ELEGY,SEVEN_SACRED,INST,FROSTGLOW),
                               occ(1, OFF),
+                            ], kind="skill"),
+            stellar_conduct("A1: доп. молния — звёздный проводник", "atk",
+                            A1_SC_ATK, "electro", [
+                              occ(3, ON, NOBLE),
+                            ], kind="skill"),
+        ),
+    ),
+    "yae_sc_long_combo_mitya": with_rotation(
+        YAE_KIT,
+        sources=(
+            elemental("Сесшо Сакура — молния", "atk", SAKURA_MV[SAKURA_LEVEL_C0],
+                      "electro", "skill", [
+                        occ(15, OFF, NOBLE, ELEGY),
+                      ], extra_tags=(SESSHOU_SAKURA,)),
+            elemental("Сесшо Сакура — усиленная молния", "atk",
+                      SAKURA_MV[SAKURA_LEVEL_C0] + ENHANCED_ATK, "electro", "skill", [
+                        occ(7, OFF, NOBLE, ELEGY),
+                      ], extra_tags=(SESSHOU_SAKURA,)),
+            stellar_conduct("Усиленная молния — звёздный проводник", "atk",
+                            ENHANCED_SC_ATK, "electro", [
+                              occ(4, OFF, NOBLE, ELEGY,DECODING,SEVEN_SACRED, VV_ELECTRO),
+                              occ(3, OFF,INST),
+                            ], kind="skill"),
+            stellar_conduct("A1: доп. молния — звёздный проводник", "atk",
+                            A1_SC_ATK, "electro", [
+                              occ(3, ON, NOBLE,DECODING,SEVEN_SACRED),
+                            ], kind="skill"),
+        ),
+    ),
+    "yae_sc_short_combo_mitya": with_rotation(
+        YAE_KIT,
+        sources=(
+            elemental("Сесшо Сакура — молния", "atk", SAKURA_MV[SAKURA_LEVEL_C0],
+                      "electro", "skill", [
+                        occ(12, OFF, NOBLE, ELEGY),
+                      ], extra_tags=(SESSHOU_SAKURA,)),
+            elemental("Сесшо Сакура — усиленная молния", "atk",
+                      SAKURA_MV[SAKURA_LEVEL_C0] + ENHANCED_ATK, "electro", "skill", [
+                        occ(6, OFF, NOBLE, ELEGY),
+                      ], extra_tags=(SESSHOU_SAKURA,)),
+            stellar_conduct("Усиленная молния — звёздный проводник", "atk",
+                            ENHANCED_SC_ATK, "electro", [
+                              occ(4, OFF, NOBLE, ELEGY,SEVEN_SACRED, VV_ELECTRO),
+                              occ(2, OFF,INST),
                             ], kind="skill"),
             stellar_conduct("A1: доп. молния — звёздный проводник", "atk",
                             A1_SC_ATK, "electro", [

@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import html
 import importlib
+import json
 import sys
 from pathlib import Path
 
@@ -36,6 +37,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gi_damage.data.baseline import baseline_team
 from gi_damage.visual import IconStore
 from gi_damage.visual.cards import CSS, SCROLL_JS, fmt, render_card
+from gi_damage.visual.filters import FILTER_CSS, FILTER_HTML, FILTER_JS
+
+
+class SharedIconStore(IconStore):
+    """Иконки по номеру: <img data-i="N">, сами картинки — один раз в конце."""
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.uris: list[str] = []
+        self.index: dict[str, int] = {}
+
+    def img(self, kind: str, name: str, css_class: str = "") -> str:
+        uri = self.data_uri(kind, name)
+        if not uri:
+            return super().img(kind, name, css_class)
+        if uri not in self.index:
+            self.index[uri] = len(self.uris)
+            self.uris.append(uri)
+        title = html.escape(name, quote=True)
+        return (f'<img class="{css_class}" data-i="{self.index[uri]}" '
+                f'alt="{title}" title="{title}">')
+
+    def script(self) -> str:
+        return ("<script>const ICONS=" + json.dumps(self.uris) + ";"
+                "document.querySelectorAll('img[data-i]').forEach(e=>{e.src=ICONS[+e.dataset.i];});"
+                "</script>")
+
 
 #: (заголовок раздела, [папки в gi_damage/teams]).
 #: «папка:функция» — взять отряды не из all_teams(), а из этой функции
@@ -102,6 +130,83 @@ GROUPS = (
         "sandrone_dd_anastasia_mitya_sucrose",
         "sandrone_dd_anastasia_danika_vodya",
         "sandrone_dd_anastasia_danika_sucrose",
+        "sandrone_dd_odette_qiqi_yae",
+        "sandrone_dd_odette_diona_yae",
+        "sandrone_dd_odette_yae_vodya",
+        "sandrone_dd_odette_yae_sucrose",
+        "sandrone_dd_qiqi_diona_yae",
+        "sandrone_dd_qiqi_anastasia_yae",
+        "sandrone_dd_qiqi_alyosha_yae",
+        "sandrone_dd_qiqi_mitya_yae",
+        "sandrone_dd_qiqi_danika_yae",
+        "sandrone_dd_qiqi_yae_vodya",
+        "sandrone_dd_qiqi_yae_sucrose",
+        "sandrone_dd_diona_anastasia_yae",
+        "sandrone_dd_diona_alyosha_yae",
+        "sandrone_dd_diona_mitya_yae",
+        "sandrone_dd_diona_danika_yae",
+        "sandrone_dd_diona_yae_vodya",
+        "sandrone_dd_diona_yae_sucrose",
+        "sandrone_dd_anastasia_alyosha_yae",
+        "sandrone_dd_anastasia_mitya_yae",
+        "sandrone_dd_anastasia_yae_vodya",
+        "sandrone_dd_anastasia_yae_sucrose",
+        "sandrone_custom_tidal_odette_alyosha_diona",
+        "sandrone_custom_tidal_odette_alyosha_anastasia",
+    ]),
+    ("Даника (ДД)", [
+        "danika_dd_odette_anastasia_mitya",
+        "danika_dd_odette_anastasia_yae",
+        "danika_dd_odette_anastasia_alyosha",
+        "danika_dd_odette_anastasia_valera",
+        "danika_dd_odette_qiqi_mitya",
+        "danika_dd_odette_qiqi_yae",
+        "danika_dd_odette_qiqi_alyosha",
+        "danika_dd_odette_qiqi_valera",
+        "danika_dd_odette_diona_mitya",
+        "danika_dd_odette_diona_yae",
+        "danika_dd_odette_diona_alyosha",
+        "danika_dd_odette_diona_valera",
+        "danika_dd_odette_mitya_yae",
+        "danika_dd_odette_mitya_alyosha",
+        "danika_dd_odette_mitya_valera",
+        "danika_dd_odette_yae_alyosha",
+        "danika_dd_odette_yae_valera",
+        "danika_dd_odette_alyosha_valera",
+        "danika_dd_anastasia_qiqi_mitya",
+        "danika_dd_anastasia_qiqi_yae",
+        "danika_dd_anastasia_qiqi_alyosha",
+        "danika_dd_anastasia_qiqi_valera",
+        "danika_dd_anastasia_diona_mitya",
+        "danika_dd_anastasia_diona_yae",
+        "danika_dd_anastasia_diona_alyosha",
+        "danika_dd_anastasia_diona_valera",
+        "danika_dd_anastasia_mitya_yae",
+        "danika_dd_anastasia_mitya_alyosha",
+        "danika_dd_anastasia_mitya_valera",
+        "danika_dd_anastasia_yae_alyosha",
+        "danika_dd_anastasia_yae_valera",
+        "danika_dd_anastasia_alyosha_valera",
+        "danika_dd_qiqi_diona_mitya",
+        "danika_dd_qiqi_diona_yae",
+        "danika_dd_qiqi_diona_alyosha",
+        "danika_dd_qiqi_diona_valera",
+        "danika_dd_qiqi_mitya_yae",
+        "danika_dd_qiqi_mitya_alyosha",
+        "danika_dd_qiqi_mitya_valera",
+        "danika_dd_qiqi_yae_alyosha",
+        "danika_dd_qiqi_yae_valera",
+        "danika_dd_qiqi_alyosha_valera",
+        "danika_dd_diona_mitya_yae",
+        "danika_dd_diona_mitya_alyosha",
+        "danika_dd_diona_mitya_valera",
+        "danika_dd_diona_yae_alyosha",
+        "danika_dd_diona_yae_valera",
+        "danika_dd_diona_alyosha_valera",
+        "danika_dd_mitya_yae_alyosha",
+        "danika_dd_mitya_yae_valera",
+        "danika_dd_mitya_alyosha_valera",
+        "danika_dd_yae_alyosha_valera",
     ]),
     ("Сайно", [
         "cyno_danika_yae_odette",
@@ -112,6 +217,68 @@ GROUPS = (
         "cyno_odette_yae_diona",
         "cyno_yae_odette_valera",
         "cyno_yae_mitya_odette",
+        "cyno_dd_odette_anastasia_mitya",
+        "cyno_dd_odette_anastasia_yae",
+        "cyno_dd_odette_anastasia_alyosha",
+        "cyno_dd_odette_anastasia_valera",
+        "cyno_dd_odette_qiqi_mitya",
+        "cyno_dd_odette_qiqi_danika",
+        "cyno_dd_odette_qiqi_yae",
+        "cyno_dd_odette_qiqi_alyosha",
+        "cyno_dd_odette_qiqi_valera",
+        "cyno_dd_odette_diona_mitya",
+        "cyno_dd_odette_diona_danika",
+        "cyno_dd_odette_diona_valera",
+        "cyno_dd_odette_mitya_danika",
+        "cyno_dd_odette_mitya_alyosha",
+        "cyno_dd_odette_mitya_valera",
+        "cyno_dd_odette_danika_alyosha",
+        "cyno_dd_odette_danika_valera",
+        "cyno_dd_odette_alyosha_valera",
+        "cyno_dd_anastasia_qiqi_mitya",
+        "cyno_dd_anastasia_qiqi_danika",
+        "cyno_dd_anastasia_qiqi_yae",
+        "cyno_dd_anastasia_qiqi_alyosha",
+        "cyno_dd_anastasia_qiqi_valera",
+        "cyno_dd_anastasia_diona_mitya",
+        "cyno_dd_anastasia_diona_danika",
+        "cyno_dd_anastasia_diona_yae",
+        "cyno_dd_anastasia_diona_alyosha",
+        "cyno_dd_anastasia_diona_valera",
+        "cyno_dd_anastasia_mitya_danika",
+        "cyno_dd_anastasia_mitya_yae",
+        "cyno_dd_anastasia_mitya_alyosha",
+        "cyno_dd_anastasia_mitya_valera",
+        "cyno_dd_anastasia_danika_alyosha",
+        "cyno_dd_anastasia_danika_valera",
+        "cyno_dd_anastasia_yae_alyosha",
+        "cyno_dd_anastasia_yae_valera",
+        "cyno_dd_anastasia_alyosha_valera",
+        "cyno_dd_qiqi_diona_mitya",
+        "cyno_dd_qiqi_diona_danika",
+        "cyno_dd_qiqi_diona_yae",
+        "cyno_dd_qiqi_diona_alyosha",
+        "cyno_dd_qiqi_diona_valera",
+        "cyno_dd_qiqi_mitya_danika",
+        "cyno_dd_qiqi_mitya_yae",
+        "cyno_dd_qiqi_mitya_alyosha",
+        "cyno_dd_qiqi_mitya_valera",
+        "cyno_dd_qiqi_danika_yae",
+        "cyno_dd_qiqi_danika_alyosha",
+        "cyno_dd_qiqi_danika_valera",
+        "cyno_dd_qiqi_yae_alyosha",
+        "cyno_dd_qiqi_yae_valera",
+        "cyno_dd_qiqi_alyosha_valera",
+        "cyno_dd_diona_mitya_danika",
+        "cyno_dd_diona_mitya_yae",
+        "cyno_dd_diona_mitya_alyosha",
+        "cyno_dd_diona_mitya_valera",
+        "cyno_dd_diona_danika_yae",
+        "cyno_dd_diona_danika_alyosha",
+        "cyno_dd_diona_danika_valera",
+        "cyno_dd_diona_yae_alyosha",
+        "cyno_dd_diona_yae_valera",
+        "cyno_dd_diona_alyosha_valera",
     ]),
     ("Митя (ДД)", [
         "mitya_danika_yae_odette",
@@ -122,6 +289,13 @@ GROUPS = (
         "mitya_odette_anastasia_valera",
         "mitya_odette_danika_valera",
         "mitya_anastasia_yae_valera",
+        "mitya_dd_odette_danika_sucrose",
+        "mitya_dd_odette_yae_sucrose",
+        "mitya_dd_anastasia_danika_yae",
+        "mitya_dd_anastasia_danika_valera",
+        "mitya_dd_anastasia_danika_sucrose",
+        "mitya_dd_anastasia_yae_sucrose",
+        "mitya_dd_anastasia_valera_sucrose",
     ]),
     ("Крио ГГ (ДД)", [
         "cryo_mc_yae_danika_odette",
@@ -133,6 +307,78 @@ GROUPS = (
         "cryo_mc_anastasia_odette_alyosha",
         "cryo_mc_qiqi_danika_odette",
         "cryo_mc_anastasia_danika_qiqi",
+        "cryo_mc_dd_odette_qiqi_mitya",
+        "cryo_mc_dd_odette_qiqi_yae",
+        "cryo_mc_dd_odette_qiqi_alyosha",
+        "cryo_mc_dd_odette_diona_mitya",
+        "cryo_mc_dd_odette_diona_danika",
+        "cryo_mc_dd_odette_diona_yae",
+        "cryo_mc_dd_odette_diona_alyosha",
+        "cryo_mc_dd_odette_mitya_danika",
+        "cryo_mc_dd_odette_mitya_yae",
+        "cryo_mc_dd_odette_mitya_alyosha",
+        "cryo_mc_dd_odette_mitya_vodya",
+        "cryo_mc_dd_odette_mitya_sucrose",
+        "cryo_mc_dd_odette_danika_alyosha",
+        "cryo_mc_dd_odette_danika_vodya",
+        "cryo_mc_dd_odette_danika_sucrose",
+        "cryo_mc_dd_odette_yae_alyosha",
+        "cryo_mc_dd_odette_yae_vodya",
+        "cryo_mc_dd_odette_yae_sucrose",
+        "cryo_mc_dd_odette_alyosha_vodya",
+        "cryo_mc_dd_anastasia_qiqi_mitya",
+        "cryo_mc_dd_anastasia_qiqi_yae",
+        "cryo_mc_dd_anastasia_qiqi_alyosha",
+        "cryo_mc_dd_anastasia_diona_mitya",
+        "cryo_mc_dd_anastasia_diona_danika",
+        "cryo_mc_dd_anastasia_diona_yae",
+        "cryo_mc_dd_anastasia_diona_alyosha",
+        "cryo_mc_dd_anastasia_mitya_yae",
+        "cryo_mc_dd_anastasia_mitya_alyosha",
+        "cryo_mc_dd_anastasia_mitya_vodya",
+        "cryo_mc_dd_anastasia_mitya_sucrose",
+        "cryo_mc_dd_anastasia_danika_yae",
+        "cryo_mc_dd_anastasia_danika_alyosha",
+        "cryo_mc_dd_anastasia_danika_vodya",
+        "cryo_mc_dd_anastasia_danika_sucrose",
+        "cryo_mc_dd_anastasia_yae_alyosha",
+        "cryo_mc_dd_anastasia_yae_vodya",
+        "cryo_mc_dd_anastasia_yae_sucrose",
+        "cryo_mc_dd_anastasia_alyosha_vodya",
+        "cryo_mc_dd_anastasia_alyosha_sucrose",
+        "cryo_mc_dd_qiqi_diona_mitya",
+        "cryo_mc_dd_qiqi_diona_yae",
+        "cryo_mc_dd_qiqi_mitya_danika",
+        "cryo_mc_dd_qiqi_mitya_yae",
+        "cryo_mc_dd_qiqi_mitya_alyosha",
+        "cryo_mc_dd_qiqi_mitya_vodya",
+        "cryo_mc_dd_qiqi_mitya_sucrose",
+        "cryo_mc_dd_qiqi_danika_yae",
+        "cryo_mc_dd_qiqi_danika_sucrose",
+        "cryo_mc_dd_qiqi_yae_alyosha",
+        "cryo_mc_dd_qiqi_yae_vodya",
+        "cryo_mc_dd_qiqi_yae_sucrose",
+        "cryo_mc_dd_qiqi_alyosha_sucrose",
+        "cryo_mc_dd_diona_mitya_danika",
+        "cryo_mc_dd_diona_mitya_yae",
+        "cryo_mc_dd_diona_mitya_alyosha",
+        "cryo_mc_dd_diona_mitya_vodya",
+        "cryo_mc_dd_diona_mitya_sucrose",
+        "cryo_mc_dd_diona_danika_yae",
+        "cryo_mc_dd_diona_danika_sucrose",
+        "cryo_mc_dd_diona_yae_alyosha",
+        "cryo_mc_dd_diona_yae_vodya",
+        "cryo_mc_dd_diona_yae_sucrose",
+        "cryo_mc_dd_diona_alyosha_sucrose",
+        "cryo_mc_dd_mitya_danika_yae",
+        "cryo_mc_dd_mitya_danika_alyosha",
+        "cryo_mc_dd_mitya_danika_vodya",
+        "cryo_mc_dd_mitya_yae_alyosha",
+        "cryo_mc_dd_mitya_yae_vodya",
+        "cryo_mc_dd_mitya_alyosha_vodya",
+        "cryo_mc_dd_danika_yae_alyosha",
+        "cryo_mc_dd_danika_yae_vodya",
+        "cryo_mc_dd_yae_alyosha_vodya",
     ]),
     ("Анастасия (ДД)", [
         "anastasia_dd_danika_mitya_odette",
@@ -172,6 +418,22 @@ GROUPS = (
         "anastasia_dd_qiqi_sucrose_danika",
         "anastasia_dd_diona_sucrose_mitya",
         "anastasia_dd_diona_sucrose_danika",
+        "anastasia_dd_odette_qiqi_yae",
+        "anastasia_dd_odette_diona_yae",
+        "anastasia_dd_odette_alyosha_yae",
+        "anastasia_dd_odette_sucrose_yae",
+        "anastasia_dd_odette_yae_vodya",
+        "anastasia_dd_qiqi_diona_yae",
+        "anastasia_dd_qiqi_alyosha_yae",
+        "anastasia_dd_qiqi_mitya_yae",
+        "anastasia_dd_qiqi_danika_yae",
+        "anastasia_dd_qiqi_sucrose_yae",
+        "anastasia_dd_qiqi_yae_vodya",
+        "anastasia_dd_diona_alyosha_yae",
+        "anastasia_dd_diona_mitya_yae",
+        "anastasia_dd_diona_danika_yae",
+        "anastasia_dd_diona_sucrose_yae",
+        "anastasia_dd_diona_yae_vodya",
     ]),
     ("Ризли", [
         "wriothesley_anastasia_danika_odette",
@@ -179,6 +441,18 @@ GROUPS = (
         "wriothesley_anastasia_odette_mitya",
         "wriothesley_odette_mitya_nicole",
         "wriothesley_odette_yae_nicole",
+        "wriothesley_dd_odette_anastasia_yae",
+        "wriothesley_dd_odette_mitya_danika",
+        "wriothesley_dd_odette_mitya_sucrose",
+        "wriothesley_dd_odette_mitya_yae",
+        "wriothesley_dd_odette_danika_sucrose",
+        "wriothesley_dd_odette_yae_sucrose",
+        "wriothesley_dd_anastasia_mitya_danika",
+        "wriothesley_dd_anastasia_mitya_sucrose",
+        "wriothesley_dd_anastasia_mitya_yae",
+        "wriothesley_dd_anastasia_danika_sucrose",
+        "wriothesley_dd_anastasia_danika_yae",
+        "wriothesley_dd_anastasia_yae_sucrose",
     ]),
     ("Весна", [
         "vesna_anastasia_vodya_odette",
@@ -240,6 +514,9 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .summary td.bar{width:34%}
 .summary td.bar i{display:block;height:8px;background:var(--bar);border-radius:2px}
 .summary td.t{color:var(--mute);text-align:right;width:70px}
+.summary-box{margin:0 20px 24px}
+.summary-box>summary{cursor:pointer;color:var(--line);font-weight:700;padding:6px 0;list-style-position:inside}
+.summary-box .summary{margin:8px 0 0;width:100%}
 """
 
 
@@ -294,8 +571,9 @@ def collect(pick: int | None = None, baseline: bool = False):
     return out, changes
 
 
-def render(groups, columns: int, title: str, changes: dict | None = None) -> str:
-    store = IconStore()
+def render(groups, columns: int, title: str, changes: dict | None = None,
+           note: str = "") -> str:
+    store = SharedIconStore()
     best = max(r.dps for _, items in groups for _, rs in items for r in rs) or 1.0
     total = sum(len(rs) for _, items in groups for _, rs in items)
 
@@ -309,13 +587,15 @@ def render(groups, columns: int, title: str, changes: dict | None = None) -> str
                 f"<td class='bar'><i style='width:{r.dps / best * 100:.1f}%'></i></td>"
                 f"<td class='dps'>{fmt(r.dps)}</td>"
                 f"<td class='t'>{r.rotation_time:g} с</td></tr>")
+    note_html = f"<p class='meta'>{html.escape(note)}</p>" if note else ""
     cover = (f"<div class='cover'><h1>{html.escape(title)}</h1>"
              f"<p class='meta'>{total} вариаций в {sum(len(i) for _, i in groups)} отрядах. "
-             f"Внутри разделов — по убыванию DPS.</p>"
+             f"Внутри разделов — по убыванию DPS.</p>{note_html}"
+             f"<details class='summary-box'><summary>Таблица DPS — {total} вариаций</summary>"
              f"<table class='summary'><thead><tr><th>Отряд</th><th></th>"
              f"<th style='text-align:right'>DPS</th><th style='text-align:right'>Ротация</th>"
              f"</tr></thead><tbody>{''.join(rows)}</tbody></table>"
-             "</div>")
+             "</details></div>")
 
     sections = []
     index = 0
@@ -328,14 +608,16 @@ def render(groups, columns: int, title: str, changes: dict | None = None) -> str
         n = sum(len(rs) for _, rs in items)
         sections.append(
             f"<div class='group'><h1>{html.escape(gtitle)}</h1>"
-            f"<p class='sub'>{n} вариаций: {html.escape(', '.join(f for f, _ in items))}</p>"
+            f"<p class='sub'>{n} вариаций</p>"
             f"<div class='grid' style='--cols:{max(1, columns)}'>{''.join(cards)}</div></div>")
 
-    css = CSS + PRINT_CSS.replace("{W}", str(PAGE_WIDTH)).replace("{H}", str(PAGE_HEIGHT))
+    css = (FILTER_CSS + CSS
+           + PRINT_CSS.replace("{W}", str(PAGE_WIDTH)).replace("{H}", str(PAGE_HEIGHT)))
     return (f"<!doctype html><html lang='ru'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"<title>{html.escape(title)}</title><style>{css}</style></head><body>"
-            f"{cover}{''.join(sections)}{SCROLL_JS}</body></html>")
+            f"{FILTER_HTML}{cover}{''.join(sections)}"
+            f"{store.script()}{FILTER_JS}{SCROLL_JS}</body></html>")
 
 
 def render_changes(groups, changes: dict | None) -> str:
@@ -372,6 +654,13 @@ def to_pdf(html_path: Path, pdf_path: Path) -> Path:
                                "python -m playwright install chromium") from exc
         page = browser.new_page(viewport={"width": PAGE_WIDTH, "height": PAGE_HEIGHT})
         page.goto(html_path.resolve().as_uri())
+        # Иконки теперь общие и подставляются скриптом из ICONS; перед печатью
+        # дожидаемся, пока все <img data-i> реально загрузятся.
+        page.wait_for_function(
+            "() => [...document.querySelectorAll('img[data-i]')]"
+            ".every(i => i.complete && i.naturalWidth > 0)",
+            timeout=15000,
+        )
         page.pdf(path=str(pdf_path), width=f"{PAGE_WIDTH}px", height=f"{PAGE_HEIGHT}px",
                  print_background=True, prefer_css_page_size=True)
         browser.close()

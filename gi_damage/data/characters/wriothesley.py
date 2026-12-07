@@ -35,7 +35,6 @@ from ..tags import *
 NA_MV = {1: 1.0548, 2: 1.0239, 3: 1.3288, 4: 0.7493, 5: 1.7937}   # 4-й удар — 2 инстанса
 CA_MV = 2.7533
 CHILLING_PENALTY = 1.7031         # усиленный удар: 170.31% урона обычной атаки
-
 SC_SHARE = {3: 0.60, 5: 0.80, "ca": 1.00}       # Radiance: доля исходного урона как SC
 SC_SHARE_C2 = {3: 0.90, 5: 1.20, "ca": 1.50}    # C2 (5 стаков Prosecution Edict)
 
@@ -206,26 +205,26 @@ WRIO_COMBO_DICT = {
         WRIO_KIT,
         sources=(
             elemental("1-й удар", "atk", _na(1), "cryo", "normal", [
-                occ(3, ON, TTDS_HALF, TTDS_FULL),
+                occ(3, ON, TTDS_HALF, TTDS_FULL,VV_CRYO),
                 occ(2, ON),
             ]),
             elemental("2-й удар", "atk", _na(2), "cryo", "normal", [
-                occ(3, ON,ELEGY, TTDS_HALF, TTDS_FULL),
+                occ(3, ON,ELEGY, TTDS_HALF, TTDS_FULL,VV_CRYO),
                 occ(2, ON),
             ]),
             stellar_conduct("3-й удар — SC", "atk", _na(3) * SC_SHARE[3], "cryo", [
-                occ(3, ON,NOBLE, TTDS_HALF, TTDS_FULL),
-                occ(2, ON),
+                occ(3, ON,NOBLE, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
+                occ(2, ON,SEVEN_SACRED),
             ], kind="normal"),
             elemental("4-й удар (2 инстанса)", "atk", _na(4), "cryo", "normal", [
                 occ(8, ON),
             ]),
             stellar_conduct("5-й удар — SC", "atk", _na(5) * SC_SHARE[5], "cryo", [
-                occ(2, ON,ELEGY),
-                occ(2, ON, WRIO_C1,NOBLE, TTDS_HALF, TTDS_FULL),
+                occ(2, ON,ELEGY,SEVEN_SACRED),
+                occ(2, ON, WRIO_C1,NOBLE, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
             ], kind="normal"),
             stellar_conduct("Luster: Vaulting Fist — SC", "atk", CA_MV * SC_SHARE["ca"], "cryo", [
-                occ(2, ON, WRIO_C1,ELEGY, TTDS_HALF, TTDS_FULL),
+                occ(2, ON, WRIO_C1,ELEGY, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
                 occ(2, ON, WRIO_C1),
             ], kind="charged"),
         ),
@@ -234,16 +233,16 @@ WRIO_COMBO_DICT = {
             6: (
                 stellar_conduct("C6: сосулька 5-го удара — SC", "atk",
                                 _na(5) * SC_SHARE_C2[5] * C6_ICICLE, "cryo", [
-                    occ(2, ON),
-                    occ(2, ON, WRIO_C1,NOBLE, TTDS_HALF, TTDS_FULL),
+                    occ(2, ON,SEVEN_SACRED),
+                    occ(2, ON, WRIO_C1,NOBLE, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
                 ], kind="icicle"),
                 stellar_conduct("C6: сосулька Luster — SC", "atk",
                                 CA_MV * SC_SHARE_C2["ca"] * C6_ICICLE, "cryo", [
-                    occ(3, ON, WRIO_C1,NOBLE,ELEGY, TTDS_HALF, TTDS_FULL),
+                    occ(3, ON, WRIO_C1,NOBLE,ELEGY, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
                     occ(1, ON,),
                 ], kind="icicle"),
             ),
         },
     ),
 }
-WRIO_4N5CA_N3_TIME = 14.0
+WRIO_4N5CA_N3_TIME = 14.1

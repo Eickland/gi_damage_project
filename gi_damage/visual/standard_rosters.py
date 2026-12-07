@@ -77,7 +77,7 @@ WEAPONS: Dict[str, Sequence] = {
     "Крио ГГ": (W.EXAIPHANES.at(5), W.FAV_SWORD),
     "Мидзуки": (W.WANDERER_SONG.at(5), W.SUNNY_MORNING_SLEEP_IN.at(1), W.RELIQUARY_OF_TRUTH,
                 W.SAC_JADE.at(5), W.STARCALLERS_WATCH, W.SACFRAG.at(5), W.STARSEALED.at(1)),
-    "Митя": (W.SPINDLELUTE.at(5), W.STARSEALED.at(1), W.STARSEALED.at(5), W.RELIQUARY_OF_TRUTH,W.WANDERING_STAR.at(1),W.WANDERING_STAR.at(5)),
+    "Митя": (W.SPINDLELUTE.at(5), W.STARSEALED.at(1), W.STARSEALED.at(5), W.RELIQUARY_OF_TRUTH,W.WANDERING_STAR.at(1),W.WANDERING_STAR.at(5),W.DAWNING_FROST.at(1),W.DAWNING_FROST.at(5)),
     "Одетта": (W.SILVER_LIGHT.at(5), W.FROSTFEATHER.at(1), W.FROSTFEATHER.at(5), W.AZURELIGHT.at(1),
                W.FINALE.at(5), W.HARBINGER.at(5), W.BOUGH.at(5), W.EMBERWELL.at(5), W.BOUGH.at(1)),
     "Ризли": (W.TREASURY_OVERSIGHT.at(1), W.WANDERER_SONG_CRYO.at(5), W.SACFRAG.at(5), W.STARSEALED.at(1), W.KAGURA.at(1),
@@ -87,7 +87,7 @@ WEAPONS: Dict[str, Sequence] = {
                  W.THOUSAND_SUNS.at(1), W.TEASPOON, W.TEASPOON.at(5)),
     "Сахароза": (W.SACFRAG.at(5), W.CODEX_FAVONIUS,W.WANDERING_STAR.at(1),W.WANDERING_STAR.at(5)),
     "Фарузан": (W.FAV_BOW, W.BREEZEBORNE_BOW.at(1),W.BREEZEBORNE_BOW.at(3), W.BREEZEBORNE_BOW.at(5)),
-    "Яэ Мико": (W.ECHOES.at(5), W.KAGURA.at(1), W.WANDERER_SONG_ELECTRO.at(5), W.WINTER.at(1), W.WINTER.at(5),W.WANDERING_STAR.at(1),W.WANDERING_STAR.at(5)),
+    "Яэ Мико": (W.ECHOES.at(5), W.KAGURA.at(1), W.WANDERER_SONG_ELECTRO.at(5), W.WINTER.at(1), W.WINTER.at(5),W.WANDERING_STAR.at(1),W.WANDERING_STAR.at(5), W.STARSEALED.at(1), W.STARSEALED.at(5)),
 }
 
 #: Кандидаты наборов артефактов (комплект — кортеж наборов). База добавляется сама.
@@ -373,6 +373,7 @@ def add_standard_sections(book: RosterBook, mod, base: Optional[Team] = None,
     skip — какие ростеры не строить: пары (персонаж, ось), ось — "c",
     "weapon" или "artifacts". Например {("Мидзуки", "weapon")}."""
     skip = set(skip)
+    skip |= {(char, "weapon") for char in getattr(mod, "LOCKED_WEAPONS", {})}
     base = base or next(iter(mod.all_teams().values()))
     for b in base.builds:
         char = b.name

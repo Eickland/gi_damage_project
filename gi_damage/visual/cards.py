@@ -93,8 +93,10 @@ def render_card(result, store: Optional[IconStore] = None, index: int = 0,
 
     bg = HEADER_COLORS[index % len(HEADER_COLORS)]
     fg = HEADER_TEXT[index % len(HEADER_TEXT)]
+    chars = "|".join(html.escape(n, quote=True) for n in result.characters)
+    team_attr = html.escape(result.team_name, quote=True)
     return f"""
-<section class="card">
+<section class="card" data-filter-block data-chars="{chars}" data-name="{team_attr}">
   <h2 style="background:{bg};color:{fg}">{html.escape(result.team_name)}</h2>
   <div class="body">
     <div class="units">{units}</div>

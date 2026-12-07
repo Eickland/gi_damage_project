@@ -20,8 +20,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gi_damage.teams._sandrone_dd_sc_factory import UNIQUE_SUPPORT_SETS
-from scripts.generate_sandrone_dd_sc import TEAMS, existing_support_sets, slug
+from gi_damage.data.characters.yae import YAE_COMBO_DICT
+from gi_damage.teams._sandrone_dd_sc_factory import (
+    UNIQUE_SUPPORT_SETS,
+    yae_combo_for_time,
+)
+from scripts.generate_sandrone_dd_sc import (
+    TEAMS,
+    existing_character_sets,
+    existing_support_sets,
+    slug,
+)
 
 
 def _character_tags(build) -> set[str]:
@@ -38,6 +47,7 @@ def _four_piece(build) -> set[str]:
 
 def main() -> int:
     existing = existing_support_sets()
+    existing_chars = existing_character_sets()
     errors: list[str] = []
     rows: list[tuple[str, float]] = []
 
@@ -65,9 +75,32 @@ def main() -> int:
         support_set = frozenset(names[1:])
         if support_set in existing:
             errors.append(f"{folder}: такой набор саппортов уже есть в репозитории")
+        if frozenset(names) in existing_chars:
+            errors.append(f"{folder}: такой квартет уже есть в репозитории")
+
+        if "Яэ Мико" in names:
+            try:
+                expected_yae = yae_combo_for_time(team.rotation_time)
+            except ValueError as exc:
+                errors.append(f"{folder}: {exc}")
+            else:
+                got = team.build("Яэ Мико").character
+                if got is not YAE_COMBO_DICT[expected_yae]:
+                    errors.append(
+                        f"{folder}: Яэ {expected_yae}, а стоит другой вариант "
+                        f"при ротации {team.rotation_time:.2f} с"
+                    )
 
         support_builds = [b for b in team.builds if b.name != "Сандроне"]
-        electro = [b for b in support_builds if b.name in {"Алеша", "Митя", "Даника"}]
+        if "Водяница" in names and "Сахароза" in names:
+            errors.append(f"{folder}: Водяница и Сахароза в одном отряде")
+        if "Сахароза" in names:
+            for b in support_builds:
+                if b.name == "Сахароза" and b.weapon.name != "Эпос":
+                    errors.append(f"{folder}: у Сахарозы не Эпос, а {b.weapon.name}")
+                if b.name != "Сахароза" and b.weapon.name == "Эпос":
+                    errors.append(f"{folder}: второй Эпос у {b.name} вместе с Сахарозой")
+        electro = [b for b in support_builds if b.name in {"Алеша", "Митя", "Даника", "Яэ Мико"}]
         for b in support_builds:
             if b.name == "Даника" and len(electro) == 1 and b.weapon.name != "Двуручный меч фавония":
                 errors.append(f"{folder}: Даника — единственный электро, но оружие {b.weapon.name}")

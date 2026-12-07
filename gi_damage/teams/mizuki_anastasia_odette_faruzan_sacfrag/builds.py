@@ -179,6 +179,9 @@ VARIANTS = (
 
 BASE_NAME = VARIANTS[0][0]
 
+#: Ротация sacfrag возможна только с Церемониальными мемуарами.
+LOCKED_WEAPONS = {"Мидзуки": SACFRAG.at(5)}
+
 
 def all_teams() -> Dict[str, Team]:
     return {name: make_team(name, **kw) for name, kw in VARIANTS}

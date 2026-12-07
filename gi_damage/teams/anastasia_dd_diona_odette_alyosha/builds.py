@@ -22,7 +22,7 @@ from ...core.utilits import merge_dicts
 from ...data.artifacts import *
 from ...data.artifacts_presets import *
 from ...data.tags import *
-from ...data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME, DD_TIME_SHORT
+from ...data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME, DD_TIME_SHORT, DD_TIME_15
 from ...data.characters.diona import DIONA_COMBO_DICT
 from ...data.characters.odette import (odette_burst_buffs, ODETTE_BURST_TIME,
                                        ODETTE_COMBO_DICT, ODETTE_BURST_SOURCES)
@@ -35,16 +35,16 @@ TEAM_BUFFS = (
 )
 
 #: Время каждого персонажа в ротации (секунды)
-TIMES = {"Анастасия": DD_TIME, "Диона": 2.3, "Одетта": 2.4, "Алеша": 1.9}
+TIMES = {"Анастасия": DD_TIME_15, "Диона": 2.3, "Одетта": 2.4, "Алеша": 1.9}
 
-ROTATION = "Алеша EQ/Диона EQ/Одетта EE/Анастасия hEQ (N5 sE)×3"
+ROTATION = "Алеша EQ/Диона EQ/Одетта EE/Анастасия hE N3 Q N5 N5 N3sE N3sE N3sE"
 ROTATION_SHORT = "Алеша EQ/Диона EQ/Одетта EE/Анастасия hEQ N5sE N5sE sE"
 
 MAIN_ATK = {S.ATK_PCT: 0.466 * 2, S.CRIT_VALUE: 0.622}       # АТК/АТК/крит
 MAIN_EM = {S.BASE_EM: 187.0 * 2, S.CRIT_VALUE: 0.622}        # МС/МС/крит
 
 #: Комбо Анастасии-ДД: теги отрезков — ANASTASIA_COMBO_DICT["dd_sc_diona"] (anastasia.py)
-ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_diona"]
+ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_15"]
 ANASTASIA_SHORT = ANASTASIA_COMBO_DICT["dd_sc_diona_short"]
 SHORT_DEFAULT = False
 ODETTE_ARTIFACTS = (STELLAR_SET,)
@@ -66,7 +66,7 @@ def anastasia_build(constellation: int = 1, weapon=ARTEMISIA, artifacts=(DISENCH
         artifacts=artifacts,
         extra_stats=merge_dicts(main_stats, STANDART_SUBSTAT_PRESET),
         extra_buffs=tuple(extra_buffs),
-        time=DD_TIME_SHORT if short else DD_TIME,
+        time=DD_TIME_SHORT if short else DD_TIME_15,
     )
 
 

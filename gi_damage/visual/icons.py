@@ -113,6 +113,7 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Серебряное сияние":"silver_radiance",
         "Магический супермеч":"magic_sword",
         "Рогатка":"slingshot",
+        "Dawning Frost":"dawn_frost",
     },
     "artifacts": {
         "Инструктор": "instructor",
@@ -128,7 +129,7 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Знать":"noble",
         "Серенада":"serenade",
         "Воспоминания леса":"deepwood",
-        "Звёздный сет":"stellar_set",
+        "Эпохальное пришествие":"stellar_set",
     },
 }
 

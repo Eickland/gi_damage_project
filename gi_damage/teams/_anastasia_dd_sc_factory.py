@@ -16,13 +16,16 @@
 
 Почему фабрика, а не 30 копий: у всех отрядов одна и та же ротация
 Анастасии и одни и те же правила для саппортов. Отличаются только состав,
-сеты и оружие саппортов. Комбо Анастасии — ``dd_sc``: в нём есть все окна
-саппортов, которые используются в этих отрядах (``seven_sacred``,
-``cats_tail``, ``noble``, ``ttds_*``, ``instructor`` + ``sucrose_passive``),
-поэтому правило 10 выполняется для любого из 30 составов.
+сеты и оружие саппортов. Общее комбо Анастасии — ``dd_sc_15``:
+hE N3 Q N5 N5 N3sE N3sE N3sE (15 с). В нём есть все окна саппортов,
+которые используются в этих отрядах (``seven_sacred``, ``cats_tail``,
+``noble``, ``ttds_*``, ``instructor`` + ``sucrose_passive``), поэтому
+правило 10 выполняется для любого состава.
 """
 
 from __future__ import annotations
+
+from ._artifact_priority import unique_element_score
 
 from dataclasses import dataclass
 from itertools import product
@@ -50,7 +53,7 @@ from ..data.artifacts_presets import (
     STANDART_SUBSTAT_PRESET,
 )
 from ..data.characters.alyosha import ALYOSHA_COMBO_DICT
-from ..data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME
+from ..data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME_15
 from ..data.characters.danika import (
     C2_ACTIVE_STACKS,
     C2_OTHER_STACKS,
@@ -69,14 +72,15 @@ from ..data.characters.odette import (
 from ..data.characters.qiqi import QIQI_COMBO_DICT
 from ..data.characters.sucrose import SUCROSE_COMBO_DICT
 from ..data.characters.vodyanitsa import VODYA_COMBO_DICT
+from ..data.characters.yae import YAE_COMBO_DICT
 from ..data.weapons import (
     ARTEMISIA,
     ATONEMENT,
+    ECHOES,
     FAV_BOW,
     FAV_GREATSWORD,
     FAV_LANCE,
     FAV_SWORD,
-    SACFRAG,
     SILVER_LIGHT,
     TTDS_FULL_CATALYSATOR,
     TTDS_HALF_CATALYSATOR,
@@ -99,7 +103,8 @@ SUPPORT_TIME = {
     "Митя": 1.5,
     "Даника": 3.25,
     "Водяница": 1.6,
-    "Сахароза": 1.6,
+    "Сахароза": 1.5,
+    "Яэ Мико": 2.4,
 }
 
 SUPPORT_ACTION = {
@@ -111,6 +116,7 @@ SUPPORT_ACTION = {
     "Даника": "Даника EQ",
     "Водяница": "Водяница E",
     "Сахароза": "Сахароза EQ",
+    "Яэ Мико": "Яэ EEE",
 }
 
 SUPPORT_SLUG = {
@@ -122,6 +128,7 @@ SUPPORT_SLUG = {
     "Даника": "danika",
     "Водяница": "vodya",
     "Сахароза": "sucrose",
+    "Яэ Мико": "yae",
 }
 
 SUPPORT_ELEMENT = {
@@ -133,6 +140,7 @@ SUPPORT_ELEMENT = {
     "Даника": "electro",
     "Водяница": "hydro",
     "Сахароза": "anemo",
+    "Яэ Мико": "electro",
 }
 
 #: 4-шт. наборы с баффом отряду — в одном отряде не повторяются.
@@ -143,6 +151,25 @@ UNIQUE_SUPPORT_SETS = {
     NOBLESSE.name,
     VIRIDESCENT.name,
 }
+
+YAE_LONG_MIN = 21.0
+YAE_SHORT_MIN = 18.0
+
+
+def yae_combo_for_time(seconds: float) -> str:
+    """Комбо Яэ по длительности ротации.
+
+    >= 21 с — длинное, 18–21 с — короткое. Для ротаций короче 18 с
+    готового варианта нет — это нужно решать отдельно.
+    """
+    if seconds >= YAE_LONG_MIN:
+        return "yae_sc_long_combo"
+    if seconds >= YAE_SHORT_MIN:
+        return "yae_sc_short_combo"
+    raise ValueError(
+        f"Ротация {seconds:.2f} с короче {YAE_SHORT_MIN:g} с: "
+        "для Яэ нет подходящего комбо"
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -167,13 +194,13 @@ def _anastasia_build(
 ) -> Build:
     return _tag_c2(
         Build(
-            character=ANASTASIA_COMBO_DICT["dd_sc"],
+            character=ANASTASIA_COMBO_DICT["dd_sc_15"],
             constellation=constellation,
             weapon=weapon,
             artifacts=tuple(artifacts),
             extra_stats=merge_dicts(main_stats, STANDART_SUBSTAT_PRESET),
             extra_buffs=tuple(extra_buffs),
-            time=DD_TIME,
+            time=DD_TIME_15,
         ),
         C2_ACTIVE_STACKS,
     )
@@ -265,6 +292,24 @@ def _sucrose_build(
             time=SUPPORT_TIME["Сахароза"],
         ),
         C2_OTHER_STACKS,
+    )
+
+
+def _yae_build(
+    constellation: int = 1,
+    weapon=ECHOES.at(5),
+    artifacts: Sequence = (DISENCHANTMENT,),
+    extra_buffs: Sequence[Buff] = (),
+    combo: str = "yae_sc_long_combo",
+) -> Build:
+    return Build(
+        character=YAE_COMBO_DICT[combo],
+        constellation=constellation,
+        weapon=weapon,
+        artifacts=tuple(artifacts),
+        extra_stats=merge_dicts(MAIN_ATK, STANDART_SUBSTAT_PRESET),
+        extra_buffs=tuple(extra_buffs),
+        time=SUPPORT_TIME["Яэ Мико"],
     )
 
 
@@ -390,6 +435,11 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         (_art(VIRIDESCENT), _art(INSTRUCTOR)),
         _sucrose_build,
     ),
+    "Яэ Мико": SupportSpec(
+        "Яэ Мико", "yae", 1, ECHOES.at(5),
+        (_art(DISENCHANTMENT), _art(HEART_OF_FORGE), _art(MILLELITH)),
+        _yae_build,
+    ),
     "Алеша": SupportSpec(
         "Алеша", "alyosha", 6, FAV_LANCE,
         (_art(HEART_OF_FORGE), _art(NOBLESSE)),
@@ -422,6 +472,7 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
 
 SUPPORT_ORDER = (
     "Одетта", "Ци Ци", "Диона", "Алеша", "Митя", "Даника", "Водяница", "Сахароза",
+    "Яэ Мико",
 )
 
 
@@ -445,8 +496,8 @@ def _assign_artifacts(supports: Sequence[str]) -> Dict[str, Tuple]:
       2. Водяница в SC не должна носить 2+2 — только Миллелит.
       3. Больше разных саппорт-сетов (Сердце горна, Миллелит, Знать,
          Изумрудная тень, Инструктор).
-      4. Сердце горна — носители по приоритету: Даника, Митя, Одетта,
-         затем остальные.
+      4. Сердце горна — высокий приоритет у Даники, Одетты и Яэ; у Мити
+         ниже (сет даёт АТК носителю, Мите она не нужна), затем остальные.
       5. Митя-саппорт — саппорт-сет, а не сет на урон (2+2 МС/Разочарование),
          но сет на урон допустим как низкий приоритет.
       6. Даника — Сердце горна, если это не мешает собрать нужный
@@ -469,7 +520,12 @@ def _assign_artifacts(supports: Sequence[str]) -> Dict[str, Tuple]:
             if HEART_OF_FORGE.name in _four_piece_names(arts)
         )
         heart_holder = specs[heart_idx].name
-        heart_priority = {"Даника": 4, "Митя": 3, "Одетта": 2}.get(heart_holder, 1)
+        if heart_holder in {"Даника", "Одетта", "Яэ Мико"}:
+            heart_priority = 3
+        elif heart_holder == "Митя":
+            heart_priority = 2
+        else:
+            heart_priority = 1
 
         odette_idx = index.get("Одетта")
         odette_stellar = (
@@ -500,6 +556,9 @@ def _assign_artifacts(supports: Sequence[str]) -> Dict[str, Tuple]:
             odette_stellar,
             vodya_ok,
             support_count,
+            int(heart_priority == 3),
+            unique_element_score(heart_holder, ("Анастасия", *supports))
+            if heart_priority < 3 else 0,
             heart_priority,
             mitya_support,
             danika_heart,
@@ -524,22 +583,26 @@ def module_for(supports: Sequence[str]) -> dict:
         raise ValueError(f"Неизвестные саппорты: {unknown!r}")
     if "Анастасия" in supports:
         raise ValueError("Анастасия — ДД, а не саппорт")
+    if "Водяница" in supports and "Сахароза" in supports:
+        raise ValueError("Отряды с Водяницей и Сахарозой не поддерживаются")
 
     specs = [SUPPORT_SPECS[s] for s in supports]
     artifacts = _assign_artifacts(supports)
+    total_time = DD_TIME_15 + sum(SUPPORT_TIME[s] for s in supports)
+    yae_combo = yae_combo_for_time(total_time) if "Яэ Мико" in supports else None
 
     weapons = {s.name: s.default_weapon for s in specs}
     if "Митя" in supports:
-        # Два Эпоса в одном отряде не нужны: если Митя уже с Эпосом,
-        # Водяница берёт сигну/саппорт-оружие без второго окна Эпоса.
+        # Если в отряде есть Сахароза (или Водяница), Эпос оставляем
+        # одному носителю: Митя переходит на Скитающуюся звезду.
         weapons["Митя"] = (
-            WANDERING_STAR.at(1) if "Водяница" in supports else TTDS_HALF_CATALYSATOR
+            WANDERING_STAR.at(1)
+            if ("Водяница" in supports or "Сахароза" in supports)
+            else TTDS_HALF_CATALYSATOR
         )
     if "Сахароза" in supports:
-        # Как и с Водяницей: второй Эпос в отряде не нужен.
-        weapons["Сахароза"] = (
-            SACFRAG.at(5) if "Митя" in supports else TTDS_FULL_CATALYSATOR
-        )
+        # Сахароза — единственный носитель Эпоса в отряде.
+        weapons["Сахароза"] = TTDS_FULL_CATALYSATOR
 
     electro_count = sum(1 for s in specs if SUPPORT_ELEMENT[s.name] == "electro")
     if "Даника" in supports and electro_count == 1:
@@ -566,15 +629,23 @@ def module_for(supports: Sequence[str]) -> dict:
         return ", ".join(parts)
 
     base_name = team_name()
-    rotation_text = rotation_for(supports)
+    rotation_text = rotation_for(supports, weapons)
+
+    def _support_build(spec: SupportSpec, constellation: int, weapon,
+                       artifact_sets, extra_buffs: Sequence[Buff] = ()) -> Build:
+        if spec.name == "Яэ Мико":
+            return _yae_build(constellation, weapon, artifact_sets, extra_buffs,
+                              combo=yae_combo)
+        return spec.builder(constellation, weapon, artifact_sets, extra_buffs)
 
     def make_team(name: str = "") -> Team:
         team_label = name or base_name
         builds = [
             _anastasia_build(),
             *(
-                SUPPORT_SPECS[spec.name].builder(
-                    SUPPORT_SPECS[spec.name].default_constellation,
+                _support_build(
+                    spec,
+                    spec.default_constellation,
                     weapons[spec.name],
                     artifacts[spec.name],
                 )
@@ -598,7 +669,8 @@ def module_for(supports: Sequence[str]) -> dict:
     generated = {
         "SUPPORTS": supports,
         "SLUG": "_".join(SUPPORT_SLUG[s] for s in supports),
-        "TIMES": {"Анастасия": DD_TIME, **{s: SUPPORT_TIME[s] for s in supports}},
+        "TIMES": {"Анастасия": DD_TIME_15,
+                  **{s: SUPPORT_TIME[s] for s in supports}},
         "ROTATION": rotation_text,
         "TEAM_BUFFS": team_buffs,
         "VARIANTS": ({},),
@@ -617,7 +689,7 @@ def module_for(supports: Sequence[str]) -> dict:
             extra_buffs: Sequence[Buff] = (),
             _spec=spec,
         ) -> Build:
-            return _spec.builder(constellation, weapon, artifacts, extra_buffs)
+            return _support_build(_spec, constellation, weapon, artifacts, extra_buffs)
 
         _build.__name__ = f"{spec.key}_build"
         _build.__qualname__ = _build.__name__
@@ -626,9 +698,27 @@ def module_for(supports: Sequence[str]) -> dict:
     return generated
 
 
-def rotation_for(supports: Sequence[str]) -> str:
+TTDS_NAMES = {TTDS_FULL_CATALYSATOR.name, TTDS_HALF_CATALYSATOR.name}
+
+
+def _rotation_order(supports: Sequence[str], weapons: Mapping[str, object]) -> list[str]:
+    """Порядок выхода саппортов в текстовой ротации.
+
+    Эпос работает на следующего персонажа, поэтому его носитель всегда
+    выходит непосредственно перед ДД. Сахарозу из-за коротких баффов держим
+    как можно ближе к ДД — сразу перед носителем Эпоса (или перед ДД).
+    """
+    ttds = [s for s in supports if weapons[s].name in TTDS_NAMES]
+    sucrose = [s for s in supports if s == "Сахароза" and s not in ttds]
+    rest = [s for s in supports if s not in ttds and s != "Сахароза"]
+    return rest + sucrose + ttds
+
+
+def rotation_for(supports: Sequence[str], weapons: Mapping[str, object]) -> str:
+    ordered = _rotation_order(supports, weapons)
     return " / ".join(
-        [SUPPORT_ACTION[s] for s in supports] + ["Анастасия hEQ (N5 sE)×3"]
+        [SUPPORT_ACTION[s] for s in ordered]
+        + ["Анастасия hE N3 Q N5 N5 N3sE N3sE N3sE"]
     )
 
 

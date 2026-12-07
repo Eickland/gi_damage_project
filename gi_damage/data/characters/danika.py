@@ -18,7 +18,7 @@
 Пассивки
     1) −30% крио и электро сопротивления цели
     2) +14% базового урона звёздного проводника отряду
-    3) +60% АТК себе
+    3) +20% АТК себе (в ДД-режиме не работает)
 C3  Взрыв +3 ур.: 158.92%+93.96% / 25.09% / 184.01%+140.88%;
     бонус АТК 11.8% (макс. 472), с C1 ×2 (бета: 10% × 1.18, как раньше 12.5% → 14.75%).
 C5  Навык +3 ур.: применение 90.85%, SC 144.16% (электро удары 80.6% —
@@ -191,7 +191,7 @@ DANIKA_KIT = Character(
         Buff(S.SC_BASE_INC, A2_SC_BASE_INC, target=TEAM,
              source="Пассивка 2 Даники: +14% базового урона звёздного проводника"),
         Buff(S.ATK_PCT, A3_ATK_PCT, target=SELF,
-             source="Пассивка 3 Даники: +60% АТК себе"),
+             source="Пассивка 3 Даники: +20% АТК себе"),
     ),
     sources=(),
     # Баффы взрыва/C1/C2 зависят от ротации (состояние снапшота) — добавляются
@@ -293,6 +293,149 @@ DANIKA_COMBO_DICT = {
         ]),
     ), snapshot_tags=(ON, NOBLE), c2_stat_tags=(OFF, NOBLE)),
 }
+
+
+# --------------------------------------------------------------------------- #
+#  ДД-режим Даники                                                             #
+# --------------------------------------------------------------------------- #
+DANIKA_DD_TIME = 13.5
+
+_FULL = (ON, NOBLE, CATS_TAIL, SEVEN_SACRED, INST,
+         TTDS_FULL, TTDS_HALF, VV_ELECTRO)
+_MID = (ON, CATS_TAIL, SEVEN_SACRED)
+_TAIL = (ON, SEVEN_SACRED)
+
+#: 12 отрезков комбо: E / N1N2 / N2 / sE / Q / sE / N3N4 / sE / N4 / sE / N4 / sE.
+_DD_SEG = (
+    _FULL, _FULL, _FULL, _FULL, _FULL, _FULL,
+    _MID, _MID, _TAIL, _TAIL, _TAIL, _TAIL,
+)
+
+DANIKA_SE = "danika_se"
+
+
+def _dd_atk(ctx) -> float:
+    return ctx.stat(DANIKA_NAME, "atk", frozenset({ON}))
+
+
+def _dd_c6_stacks(ctx) -> int:
+    return int(_dd_atk(ctx) // 500)
+
+
+def c2_dd_buffs():
+    # C2: все удары sE получают +350% АТК Даники доп. базовым уроном.
+    return (
+        Buff(f"{S.FLAT_BASE_DMG}.{STELLAR_CONDUCT}",
+             lambda ctx: 3.50 * _dd_atk(ctx),
+             target=TEAM, requires=(DANIKA_SE,),
+             source="C2 Даники-ДД: +350% АТК к базе sE"),
+    )
+
+
+def c6_dd_buffs():
+    # C6: каждые 500 АТК — +2.5% КШ и +25% КУ у sE (макс. 10%/100%).
+    rate = lambda ctx: min(0.10, 0.025 * _dd_c6_stacks(ctx))
+    dmg = lambda ctx: min(1.00, 0.25 * _dd_c6_stacks(ctx))
+    return (
+        Buff(S.CRIT_RATE, rate, target=TEAM, requires=(DANIKA_SE,),
+             source="C6 Даники-ДД: +2.5% КШ sE за 500 АТК (макс. 10%)"),
+        Buff(S.CRIT_DMG, dmg, target=TEAM, requires=(DANIKA_SE,),
+             source="C6 Даники-ДД: +25% КУ sE за 500 АТК (макс. 100%)"),
+    )
+
+
+_DD_CONSTELLATIONS = dict(DANIKA_KIT.constellations)
+_DD_CONSTELLATIONS[1] = Constellation(number=1, name="C1", patches={
+    # C1: усиление sE +120% — это +0.7027 × 1.2 к MV.
+    "Стремление искоренять": lambda src: replace(src, mv=src.mv + 0.7027 * 1.2),
+})
+_DD_CONSTELLATIONS[2] = Constellation(number=2, name="C2")
+_DD_CONSTELLATIONS[3] = Constellation(number=3, name="C3", patches={
+    "Взрыв — звёздный проводник, 1-й удар": _mv(0.9396),
+    "Взрыв — электро, 2/3/4-й удары": _mv(0.2509),
+    "Взрыв — звёздный проводник, 5-й удар": _mv(1.4088),
+    # C3: усиление sE 82.96% вместо 70.27% — +0.1269 к MV.
+    "Стремление искоренять": lambda src: replace(src, mv=src.mv + (0.8296 - 0.7027)),
+})
+_DD_CONSTELLATIONS[5] = Constellation(number=5, name="C5", patches={
+    "Громовой якорь — N1": _mv(1.5655),
+    "Громовой якорь — N2": _mv(1.4321),
+    "Громовой якорь — N3": _mv(0.9339),
+    "Громовой якорь — N4": _mv(2.2886),
+    # C5: базовый урон sE 143.65% → 169.59%, то есть +0.2594 к MV
+    # (усиление 70.27% при этом сохраняется).
+    "Стремление искоренять": lambda src: replace(src, mv=src.mv + (1.6959 - 1.4365)),
+})
+_DD_CONSTELLATIONS[6] = Constellation(number=6, name="C6")
+
+DANIKA_DD_KIT = replace(
+    DANIKA_KIT,
+    default_field=ON,
+    # В ДД-режиме пассивка +20% АТК себе не работает.
+    buffs=tuple(
+        b for b in DANIKA_KIT.buffs
+        if b.source != "Пассивка 3 Даники: +20% АТК себе"
+    ),
+    constellations=_DD_CONSTELLATIONS,
+)
+
+
+def danika_dd_combo(seg_tags: Sequence[Sequence[str]] = _DD_SEG) -> Character:
+    """Даника-ДД: E N1N2 N2 sE Q sE N3N4 sE N4 sE N4 sE (13.5 с)."""
+    segs = [tuple(t) for t in seg_tags]
+    if len(segs) != 12:
+        raise ValueError("для ДД-комбо Даники нужно 12 наборов тегов")
+    sources = []
+
+    def normal(name, mv, seg, hits=1):
+        sources.append(elemental(name, "atk", mv, "electro", "normal",
+                                 [occ(hits, *seg)]))
+
+    def se(seg):
+        sources.append(stellar_conduct(
+            "Стремление искоренять", "atk", 1.4365 + 0.7027,
+            "electro", [occ(1, *seg, DANIKA_SE, DANIKA_C2)], kind="skill",
+        ))
+
+    sources.append(elemental("Навык — E", "atk", 0.7695, "electro", "skill",
+                             [occ(1, *segs[0])]))
+    normal("Громовой якорь — N1", 1.3261, segs[1])
+    normal("Громовой якорь — N2", 1.2131, segs[1])
+    normal("Громовой якорь — N2", 1.2131, segs[2])
+    se(segs[3])
+    # Взрыв: 1-й SC, 2–4-й электро, 5-й SC.
+    sources.append(stellar_conduct(
+        "Взрыв — звёздный проводник, 1-й удар", "atk", 0.7959,
+        "electro", [occ(1, *segs[4])], kind="burst",
+    ))
+    sources.append(elemental(
+        "Взрыв — электро, 2/3/4-й удары", "atk", 0.2125,
+        "electro", "burst", [occ(3, *segs[4])],
+    ))
+    sources.append(stellar_conduct(
+        "Взрыв — звёздный проводник, 5-й удар", "atk", 1.1933,
+        "electro", [occ(1, *segs[4])], kind="burst",
+    ))
+    se(segs[5])
+    normal("Громовой якорь — N3", 0.7911, segs[6], hits=2)
+    normal("Громовой якорь — N4", 1.9386, segs[6])
+    se(segs[7])
+    normal("Громовой якорь — N4", 1.9386, segs[8])
+    se(segs[9])
+    normal("Громовой якорь — N4", 1.9386, segs[10])
+    se(segs[11])
+
+    return with_rotation(
+        DANIKA_DD_KIT,
+        sources=tuple(sources),
+        constellation_extra_buffs={
+            2: c2_buffs((ON,)) + c2_dd_buffs(),
+            6: c6_buffs((ON,)) + c6_dd_buffs(),
+        },
+    )
+
+
+DANIKA_COMBO_DICT["dd_combo"] = danika_dd_combo()
 
 
 # --------------------------------------------------------------------------- #

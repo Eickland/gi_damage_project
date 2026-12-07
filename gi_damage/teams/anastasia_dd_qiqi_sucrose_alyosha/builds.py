@@ -24,7 +24,8 @@ from ...core.utilits import merge_dicts
 from ...data.artifacts import *
 from ...data.artifacts_presets import *
 from ...data.tags import *
-from ...data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME, DD_TIME_SHORT
+from ...data.characters.anastasia import (ANASTASIA_COMBO_DICT, DD_TIME_15,
+                                          DD_TIME_SHORT)
 from ...data.characters.qiqi import QIQI_COMBO_DICT
 from ...data.characters.sucrose import SUCROSE_COMBO_DICT
 from ...data.characters.alyosha import ALYOSHA_COMBO_DICT
@@ -36,18 +37,18 @@ TEAM_BUFFS = (
 )
 
 #: Время каждого персонажа в ротации (секунды)
-TIMES = {"Анастасия": DD_TIME, "Ци Ци": 1.5, "Сахароза": 1.6, "Алеша": 1.9}
+TIMES = {"Анастасия": DD_TIME_15, "Ци Ци": 1.5, "Сахароза": 1.6, "Алеша": 1.9}
 
-ROTATION = "Алеша EQ/Ци Ци E/Сахароза EQ/Анастасия hEQ (N5 sE)×3"
+ROTATION = "Алеша EQ/Ци Ци E/Сахароза EQ/Анастасия hE N3 Q N5 N5 N3sE N3sE N3sE"
 ROTATION_SHORT = "Алеша EQ/Ци Ци E/Сахароза EQ/Анастасия hEQ N5sE N5sE sE"
 
 MAIN_ATK = {S.ATK_PCT: 0.466 * 2, S.CRIT_VALUE: 0.622}       # АТК/АТК/крит
 MAIN_EM = {S.BASE_EM: 187.0 * 2, S.CRIT_VALUE: 0.622}        # МС/МС/крит
 
 #: Комбо Анастасии-ДД: теги отрезков — ANASTASIA_COMBO_DICT["dd_sc_sucrose_qiqi"] (anastasia.py)
-ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_sucrose_qiqi"]
+ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_15"]
 ANASTASIA_SHORT = ANASTASIA_COMBO_DICT["dd_sc_sucrose_qiqi_short"]
-SHORT_DEFAULT = True
+SHORT_DEFAULT = False
 ODETTE_ARTIFACTS = (DISENCHANTMENT,)
 
 
@@ -67,7 +68,7 @@ def anastasia_build(constellation: int = 1, weapon=ARTEMISIA, artifacts=(DISENCH
         artifacts=artifacts,
         extra_stats=merge_dicts(main_stats, STANDART_SUBSTAT_PRESET),
         extra_buffs=tuple(extra_buffs),
-        time=DD_TIME_SHORT if short else DD_TIME,
+        time=DD_TIME_SHORT if short else DD_TIME_15,
     )
 
 
@@ -138,7 +139,7 @@ def team_name(short: bool = SHORT_DEFAULT, anastasia_c: int = 1, anastasia_weapo
     return (f"C{anastasia_c}R{anastasia_weapon.refinement} Анастасия" + (" (ДД, короткое)" if short else " (ДД, полное)") + (f" ({anastasia_weapon.name})" if anastasia_weapon.name != ARTEMISIA.name else "") + ", " + f"C{qiqi_c}R{qiqi_weapon.refinement} Ци Ци" + ", " + f"C{sucrose_c}R{sucrose_weapon.refinement} Сахароза" + ", " + f"C{alyosha_c}R{alyosha_weapon.refinement} Алеша")
 
 
-VARIANTS = ({}, {"short": False})
+VARIANTS = ({}, {"short": True})
 
 BASE_NAME = team_name()
 

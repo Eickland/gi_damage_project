@@ -205,17 +205,17 @@ GILDED = ArtifactSet(
 
 
 STELLAR_SET = ArtifactSet(
-    name="Звёздный сет",
+    name="Эпохальное пришествие",
     pieces=4,
     stats_by_pieces={
         # 2 предмета: +18% атаки носителю
         2: {S.ATK_PCT: 0.18},
     },
     buffs_by_pieces={
-        4: (Buff("crit_value.cryo", 0.40 * 2, target=SELF,
+        4: (Buff("crit_value.cryo", 0.80, target=SELF,
                  source="Звёздный сет 4ч: +40% крит. шанса носителю (работает и вне поля)"),),
     },
-    note="Название набора пока неизвестно.",
+    note="",
 )
 
 ALL = {a.name: a for a in (INSTRUCTOR, VIRIDESCENT, MILLELITH, HEART_OF_FORGE)}

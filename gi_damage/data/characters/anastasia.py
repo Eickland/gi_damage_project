@@ -102,7 +102,7 @@ C3_TRIUMPH_MV = {"sc": 4.7317, "ssw": 7.0975}
 C3_DD_BURST_MV = {"sc": 6.6243, "ssw": 9.9365}
 C3_DOOM1_CRYO_MV = 0.5678
 #: бета: новые множители × прежнее соотношение C3 / ур. 10 (≈1.1806)
-C3_DOOM_SG = {"sc": (2.3658, 2.8393, 3.3126), "ssw": (3.5488, 4.2583, 4.9677)}
+C3_DOOM_SG = {"sc": (1.4191, 2.3659, 3.3128), "ssw": (2.1298, 3.5489, 4.968)}
 # C5: навык +3 ур.
 C5_TAP_MV = 2.5117
 C5_DD_HOLD_MV = 3.349
@@ -110,8 +110,8 @@ C5_CROWN_CRYO_MV = 1.36
 C5_CROWN_MV = {"sc": 0.714, "ssw": 1.071}
 C5_SPEAR_CRYO = {1: 1.3323, 2: 0.698, 3: 1.6947, 4: 0.6251, 5: 0.7529}
 #: бета: новые множители × прежнее соотношение C5 / ур. 10 (≈1.1805)
-C5_SPEAR_SG = {"sc": {1: 1.0967, 2: 1.1487, 3: 1.3943, 4: 1.5217, 5: 1.8559},
-               "ssw": {1: 1.6446, 2: 1.7236, 3: 2.0921, 4: 2.2819, 5: 2.7849}}
+C5_SPEAR_SG = {"sc": {1: 0.9209, 2: 0.9649, 3: 1.1713, 4: 1.3387, 5: 1.6335},
+               "ssw": {1: 1.3813, 2: 1.4474, 3: 1.7569, 4: 2.0081, 5: 2.4501}}
 
 REQUIEM_SSW_MULT = 1.10           # Requiem (SSW): базовый множитель реакций ×1.10 (бета; было ×1.15)
 
@@ -382,13 +382,13 @@ DD_HOLD_MV = 2.8368                                  # навык удержан
 DD_BURST_MV = {"sc": 5.6112, "ssw": 8.4168}          # The Evernight Yields to Dawn
 #: Копьё: (крио множитель, инстансов) и звёздный инстанс на удар
 SPEAR_CRYO = {1: (1.1286, 1), 2: (0.5913, 2), 3: (1.4355, 1), 4: (0.5295, 3), 5: (0.6378, 3)}
-#: бета: SC 70.6/74/89.8/97.9/119.5% → 92.9/97.3/118.1/128.9/157.2%,
-#:       SSW 105.9/110.9/134.7/146.9/179.2% → 139.3/146/177.2/193.3/235.9%
-SPEAR_SG = {"sc": {1: 0.929, 2: 0.973, 3: 1.181, 4: 1.289, 5: 1.572},
-            "ssw": {1: 1.393, 2: 1.46, 3: 1.772, 4: 1.933, 5: 2.359}}
-#: бета: SC 120.2/160.3/200.4% → 200.4/240.5/280.6%,
-#:       SSW 180.4/240.5/300.6% → 300.6/360.7/420.8%
-DOOM_SG = {"sc": (2.004, 2.405, 2.806), "ssw": (3.006, 3.607, 4.208)}
+#: бета: SC 92.9/97.3/118.1/128.9/157.2% → 78.01/81.74/99.22/113.4/138.37%,
+#:       SSW 139.3/146/177.2/193.3/235.9% → 117.01/122.61/148.83/170.11/207.55%
+SPEAR_SG = {"sc": {1: 0.7801, 2: 0.8174, 3: 0.9922, 4: 1.134, 5: 1.3837},
+            "ssw": {1: 1.1701, 2: 1.2261, 3: 1.4883, 4: 1.7011, 5: 2.0755}}
+#: бета: 1-я стадия SC/SSW 200.4/300.6% → 120.2/180.4%;
+#:       2-я стадия 240.5/360.7% → 200.4/300.6%; 3-я без изменений.
+DOOM_SG = {"sc": (1.202, 2.004, 2.806), "ssw": (1.804, 3.006, 4.208)}
 DOOM1_CRYO_MV, DOOM1_CRYO_HITS = 0.481, 5            # 1-я стадия: крио 48.1% × 5
 DD_LOOPS = 3                                         # (N5 sE) × 3
 DD_HEQ_TIME, DD_N5_TIME, DD_SE_TIME = 3.1, 2.8, 1.5
@@ -402,7 +402,7 @@ def dd_time(n5: int = DD_LOOPS) -> float:
 DD_TIME = dd_time(3)          # hEQ (N5 sE)×3      — 16.0 с
 DD_TIME_SHORT = dd_time(2)    # hEQ N5sE N5sE sE   — 13.2 с
 
-C2_GLORY_MULT = 1.25                                 # C2 Слава: 125% урона
+C2_GLORY_MULT = 1.3                                 # C2 Слава: 130% урона
 C6_GLORY_DOOM3 = 2.5                                 # C6 Слава: 3-я стадия ×250% (бета; было ×200%)
 C6_GLORY_SG_BONUS = 0.20                             # C6 Слава: +20% урона SG себе
 DD_GLORY_UNITS = 4                                   # своя Слава + Слава троих запечатанных
@@ -532,6 +532,101 @@ def anastasia_dd(mode: str = "sc", seg_tags: Sequence[Sequence[str]] = ((ON,),) 
                        kind="skill", multipliers=g),),
         },
     )
+
+
+DD_TIME_15 = 15.0
+
+#: Общее комбо 15 с: hE N3 Q N5 N5 N3sE N3sE N3sE.
+#: Полные окна — hE/N3/Q и первый N5; второй N5 — cats/seven; три N3sE —
+#: cats/seven → seven → seven. Это то же затухание, что в старом dd_sc,
+#: растянутое на два дополнительных отрезка.
+_SEG_15 = (
+    (ON, NOBLE, CATS_TAIL, SEVEN_SACRED, INST, TTDS_FULL, TTDS_HALF,
+     VV_CRYO, SUCROSE_PASSIVE),
+    (ON, NOBLE, CATS_TAIL, SEVEN_SACRED, INST, TTDS_FULL, TTDS_HALF,
+     VV_CRYO, SUCROSE_PASSIVE),
+    (ON, CATS_TAIL, SEVEN_SACRED, INST, TTDS_FULL, TTDS_HALF, SUCROSE_PASSIVE,VV_CRYO),
+    (ON, CATS_TAIL, SEVEN_SACRED, TTDS_FULL, TTDS_HALF,VV_CRYO),
+    #: C6 Дионы должна работать на всех 6 отрезках комбо.
+    (ON, CATS_TAIL, SEVEN_SACRED),
+    (ON, CATS_TAIL, SEVEN_SACRED),
+)
+
+
+def anastasia_dd_15(mode: str = "sc",
+                    seg_tags: Sequence[Sequence[str]] = _SEG_15) -> Character:
+    """Анастасия-ДД: hE N3 Q N5 N5 N3sE N3sE N3sE (15 с).
+
+    seg_tags: 6 наборов тегов:
+      0 — hE + N3 + Q;
+      1, 2 — N5 №1 и N5 №2;
+      3, 4, 5 — N3 + sE (Annihilation 1/2/3).
+    """
+    if mode not in ("sc", "ssw"):
+        raise ValueError(f"mode должен быть 'sc' или 'ssw', а не {mode!r}")
+    segs = [tuple(t) for t in seg_tags]
+    if len(segs) != 6:
+        raise ValueError("для комбо 15 с нужно 6 наборов тегов")
+    direct = stellar_conduct if mode == "sc" else stellar_swirl
+    label = "SC" if mode == "sc" else "SSW"
+    g = ("glory_c2",)
+
+    sources = [
+        elemental("Навык удержанием — начальный урон", "atk", DD_HOLD_MV,
+                  "cryo", "skill", [occ(1, *segs[0])]),
+    ]
+    # Начальный N3.
+    for n in range(1, 4):
+        mv, inst = SPEAR_CRYO[n]
+        sources.append(elemental(f"Копьё {n}-й удар — крио", "atk", mv,
+                                 "cryo", "normal",
+                                 [occ(inst, *segs[0])], multipliers=g))
+        sources.append(direct(f"Копьё {n}-й удар — {label}", "atk",
+                              SPEAR_SG[mode][n], "cryo",
+                              [occ(1, *segs[0])], kind="normal", multipliers=g))
+    # Q после начального N3.
+    sources.append(direct(f"Взрыв «The Evernight Yields to Dawn» ({label})",
+                          "atk", DD_BURST_MV[mode], "cryo",
+                          [occ(1, *segs[0])], kind="burst", multipliers=g))
+    # Два N5.
+    for seg in segs[1:3]:
+        for n in range(1, 6):
+            mv, inst = SPEAR_CRYO[n]
+            sources.append(elemental(f"Копьё {n}-й удар — крио", "atk", mv,
+                                     "cryo", "normal",
+                                     [occ(inst, *seg)], multipliers=g))
+            sources.append(direct(f"Копьё {n}-й удар — {label}", "atk",
+                                  SPEAR_SG[mode][n], "cryo",
+                                  [occ(1, *seg)], kind="normal", multipliers=g))
+    # Три N3sE: N3 + Annihilation.
+    for seg in segs[3:]:
+        for n in range(1, 4):
+            mv, inst = SPEAR_CRYO[n]
+            sources.append(elemental(f"Копьё {n}-й удар — крио", "atk", mv,
+                                     "cryo", "normal",
+                                     [occ(inst, *seg)], multipliers=g))
+            sources.append(direct(f"Копьё {n}-й удар — {label}", "atk",
+                                  SPEAR_SG[mode][n], "cryo",
+                                  [occ(1, *seg)], kind="normal", multipliers=g))
+    sources.append(elemental("Annihilation 1 — крио", "atk", DOOM1_CRYO_MV,
+                             "cryo", "skill",
+                             [occ(DOOM1_CRYO_HITS, *segs[3])], multipliers=g))
+    for i, seg in enumerate(segs[3:]):
+        sources.append(direct(f"Annihilation {i + 1} — {label}", "atk",
+                              DOOM_SG[mode][i], "cryo",
+                              [occ(1, *seg)], kind="skill", multipliers=g))
+    return with_rotation(
+        ANASTASIA_DD_KIT,
+        sources=tuple(sources),
+        constellation_sources={
+            6: (direct(f"C6: Annihilation 3 ×250% ({label})", "atk",
+                       DOOM_SG[mode][2] * C6_GLORY_DOOM3, "cryo",
+                       [occ(1, *segs[5])], kind="skill", multipliers=g),),
+        },
+    )
+
+
+ANASTASIA_COMBO_DICT["dd_sc_15"] = anastasia_dd_15("sc")
 
 
 # --------------------------------------------------------------------------- #

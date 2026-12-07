@@ -28,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.core.search import plan_report
 from gi_damage.visual.cards import CSS, SCROLL_JS, fmt
+from gi_damage.visual.filters import FILTER_CSS, FILTER_HTML, FILTER_JS
 from gi_damage.visual.icons import IconStore
 from gi_damage.visual.rosters import ROSTER_CSS
 from gi_damage.visual.search import SEARCH_CSS
@@ -60,7 +61,7 @@ def compute_team(d: str, budget: int, text: bool) -> dict:
     card = render_plan(plan, f"Порядок инвестиций — {r0.team_name}", IconStore(),
                        sum(map(ord, d)) % 97)
     return {"name": r0.team_name, "dps": r0.dps, "top": last.best.result.dps,
-            "cost": last.cost, "card": card}
+            "cost": last.cost, "characters": list(r0.characters), "card": card}
 
 
 def main() -> int:
@@ -87,7 +88,7 @@ def main() -> int:
         body.append(f"<h2 class='grp'>{html.escape(gtitle)}</h2>")
         for d in folders:
             print(f"  {d} ...", end="", flush=True)
-            cfile = cache / f"{d}.b{args.budget}.v2.json" if cache else None
+            cfile = cache / f"{d}.b{args.budget}.v3.json" if cache else None
             try:
                 if cfile and cfile.exists():
                     item = json.loads(cfile.read_text(encoding="utf-8"))
@@ -109,10 +110,13 @@ def main() -> int:
             n += 1
             name = html.escape(item["name"])
             card = SRC.sub(lambda m: f'data-i="{store_index(store, m.group(1))}"', item["card"])
+            chars = "|".join(html.escape(n, quote=True) for n in item.get("characters", []))
+            team_attr = html.escape(item["name"], quote=True)
             toc.append(f"<a href='#{d}' onclick=\"document.getElementById('{d}').open=true\">"
                        f"{name}<span class='d'>{fmt(item['dps'])} → {fmt(item['top'])}</span></a>")
             body.append(
-                f"<details class='team' id='{d}'><summary>{name}"
+                f"<details class='team' id='{d}' data-filter-block "
+                f"data-chars='{chars}' data-name='{team_attr}'><summary>{name}"
                 f"<span class='folder'>{d}</span><span class='d'>DPS {fmt(item['dps'])} → "
                 f"{fmt(item['top'])} (кост {item['cost']})</span></summary>"
                 f"<div class='rgrid' style='--cols:1'>{card}</div></details>")
@@ -120,8 +124,8 @@ def main() -> int:
     title = "Порядок инвестиций звёздных команд"
     page = (f"<!doctype html><html lang='ru'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{title}</title><style>{CSS}{ROSTER_CSS}{SEARCH_CSS}{EXTRA_CSS}</style></head><body>"
-            f"<h1>{title}</h1>"
+            f"<title>{title}</title><style>{FILTER_CSS}{CSS}{ROSTER_CSS}{SEARCH_CSS}{EXTRA_CSS}</style></head><body>"
+            f"{FILTER_HTML}<h1>{title}</h1>"
             f"<p class='rot' style='margin:0 20px 8px'>{n} отрядов, кост до {args.budget}. "
             f"Старт — базовая линия (все персонажи куплены, без сигн и созвездий, кроме "
             f"бесплатных); 1 кост = созвездие или R1/пробуждение сигны. На каждом косте — "
@@ -131,7 +135,7 @@ def main() -> int:
             f"<button onclick=\"document.querySelectorAll('details.team')"
             f".forEach(e=>e.open=false)\">Свернуть всё</button></div>"
             f"<nav class='toc'>{''.join(toc)}</nav>{''.join(body)}"
-            f"{store.script()}{SCROLL_JS}</body></html>")
+            f"{store.script()}{FILTER_JS}{SCROLL_JS}</body></html>")
     out = Path(args.out)
     out.write_text(page, encoding="utf-8")
     if unfinished:

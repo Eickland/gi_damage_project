@@ -29,7 +29,8 @@ from ...data.artifacts import *
 from ...data.artifacts_presets import *
 from ...data.tags import *
 from ...data.characters.danika import C2_ACTIVE_STACKS, C2_OTHER_STACKS, tag_stellar_conduct_hits
-from ...data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME, DD_TIME_SHORT
+from ...data.characters.anastasia import (ANASTASIA_COMBO_DICT, DD_TIME_15,
+                                          DD_TIME_SHORT)
 from ...data.characters.sucrose import SUCROSE_COMBO_DICT
 from ...data.characters.alyosha import ALYOSHA_COMBO_DICT
 from ...data.characters.diona import DIONA_COMBO_DICT
@@ -41,10 +42,10 @@ TEAM_BUFFS = (
 )
 
 #: Время каждого персонажа в ротации (секунды)
-TIMES = {"Анастасия": DD_TIME, "Сахароза": 1.6, "Алеша": 1.9, "Диона": 2.3}
+TIMES = {"Анастасия": DD_TIME_15, "Сахароза": 1.6, "Алеша": 1.9, "Диона": 2.3}
 
-ROTATION = "Алеша EQ/Диона EQ/Сахароза EQ/Анастасия hEQ (N5 sE)×3"
-ROTATION_SHORT = ROTATION.replace("hEQ (N5 sE)×3", "hEQ N5sE N5sE sE")
+ROTATION = "Алеша EQ/Диона EQ/Сахароза EQ/Анастасия hE N3 Q N5 N5 N3sE N3sE N3sE"
+ROTATION_SHORT = "Алеша EQ/Диона EQ/Сахароза EQ/Анастасия hEQ N5sE N5sE sE"
 
 MAIN_ATK = {S.ATK_PCT: 0.466 * 2, S.CRIT_VALUE: 0.622}       # АТК/АТК/крит
 MAIN_EM = {S.BASE_EM: 187.0 * 2, S.CRIT_VALUE: 0.622}        # МС/МС/крит
@@ -52,7 +53,7 @@ FULL_ATK = {S.ATK_PCT: 0.466 * 3}                            # АТК/АТК/А�
 
 
 #: Комбо с +1 стаком Polestar (Requiem Анастасии): полное и короткое
-ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_sucrose_diona"]
+ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_15"]
 ANASTASIA_SHORT = ANASTASIA_COMBO_DICT["dd_sc_sucrose_diona_short"]
 SUCROSE = SUCROSE_COMBO_DICT["cryo_burst_combo"]
 ALYOSHA = ALYOSHA_COMBO_DICT["sc_combo"]

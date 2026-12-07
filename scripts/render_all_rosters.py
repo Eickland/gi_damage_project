@@ -23,44 +23,19 @@ import contextlib
 import html
 import importlib
 import io
-import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.visual.cards import CSS, SCROLL_JS, fmt
+from gi_damage.visual.filters import FILTER_CSS, FILTER_HTML, FILTER_JS
 from gi_damage.visual.icons import IconStore
 from gi_damage.visual.rosters import ROSTER_CSS, RosterBook, render_roster, render_swaps
 from gi_damage.visual.standard_rosters import add_standard_sections
-from scripts.render_new_teams_pdf import GROUPS
+from scripts.render_new_teams_pdf import GROUPS, SharedIconStore
 
 DEFAULT_OUT = "ростеры звездных команд.html"
-
-
-class SharedIconStore(IconStore):
-    """Иконки по номеру: <img data-i="N">, сами картинки — один раз в конце."""
-
-    def __init__(self, *a, **kw):
-        super().__init__(*a, **kw)
-        self.uris: list[str] = []
-        self.index: dict[str, int] = {}
-
-    def img(self, kind: str, name: str, css_class: str = "") -> str:
-        uri = self.data_uri(kind, name)
-        if not uri:
-            return super().img(kind, name, css_class)
-        if uri not in self.index:
-            self.index[uri] = len(self.uris)
-            self.uris.append(uri)
-        title = html.escape(name, quote=True)
-        return (f'<img class="{css_class}" data-i="{self.index[uri]}" '
-                f'alt="{title}" title="{title}">')
-
-    def script(self) -> str:
-        return ("<script>const ICONS=" + json.dumps(self.uris) + ";"
-                "document.querySelectorAll('img[data-i]').forEach(e=>{e.src=ICONS[+e.dataset.i];});"
-                "</script>")
 
 
 EXTRA_CSS = """
@@ -166,8 +141,12 @@ def main() -> int:
             n_sections += len(book.sections)
             toc.append(f"<a href='#{d}' onclick=\"document.getElementById('{d}').open=true\">"
                        f"{html.escape(base.team_name)}<span class='d'>{fmt(base.dps)}</span></a>")
+            chars = "|".join(html.escape(n, quote=True) for n in base.characters)
+            team_attr = html.escape(base.team_name, quote=True)
             body.append(
-                f"<details class='team' id='{d}'><summary>{html.escape(base.team_name)}"
+                f"<details class='team' id='{d}' data-filter-block "
+                f"data-chars='{chars}' data-name='{team_attr}'>"
+                f"<summary>{html.escape(base.team_name)}"
                 f"<span class='folder'>{d}</span><span class='d'>DPS {fmt(base.dps)} · "
                 f"{base.rotation_time:g} с</span></summary>"
                 f"<div class='rgrid' style='--cols:{max(1, args.columns)}'>"
@@ -176,8 +155,8 @@ def main() -> int:
     title = "Ростеры звёздных команд"
     page = (f"<!doctype html><html lang='ru'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{title}</title><style>{CSS}{ROSTER_CSS}{EXTRA_CSS}</style></head><body>"
-            f"<h1>{title}</h1>"
+            f"<title>{title}</title><style>{FILTER_CSS}{CSS}{ROSTER_CSS}{EXTRA_CSS}</style></head><body>"
+            f"{FILTER_HTML}<h1>{title}</h1>"
             f"<p class='rot' style='margin:0 20px 8px'>{n_teams} отрядов, {n_sections} ростеров. "
             f"База каждого отряда — первая команда из all_teams(); «% от базы» — к ней.</p>"
             f"<div class='tools'><button onclick=\"document.querySelectorAll('details.team')"
@@ -185,7 +164,7 @@ def main() -> int:
             f"<button onclick=\"document.querySelectorAll('details.team')"
             f".forEach(e=>e.open=false)\">Свернуть всё</button></div>"
             f"<nav class='toc'>{''.join(toc)}</nav>{''.join(body)}"
-            f"{store.script()}{SCROLL_JS}</body></html>")
+            f"{store.script()}{FILTER_JS}{SCROLL_JS}</body></html>")
     out = Path(args.out)
     out.write_text(page, encoding="utf-8")
     print(f"HTML: {out.resolve()}  ({out.stat().st_size / 1e6:.1f} МБ, "

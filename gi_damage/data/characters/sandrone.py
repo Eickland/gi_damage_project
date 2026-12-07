@@ -112,8 +112,8 @@ SANDRONE_COMBO_DICT = {
             "Charged Attack Condensed Beam Stellar-Conduct": lambda s: replace(s, occurrences=[
                 occ(5, ON, INST, VV_CRYO, TTDS_FULL, TTDS_HALF, CATS_TAIL, SEVEN_SACRED),
                 occ(1, ON, VV_CRYO, TTDS_FULL, TTDS_HALF, CATS_TAIL),
-                occ(2, ON, VV_CRYO, INST),
-                occ(4, ON, VV_CRYO, INST, CATS_TAIL, SEVEN_SACRED),
+                occ(2, ON, VV_CRYO),
+                occ(3, ON, VV_CRYO, SEVEN_SACRED),
                 ]),
             "Prism Shot Stellar-Conduct DMG": lambda s: replace(s, occurrences=[
                 occ(1, ON, VV_CRYO, TTDS_FULL, TTDS_HALF, CATS_TAIL, SEVEN_SACRED),
@@ -125,8 +125,8 @@ SANDRONE_COMBO_DICT = {
                 occ(5, ON, INST, VV_CRYO, TTDS_FULL, TTDS_HALF, CATS_TAIL, SEVEN_SACRED),
                 occ(1, ON, VV_CRYO, TTDS_FULL, TTDS_HALF, CATS_TAIL),
                 occ(2, ON, VV_CRYO, INST, SANDRONE_CA_STACKS_1),
-                occ(2, ON, VV_CRYO, INST, CATS_TAIL, SEVEN_SACRED, SANDRONE_CA_STACKS_2),
-                occ(2, ON, VV_CRYO, INST, CATS_TAIL, SEVEN_SACRED, SANDRONE_CA_STACKS_3),
+                occ(2, ON, VV_CRYO, CATS_TAIL, SEVEN_SACRED, SANDRONE_CA_STACKS_2),
+                occ(1, ON, VV_CRYO, SEVEN_SACRED, SANDRONE_CA_STACKS_3),
                 ]),
             "Prism Shot Stellar-Conduct DMG": lambda s: replace(s, occurrences=[
                 occ(1, ON, VV_CRYO, TTDS_FULL, TTDS_HALF, CATS_TAIL, SEVEN_SACRED),
@@ -146,7 +146,7 @@ SANDRONE_COMBO_DICT = {
                           "atk", 0.8, "cryo",
                           [occ(4, ON, INST, TTDS_HALF, TTDS_FULL, VV_CRYO, CATS_TAIL, SEVEN_SACRED),
                            occ(2, ON, INST, VV_CRYO, CATS_TAIL, SEVEN_SACRED),
-                           occ(2, ON, INST, VV_CRYO, SEVEN_SACRED),
+                           occ(2, ON, SEVEN_SACRED),
                            ]),
         ),
     },

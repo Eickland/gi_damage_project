@@ -119,8 +119,8 @@ VODYANITSA_KIT = Character(
 #  Без вихря на поле те же эффекты работают на ГИДРО и КРИО урон, а не на
 #  урон звёздного рассеивания. Эти баффы добавляются только в комбо
 #  "sc_off_field", поэтому отряды звёздного рассеивания ("off_field") не меняются.
-#  В отрядах звёздного проводника Водяница — опциональный слот: элементального
-#  урона там мало, основная польза — от C2/C6.
+#  В отрядах звёздного проводника Водяница — опциональный слот:
+#  основная польза — от C1/C2, C6 здесь не работает.
 #
 #  Lead Vocal: удар активного персонажа, помеченный VODYA_LEAD_ELEM, получает
 #      +140 за каждую 1000 HP Водяницы свыше 40000 (макс. 3500) — плоская
@@ -129,7 +129,8 @@ VODYANITSA_KIT = Character(
 #  C2 «Two Voices in Black and White»: +50% КУ гидро и крио урона активного
 #      персонажа — ко ВСЕМУ гидро/крио урону, включая звёздный проводник
 #      (теги удара: стихия + тип + модель, ключ "crit_value.cryo" ловит все).
-#  C6: «Two Voices» — всему отряду (и вне поля), +60% гидро и крио урона.
+#  C6 — созвездие звездного рассеивания: в отрядах звёздного проводника
+#      его баффы не применяются.
 
 SC_MODE_BUFFS = tuple(
     Buff(key, lambda ctx: vodyanitsa_elem_bonus(_vodya_hp(ctx)),
@@ -145,15 +146,6 @@ SC_MODE_CONSTELLATION_BUFFS = {
     2: tuple(
         Buff(f"crit_value.{el}", 0.50, target=TEAM, requires=(ON,),
              source=f"C2: Two Voices in Black and White, +50% КУ {name} урона активному")
-        for el, name in (("hydro", "гидро"), ("cryo", "крио"))
-    ),
-    6: tuple(
-        Buff(f"crit_value.{el}", 0.50, target=TEAM, requires=(OFF,),
-             source=f"C6: Two Voices in Black and White всему отряду, +50% КУ {name} урона")
-        for el, name in (("hydro", "гидро"), ("cryo", "крио"))
-    ) + tuple(
-        Buff(f"dmg_bonus.{el}", 0.60, target=TEAM,
-             source=f"C6: Song of Ages Past, +60% {name} урона")
         for el, name in (("hydro", "гидро"), ("cryo", "крио"))
     ),
 }

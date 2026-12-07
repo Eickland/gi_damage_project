@@ -16,7 +16,7 @@ from ...core.utilits import merge_dicts
 from ...data.artifacts import *
 from ...data.artifacts_presets import *
 from ...data.tags import *
-from ...data.characters.wriothesley import WRIO_COMBO_DICT
+from ...data.characters.wriothesley import WRIO_COMBO_DICT,WRIO_4N5CA_N3_TIME
 from ...data.characters.odette import (odette_burst_buffs, ODETTE_BURST_TIME,
                                        ODETTE_COMBO_DICT, ODETTE_BURST_SOURCES)
 from ...data.characters.yae import YAE_COMBO_DICT
@@ -29,9 +29,9 @@ TEAM_BUFFS = (
 )
 
 #: Время каждого персонажа в ротации (секунды)
-TIMES = {"Ризли": 10.1, "Одетта": 2.4, "Яэ Мико": 2.4, "Николь": 1.4}
+TIMES = {"Ризли": WRIO_4N5CA_N3_TIME, "Одетта": 2.4, "Яэ Мико": 2.4, "Николь": 1.4}
 
-ROTATION = "Одетта EE/Яэ EEE/Николь E/Ризли 3×(N5 CA)"
+ROTATION = "Одетта EE/Яэ EEE/Николь E/Ризли 4×(N5 CA)N3"
 
 #: Николь: 2+2 на АТК (по 18% АТК с каждой пары)
 NICOLE_ARTIFACTS = (HEART_OF_FORGE.at(2), SCARLET_PROOF.at(2))
@@ -47,7 +47,7 @@ def wriothesley_build(constellation: int = 1, weapon=WANDERER_SONG_CRYO.at(5),
                       main_stats={S.ATK_PCT: 0.466 * 2, S.CRIT_VALUE: 0.622},
                       extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
-        character=WRIO_COMBO_DICT["sc_n5ca"],
+        character=WRIO_COMBO_DICT["sc_4n5ca_n3"],
         constellation=constellation,
         weapon=weapon,
         artifacts=artifacts,
@@ -82,7 +82,7 @@ def yae_build(constellation: int = 1, weapon=ECHOES.at(5), artifacts=(DISENCHANT
               main_stats={S.ATK_PCT: 0.466 * 2, S.CRIT_VALUE: 0.622},
               extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
-        character=YAE_COMBO_DICT["yae_sc_wrio_combo"],
+        character=YAE_COMBO_DICT["yae_sc_short_combo"],
         constellation=constellation,
         weapon=weapon,
         artifacts=artifacts,
