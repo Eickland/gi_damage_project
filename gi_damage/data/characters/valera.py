@@ -68,6 +68,7 @@ VALERA_KIT = Character(
     default_field=OFF,
     polar_always=1.33,   # стаки Polestar отряду
     crit_mode="balance",
+    support_stats=(S.ATK_PCT, S.FLAT_ATK),   # Offensive Directive считается от АТК
     stats={
         S.BASE_ATK: 255.0,
         S.ATK_PCT: 0.24,

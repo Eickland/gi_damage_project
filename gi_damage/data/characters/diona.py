@@ -18,6 +18,7 @@ DIONA_KIT = Character(
     default_field=OFF,
     polar_always=1.8,   # стаки Polestar отряду
     crit_mode="balance",
+    support_stats=(S.HP_PCT, S.FLAT_HP),   # щит Дионы
     stats={
         S.BASE_ATK: 212.0,
         S.CRIT_VALUE: 0.6,

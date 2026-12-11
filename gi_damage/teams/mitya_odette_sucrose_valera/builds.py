@@ -91,7 +91,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT, artifacts=(HEART_O
     )
 
 
-def sucrose_build(constellation: int = 6, weapon=TTDS_FULL_CATALYSATOR,
+def sucrose_build(constellation: int = 6, weapon=SACFRAG,
                   artifacts=(VIRIDESCENT,), extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
         character=SUCROSE_COMBO_DICT["electro_burst_combo"],
@@ -120,7 +120,7 @@ def valera_build(constellation: int = 0, weapon=FINALE, artifacts=(NOBLESSE,),
 
 def make_team(name: str, mitya_c: int = 0, mitya_weapon=SPINDLELUTE,
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
-              sucrose_c: int = 6, sucrose_weapon=TTDS_FULL_CATALYSATOR,
+              sucrose_c: int = 6, sucrose_weapon=SACFRAG,
               valera_c: int = 6, valera_weapon=FINALE,
               mitya_artifacts=MITYA_DISENCHANTMENT, odette_artifacts=(HEART_OF_FORGE,),
               sucrose_artifacts=(VIRIDESCENT,), valera_artifacts=(NOBLESSE,),

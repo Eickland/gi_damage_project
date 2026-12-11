@@ -1,0 +1,21 @@
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONIOENCODING=utf-8 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    TZ=Europe/Moscow
+
+WORKDIR /srv
+
+# Только код движка, скрипты, иконки и готовый список отрядов.
+COPY gi_damage ./gi_damage
+COPY scripts ./scripts
+COPY assets ./assets
+COPY combat_cards.json ./combat_cards.json
+
+RUN useradd --create-home --uid 10002 --shell /usr/sbin/nologin app
+USER app
+
+EXPOSE 8091
+
+CMD ["python", "-m", "scripts.constructor_server", "--host", "0.0.0.0", "--port", "8091"]

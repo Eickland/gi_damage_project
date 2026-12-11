@@ -88,6 +88,17 @@ class StatResolver:
         """Значение с предыдущей итерации (для динамических баффов)."""
         return self._compute(character, frozenset(st), max(0, self._current_depth - 1))
 
+    def active_buffs(self, character: str, st: State | Iterable[str]) -> List[Tuple[str, Buff]]:
+        """Все баффы, которые действуют на персонажа в состоянии `st`.
+
+        Возвращает список пар (владелец, Buff) в том же порядке, в котором
+        движок применяет их при расчёте статов. Полезно для отчётов:
+        «сколько баффов поймал персонаж в этом окне».
+        """
+        st = frozenset(st)
+        return [(owner, bf) for owner, bf in self._buffs
+                if bf.applies_to(owner, character) and bf.active_in(st)]
+
     # -- внутреннее ---------------------------------------------------------- #
     _current_depth = 0
 

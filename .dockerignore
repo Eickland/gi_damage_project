@@ -1,0 +1,11 @@
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+.invest_cache/
+.invest_cache_old/
+_backups/
+.vscode/
+tests/
+*.html
+*.pdf

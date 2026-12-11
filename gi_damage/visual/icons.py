@@ -175,7 +175,13 @@ class IconStore:
             if path is None:
                 self._cache[key] = None
             else:
-                mime = mimetypes.guess_type(path.name)[0] or "image/png"
+                mime = mimetypes.guess_type(path.name)[0]
+                if not mime:
+                    # На Windows mimetypes часто не знает webp — подставляем сами.
+                    mime = {".webp": "image/webp", ".png": "image/png",
+                            ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+                            ".svg": "image/svg+xml"}.get(path.suffix.lower(),
+                                                         "image/png")
                 raw = base64.b64encode(path.read_bytes()).decode("ascii")
                 self._cache[key] = f"data:{mime};base64,{raw}"
         return self._cache[key]

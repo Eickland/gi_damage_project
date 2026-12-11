@@ -9,3 +9,5 @@ _backups/
 .vscode/
 .invest_cache_old/
 .json
+.md
+.png

@@ -18,6 +18,7 @@ SUCROSE_KIT = Character(
     default_field=OFF,
     polar_always=1.0,   # стаки Polestar отряду
     crit_mode="balance",
+    support_stats=(S.BASE_EM, S.FLAT_EM),   # баффы Сахарозы считаются от её МС
     stats={
         S.BASE_ATK: 170.0,
         S.CRIT_VALUE: 0.6,
