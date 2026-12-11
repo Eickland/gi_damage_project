@@ -9,3 +9,10 @@ _backups/
 tests/
 *.html
 *.pdf
+!инвест звездных команд.html
+!звездные команды.html
+!ростеры звездных команд.html
+!инвест-4.html
+!инвест-5.html
+!инвест-6.html
+!combat_cards.json
