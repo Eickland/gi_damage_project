@@ -20,6 +20,7 @@ import argparse
 import json
 import multiprocessing
 import sys
+import time
 import traceback
 from collections import OrderedDict
 from concurrent.futures import ProcessPoolExecutor, TimeoutError as FutureTimeout
@@ -99,6 +100,68 @@ def load_team_index(path: str) -> list[dict]:
         return []
 
 
+class ComputeMetrics:
+    """Счётчики Prometheus для конструктора."""
+
+    buckets = (0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 5.0, 8.0)
+
+    def __init__(self):
+        self._lock = Lock()
+        self.results: dict[str, int] = {}
+        self.duration_sum = 0.0
+        self.duration_count = 0
+        self.bucket_counts = [0] * (len(self.buckets) + 1)
+        self.cache_hits = 0
+        self.teams = 0
+
+    def record(self, result: str, seconds: float = 0.0) -> None:
+        with self._lock:
+            self.results[result] = self.results.get(result, 0) + 1
+            if result in ("ok", "timeout", "error"):
+                self.duration_sum += seconds
+                self.duration_count += 1
+                for i, le in enumerate(self.buckets):
+                    if seconds <= le:
+                        self.bucket_counts[i] += 1
+                self.bucket_counts[-1] += 1
+
+    def hit(self) -> None:
+        with self._lock:
+            self.cache_hits += 1
+
+    def render(self) -> str:
+        with self._lock:
+            lines = [
+                "# HELP constructor_requests_total Запросы конструктора по результату.",
+                "# TYPE constructor_requests_total counter",
+            ]
+            for result, count in sorted(self.results.items()):
+                lines.append(
+                    f'constructor_requests_total{{result="{result}"}} {count}')
+            lines += [
+                "# HELP constructor_cache_hits_total Попадания в кэш карточек.",
+                "# TYPE constructor_cache_hits_total counter",
+                f"constructor_cache_hits_total {self.cache_hits}",
+                "# HELP constructor_compute_duration_seconds Длительность расчёта.",
+                "# TYPE constructor_compute_duration_seconds histogram",
+            ]
+            for i, le in enumerate(self.buckets):
+                lines.append(
+                    f'constructor_compute_duration_seconds_bucket{{le="{le:g}"}} '
+                    f"{self.bucket_counts[i]}")
+            lines.append(
+                f'constructor_compute_duration_seconds_bucket{{le="+Inf"}} '
+                f"{self.bucket_counts[-1]}")
+            lines += [
+                f"constructor_compute_duration_seconds_sum {self.duration_sum:g}",
+                f"constructor_compute_duration_seconds_count {self.duration_count}",
+                "# HELP constructor_teams Количество отрядов в каталоге.",
+                "# TYPE constructor_teams gauge",
+                f"constructor_teams {self.teams}",
+            ]
+            return "\n".join(lines) + "\n"
+
+
 class CardCache:
     def __init__(self, limit: int = 256):
         self.limit = max(1, limit)
@@ -124,6 +187,7 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "gi-constructor/1.0"
     team_index: list[dict] = []
     cache = CardCache()
+    metrics = ComputeMetrics()
     pool: ProcessPoolExecutor | None = None
     pool_factory = None
     slots = BoundedSemaphore(1)
@@ -131,6 +195,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, fmt: str, *args) -> None:  # noqa: A003
         sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
+
+    def _log_calc(self, team: str, selection: dict, result: str,
+                  seconds: float, cached: bool = False) -> None:
+        payload = {
+            "event": "constructor_compute",
+            "team": team,
+            "characters": len(selection or {}),
+            "result": result,
+            "duration_ms": round(seconds * 1000, 1),
+            "cached": cached,
+        }
+        print(json.dumps(payload, ensure_ascii=False), flush=True)
 
     def _send_json(self, payload, status: int = 200, headers=None) -> None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -170,6 +246,15 @@ class Handler(BaseHTTPRequestHandler):
                 "busy": self.slots._value == 0,  # noqa: SLF001
             })
             return
+        if parsed.path == "/metrics":
+            body = self.metrics.render().encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type",
+                             "text/plain; version=0.0.4; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if parsed.path == "/catalog":
             query = parse_qs(parsed.query)
             team_id = (query.get("team") or [""])[0]
@@ -207,14 +292,20 @@ class Handler(BaseHTTPRequestHandler):
 
         cache_key = team_id + "|" + json.dumps(selection, sort_keys=True,
                                                ensure_ascii=False)
+        started = time.monotonic()
         cached = self.cache.get(cache_key)
         if cached is not None:
+            elapsed = time.monotonic() - started
+            self.metrics.hit()
+            self._log_calc(team_id, selection, "cached", elapsed, True)
             self._send_json(cached)
             return
 
         # Один тяжёлый расчёт на воркер. Если занят — сразу отказ, без
         # очереди: иначе наплыв пользователей копит память и потоки.
         if not self.slots.acquire(blocking=False):
+            self.metrics.record("busy")
+            self._log_calc(team_id, selection, "busy", 0.0)
             self._send_json(
                 {"error": "конструктор занят, повторите через пару секунд"},
                 429, {"Retry-After": "2"},
@@ -228,6 +319,9 @@ class Handler(BaseHTTPRequestHandler):
                 result = future.result(timeout=self.compute_timeout)
             except FutureTimeout:
                 future.cancel()
+                elapsed = time.monotonic() - started
+                self.metrics.record("timeout", elapsed)
+                self._log_calc(team_id, selection, "timeout", elapsed)
                 self.reset_pool()
                 self._send_json(
                     {"error": "расчёт превысил лимит времени"},
@@ -235,10 +329,16 @@ class Handler(BaseHTTPRequestHandler):
                 )
                 return
             except ValueError as exc:
+                self.metrics.record("invalid")
+                self._log_calc(team_id, selection, "invalid",
+                               time.monotonic() - started)
                 self._send_json({"error": str(exc)}, 400)
                 return
             except Exception as exc:
                 traceback.print_exc()
+                elapsed = time.monotonic() - started
+                self.metrics.record("error", elapsed)
+                self._log_calc(team_id, selection, "error", elapsed)
                 self.reset_pool()
                 self._send_json(
                     {"error": f"{type(exc).__name__}: {exc}"}, 500)
@@ -246,6 +346,9 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             self.slots.release()
 
+        elapsed = time.monotonic() - started
+        self.metrics.record("ok", elapsed)
+        self._log_calc(team_id, selection, "ok", elapsed)
         self.cache.put(cache_key, result)
         self._send_json(result)
 
@@ -273,6 +376,8 @@ def main() -> int:
 
     Handler.team_index = load_team_index(args.cards)
     Handler.cache = CardCache(args.cache)
+    Handler.metrics = ComputeMetrics()
+    Handler.metrics.teams = len(Handler.team_index)
     Handler.compute_timeout = args.compute_timeout
     Handler.slots = BoundedSemaphore(max(1, args.max_concurrent))
     Handler.pool_factory = lambda: _new_pool(
