@@ -123,6 +123,15 @@ print(compare(roster.ranked("dps")))   # декартово произведен
 сопротивление цели), используйте `Roster(..., tweak=функция)` — пример есть
 в `scripts/run_mizuki_sucrose.py`.
 
+### Большие HTML-отчёты
+
+`scripts/render_all_rosters.py`, `render_all_invest.py`,
+`render_new_teams_pdf.py`, `render_teams_at_cost.py` и `render_cards.py`
+собирают большие страницы с общим фильтром из
+`gi_damage/visual/filters.py`: клик по персонажу включает его, второй клик
+исключает, третий сбрасывает; есть поиск и состояние в URL
+(`?inc=…&exc=…`).
+
 ---
 
 ## 4. Как добавить своё

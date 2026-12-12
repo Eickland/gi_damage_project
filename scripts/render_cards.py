@@ -5,6 +5,9 @@
     python -m scripts.render_cards --team mizuki_faruzan_cmc_odette --columns 2
     python -m scripts.render_cards --png                            # + PNG (нужен playwright)
 
+На странице есть общий фильтр: включение/исключение персонажей кликом по
+имени, состояние хранится в URL (`?inc=…&exc=…`).
+
 Текстовый вывод (python -m gi_damage.teams.<отряд>.rosters) работает как раньше.
 """
 

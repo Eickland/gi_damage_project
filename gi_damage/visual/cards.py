@@ -3,6 +3,7 @@
 Модуль читает только готовые TeamResult (см. core/engine.py), поэтому
 подходит и для отрядов из all_teams(), и для результатов Roster.run().
 Выход — один самодостаточный HTML-файл (картинки вшиты как data-URI).
+Страница получает общий фильтр по персонажам (включение/исключение).
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Sequence
 
+from .filters import FILTER_CSS, FILTER_HTML, FILTER_JS
 from .icons import IconStore
 
 #: цвета заголовков карточек — по кругу
@@ -255,10 +257,10 @@ def render_page(results: Sequence, title: str = "Расчёт отрядов",
                     for i, r in enumerate(results))
     return (f'<!doctype html><html lang="ru"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{html.escape(title)}</title><style>{CSS}</style></head><body>'
-            f'<h1>{html.escape(title)}</h1>'
+            f'<title>{html.escape(title)}</title><style>{FILTER_CSS}{CSS}</style></head><body>'
+            f'{FILTER_HTML}<h1>{html.escape(title)}</h1>'
             f'<div class="grid" style="--cols:{max(1, columns)}">{cards}</div>'
-            f'{SCROLL_JS}</body></html>')
+            f'{FILTER_JS}{SCROLL_JS}</body></html>')
 
 
 def save_cards(results: Sequence, path: str | Path, title: str = "Расчёт отрядов",
