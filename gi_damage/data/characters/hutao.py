@@ -29,7 +29,7 @@
 from __future__ import annotations
 from dataclasses import replace  # noqa: F401 — для patches= в файлах отрядов
 
-from ...core.buffs import SELF, Buff
+from ...core.buffs import SELF, TEAM, Buff
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.reactions import VAPORIZE_PYRO
 from ...core.sources import elemental, occ
@@ -141,6 +141,10 @@ HUTAO_KIT = Character(
         Buff(S.CRIT_VALUE, _scatterbloom_crit, target=SELF,
              source="Enlightenment: Scatterbloom: +40% крит. урона "
                     "при резонансе Ли Юэ"),
+        Buff(S.CRIT_RATE, 0.12, target=TEAM, requires=(ENLIGHTENED,),
+             source="Ху Тао: +12% крит. шанса всем Просветлённым"),
+        Buff(S.CRIT_VALUE, 0.24, target=TEAM, requires=(ENLIGHTENED,),
+             source="Ху Тао: +12% крит. шанса всем Просветлённым"),
     ),
     sources=(),
     constellations={
@@ -216,11 +220,13 @@ def _hutao_sources(*, with_burst: bool, blood_vape: float,
     sources = [
         elemental("N1", "atk", NA_MV[1] * na_mult, "pyro", "normal", [
             occ(4, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
-            occ(7, ON, PARAMITA),
+            occ(3, ON, PARAMITA, BANEWARD),
+            occ(4, ON, PARAMITA),
         ]),
         elemental("N2", "atk", NA_MV[2] * na_mult, "pyro", "normal", [
             occ(3, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
-            occ(8, ON, PARAMITA),
+            occ(3, ON, PARAMITA, BANEWARD),
+            occ(5, ON, PARAMITA),
         ]),
         elemental("N3", "atk", NA_MV[3] * na_mult, "pyro", "normal",
                   [occ(1, ON, PARAMITA)]),
@@ -231,7 +237,8 @@ def _hutao_sources(*, with_burst: bool, blood_vape: float,
                   extra_tags=(CLEANSING,)),
         elemental("Заряженная атака", "atk", CHARGED_MV * ca_mult,
                   "pyro", "charged",
-                  [occ(2, ON, PARAMITA, amplifying=VAPORIZE_PYRO)]),
+                  [occ(2, ON, PARAMITA, BANEWARD,
+                       amplifying=VAPORIZE_PYRO)]),
         elemental("Кровавый цветок", "atk", BLOOD_BLOSSOM_MV, "pyro", "skill",
                   ([occ(blood_vape, ON, PARAMITA,
                         amplifying=VAPORIZE_PYRO)] if blood_vape else [])
@@ -278,10 +285,12 @@ HUTAO_COMBO_DICT = {
         sources=(
             elemental("N1", "atk", NA_MV[1] * NA_LIYUE_MULT, "pyro", "normal",
                       [occ(8, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
-                       occ(15, ON, PARAMITA)]),
+                       occ(5, ON, PARAMITA, BANEWARD),
+                       occ(10, ON, PARAMITA)]),
             elemental("N2", "atk", NA_MV[2] * NA_LIYUE_MULT, "pyro", "normal",
                       [occ(6, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
-                       occ(16, ON, PARAMITA)]),
+                       occ(3, ON, PARAMITA, BANEWARD),
+                       occ(13, ON, PARAMITA)]),
             elemental("Заряженная атака (Очищение)", "atk",
                       CHARGED_MV * CA_LIYUE_MULT, "pyro", "charged",
                       [occ(8, ON, PARAMITA, CLEANSING,

@@ -170,7 +170,8 @@ YELAN_COMBO_DICT = {
                       [occ(8, OFF, NOBLE, CLEANSING_OFF)],
                       extra_tags=(CLEANSING_OFF,)),
             elemental(THROW_NAME, "hp", THROW_MV, "hydro", "burst",
-                      [occ(19, OFF, NOBLE), occ(18, OFF)]),
+                      [occ(8, OFF, BANEWARD_OFF),
+                       occ(19, OFF, NOBLE), occ(10, OFF)]),
             # Enlightenment: Jadecaster — усиленный Exquisite Breakthrough Barb.
             elemental("Exquisite Breakthrough Barb", "hp", 0.128, "hydro",
                       "burst", [occ(1, OFF)],

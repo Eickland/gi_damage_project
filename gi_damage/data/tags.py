@@ -157,6 +157,11 @@ CLEANSING = "cleansing"
 CLEANSING_OFF = "cleansing_off"
 #: Удары Breakthrough Barb / Exquisite Breakthrough Barb Е Лань.
 BREAKTHROUGH = "breakthrough"
+#: «Просветлённый» персонаж Ли Юэ (Enlightenment: Baneward).
+ENLIGHTENED = "enlightened"
+#: Дополнительный стак Очищения от Baneward.
+BANEWARD = "baneward"
+BANEWARD_OFF = "baneward_off"
 #: 1+ персонажей Нодкрая: «Зарождающееся сияние» (Nascent Gleam).
 MOONSIGN = "moonsign"
 #: 2+ персонажей Нодкрая: «Лунное знамение» / «Высшее сияние» (Ascendant Gleam).
@@ -171,4 +176,5 @@ __all__ = ["ON", "OFF", "INST", "DREAM", "FROSTGLOW",
            "ZIBAI_C1","FIELD_CATALOG","NIGHTINGALE","PALE_HYMN","SUCROSE_PASSIVE","AUBADE_SPECIAL","DANIKA_C2","DANIKA_SNAPSHOT",
            "FACTION_NODKRAI","FACTION_WITCHCRAFT","MOONSIGN","MOON_OMEN","WITCHCRAFT_COVEN",
            "FACTION_LIYUE","PARAMITA","ARCANE_PROJECTION","FACTION_NATLAN",
-           "CLEANSING","CLEANSING_OFF","BREAKTHROUGH"]
+           "CLEANSING","CLEANSING_OFF","BREAKTHROUGH","ENLIGHTENED",
+           "BANEWARD","BANEWARD_OFF"]

@@ -82,6 +82,19 @@ def _panorama_bonus(ctx) -> float:
     return min(PANORAMA_CAP, PANORAMA_PER_100 * ctx.own("atk") / 100.0)
 
 
+def _baneward_active(ctx) -> bool:
+    return sum(1 for name in ctx.elements()
+               if ctx.faction(name) == LIYUE) >= 2
+
+
+def _baneward_atk(ctx) -> float:
+    return 0.30 if _baneward_active(ctx) else 0.0
+
+
+def _baneward_cleansing(ctx, on_field: bool) -> float:
+    return _cleansing_value(ctx, on_field) if _baneward_active(ctx) else 0.0
+
+
 def _c3_skill(src):
     return replace(src, mv=SKILL_MV_C3)
 
@@ -128,6 +141,18 @@ PING_KIT = Character(
         Buff(S.DMG_BONUS, _panorama_bonus, target=TEAM,
              source="Сохранённая панорама: +1.6% элементального урона "
                     "за 100 АТК, максимум 40%"),
+        Buff(S.ATK_PCT, _baneward_atk, target=TEAM,
+             requires=(ENLIGHTENED,),
+             source="Enlightenment: Baneward: +30% АТК Пин и "
+                    "Просветлённым"),
+        Buff(S.FLAT_DMG,
+             lambda ctx: _baneward_cleansing(ctx, True),
+             target=TEAM, requires=(ENLIGHTENED, BANEWARD),
+             source="Baneward: дополнительный стак Очищения"),
+        Buff(S.FLAT_DMG,
+             lambda ctx: _baneward_cleansing(ctx, False),
+             target=TEAM, requires=(ENLIGHTENED, BANEWARD_OFF),
+             source="Baneward: дополнительный стак Очищения (E/Q)"),
     ),
     sources=(),
     constellations={
@@ -202,7 +227,7 @@ def _ping_sources(liyue2: bool):
             [occ(lake_plain, ON)]))
     sources.extend((
         elemental("Vista: Mountain Pavilion", "atk", VISTA_OFF_MV, "hydro",
-                  "burst", [occ(mountain, ON)]),
+                  "burst", [occ(mountain, ON, BANEWARD)]),
         elemental("Vista: Arbored Zithersong", "atk", VISTA_SELF_MV, "hydro",
                   "burst", [occ(zither, ON)]),
     ))

@@ -31,7 +31,7 @@ from ...data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
 from ...data.characters.zhongli import (ZHONGLI_COMBO_DICT, ZHONGLI_NAME,
                                         ZHONGLI_TIME)
 from ...data.tags import NOBLE, ON, PARAMITA, THEOSIS
-from ...data.weapons import (BALLAD_OF_THE_FJORDS, FAV_LANCE, FAV_SWORD,
+from ...data.weapons import (BALLAD_OF_THE_FJORDS, FAV_LANCE, FAV_SWORD,DEATHMATCH,
                              OATHSWORN_EYE)
 
 # Главные статы. Сабстаты добавляются пресетом (стандартным), а не
@@ -96,7 +96,7 @@ def xingqiu_build() -> Build:
 
 def zhongli_build() -> Build:
     return Build(character=ZHONGLI_COMBO_DICT["hold_e"], constellation=0,
-                 weapon=FAV_LANCE.at(5), artifacts=(EMPYREAN,),
+                 weapon=DEATHMATCH.at(1), artifacts=(EMPYREAN,),
                  extra_stats=stats_with_preset(ZHONGLI_MAIN_STATS), time=ZHONGLI_TIME)
 
 

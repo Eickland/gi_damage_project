@@ -20,7 +20,8 @@ from gi_damage.data.characters.xingqiu import XINGQIU_COMBO_DICT
 from gi_damage.data.characters.yelan import YELAN_COMBO_DICT
 from gi_damage.data.characters.zhongli import ZHONGLI_COMBO_DICT
 from gi_damage.data.factions import LIYUE
-from gi_damage.data.tags import CLEANSING, CLEANSING_OFF, ON
+from gi_damage.data.tags import (BANEWARD, BANEWARD_OFF, CLEANSING,
+                                 CLEANSING_OFF, ON)
 from gi_damage.visual import standard_rosters as R
 
 
@@ -93,6 +94,41 @@ class PingTest(unittest.TestCase):
         self.assertAlmostEqual(
             only_one.stat_resolver().stats("Носитель", frozenset()).dmg_bonus(),
             0.0)
+
+    def test_baneward_tag_and_extra_stacks(self) -> None:
+        hu_tao = Character(name="Ху Тао", element="pyro", faction=LIYUE,
+                           stats={})
+        one = Team("один", [_ping(0)])
+        two = Team("два", [_ping(0), Build(character=hu_tao)])
+        one_val = one.stat_resolver().stats(
+            PING_NAME, frozenset({BANEWARD})).flat_dmg()
+        two_val = two.stat_resolver().stats(
+            PING_NAME, frozenset({BANEWARD})).flat_dmg()
+        self.assertGreater(two_val, one_val)
+        self.assertAlmostEqual(
+            two.stat_resolver().stats(PING_NAME, frozenset()).get(S.ATK_PCT),
+            0.30)
+
+    def test_baneward_adds_eight_untagged_hits(self) -> None:
+        hu_tao = Build(character=HUTAO_COMBO_DICT["c1_no_q"])
+        hits = [o for s in hu_tao.all_sources() for o in s.occurrences
+                if BANEWARD in o.state]
+        self.assertEqual(sum(o.count for o in hits), 8.0)
+
+        yelan = Build(character=YELAN_COMBO_DICT["noble_burst"])
+        hits = [o for s in yelan.all_sources() for o in s.occurrences
+                if BANEWARD_OFF in o.state]
+        self.assertEqual(sum(o.count for o in hits), 8.0)
+
+        zhongli = Build(character=ZHONGLI_COMBO_DICT["hold_e"])
+        hits = [o for s in zhongli.all_sources() for o in s.occurrences
+                if BANEWARD in o.state]
+        self.assertEqual(sum(o.count for o in hits), 8.0)
+
+        ping = Build(character=PING_COMBO_DICT["eq_liyue2"])
+        hits = [o for s in ping.all_sources() for o in s.occurrences
+                if BANEWARD in o.state]
+        self.assertEqual(sum(o.count for o in hits), 8.0)
 
     def test_c4_and_c6(self) -> None:
         build = Build(character=PING_COMBO_DICT["eq"], constellation=6)

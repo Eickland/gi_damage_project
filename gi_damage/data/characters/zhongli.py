@@ -115,10 +115,10 @@ ZHONGLI_COMBO_DICT = {
                       extra_scaling=(("hp", DOMINANCE_OF_EARTH_HP),),
                       extra_tags=(CLEANSING,)),
             elemental("Каменная стела", "atk", STELE_MV, "geo", "skill",
-                      [occ(2, ON)],
+                      [occ(2, ON, BANEWARD)],
                       extra_scaling=(("hp", DOMINANCE_OF_EARTH_HP),)),
             elemental("Стела: Эмпирея", "hp", EMPYREAN_STELE_HP, "geo",
-                      "skill", [occ(10, ON)]),
+                      "skill", [occ(6, ON, BANEWARD), occ(4, ON)]),
         ),
     ),
 }

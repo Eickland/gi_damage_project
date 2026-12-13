@@ -41,6 +41,14 @@ class HuTaoBuffsTest(unittest.TestCase):
         self.assertAlmostEqual(sources["Заряженная атака"].mv,
                                CHARGED_MV * CA_LIYUE_MULT)
 
+    def test_crit_rate_for_enlightened(self) -> None:
+        ally = Character(name="Е Лань", element="hydro", faction=LIYUE, stats={})
+        team = Team("Ху Тао", [Build(character=HUTAO_KIT),
+                               Build(character=ally)])
+        stats = team.stat_resolver().stats("Е Лань", frozenset())
+        self.assertAlmostEqual(stats.crit_rate(), 0.12)
+        self.assertAlmostEqual(stats.get(S.CRIT_VALUE), 0.24)
+
     def test_new_constellations(self) -> None:
         c1 = Build(character=HUTAO_COMBO_DICT["c1_q"], constellation=1)
         c1_sources = {s.name: s for s in c1.all_sources()}

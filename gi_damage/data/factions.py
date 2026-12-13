@@ -40,9 +40,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, FrozenSet, Mapping, Tuple
 
-from .tags import (FACTION_LIYUE, FACTION_NATLAN, FACTION_NODKRAI,
-                   FACTION_WITCHCRAFT, MOONSIGN, MOON_OMEN,
-                   WITCHCRAFT_COVEN)
+from .tags import (ENLIGHTENED, FACTION_LIYUE, FACTION_NATLAN,
+                   FACTION_NODKRAI, FACTION_WITCHCRAFT, MOONSIGN,
+                   MOON_OMEN, WITCHCRAFT_COVEN)
 
 # --------------------------------------------------------------------------- #
 #  Имена фракций                                                               #
@@ -261,8 +261,13 @@ def resolve_factions(members: Mapping[str, str]) -> FactionState:
         if faction is None:
             # Незарегистрированная фракция: считаем, но резонансов нет.
             continue
+        tags = set()
         if faction.member_tag:
-            member_tags[name] = frozenset({faction.member_tag})
+            tags.add(faction.member_tag)
+        if faction.name == LIYUE:
+            tags.add(ENLIGHTENED)
+        if tags:
+            member_tags[name] = frozenset(tags)
 
     # Резонансы — по одной записи на фракцию (а не на каждого её члена).
     for faction_name, count in counts.items():
