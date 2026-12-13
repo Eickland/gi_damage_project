@@ -24,4 +24,4 @@ def all_teams():
         NAME, yelan(), YELAN_COMBO_DICT["noble_burst"],
         YELAN_COMBO_DICT["noble_burst"], times_a, times_b,
         ROTATION, ROTATION_B,
-        hydro_resonance=True, qing_millelith=True)}
+        hydro_resonance=True, qing_millelith=True,ttds_half= True,)}
