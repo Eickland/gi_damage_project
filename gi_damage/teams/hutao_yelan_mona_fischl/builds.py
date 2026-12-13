@@ -21,9 +21,9 @@ from ...data.weapons import (BALLAD_OF_THE_FJORDS, CODEX_FAVONIUS, FAV_BOW,
 
 NAME = "C1R0 Ху Тао, C0R0 Е Лань, C4R0 Мона, C6R0 Фишль"
 ROTATION = ("Е Лань E Q N2 / Фишль E/Q / Мона E Q N1 / "
-            "Ху Тао E 3(N2W N2C) 5(N2C)")
+            "Ху Тао E 3(N2W N2C) 6(N2CD)")
 
-HUTAO_TIME = 11.38
+HUTAO_TIME = 12
 YELAN_TIME = 2.9
 MONA_TIME = 2.87
 FISCHL_TIME = 1.2
@@ -37,7 +37,7 @@ def make_team(name: str = NAME) -> Team:
             S.BASE_EM: 187, "dmg_bonus.pyro": 0.466,
             S.CRIT_VALUE: 0.311 * 2}), time=HUTAO_TIME)
     yelan = Build(
-        character=YELAN_COMBO_DICT["burst_wave"], constellation=0,
+        character=YELAN_COMBO_DICT["noble_burst"], constellation=0,
         weapon=FAV_BOW.at(5), artifacts=(EMPYREAN,),
         extra_stats=stats_with_preset({
             S.HP_PCT: 0.466, "dmg_bonus.hydro": 0.466,
