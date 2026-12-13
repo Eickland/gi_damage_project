@@ -50,12 +50,12 @@ def make_team(name: str = NAME) -> Team:
     ping = Build(
         character=PING_COMBO_DICT["eq_liyue2"], constellation=0,
         weapon=FAV_LANCE.at(5), artifacts=(EMPYREAN,),
-        extra_stats=stats_with_preset({S.ATK_PCT: 0.466 * 3}),
+        extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466, S.CRIT_VALUE: 0.622}),
         time=PING_TIME)
     qing = Build(
         character=QING_COMBO_DICT["eq"], constellation=6,
         weapon=TTDS_HALF_CATALYSATOR.at(5), artifacts=(NOBLESSE,),
-        extra_stats=stats_with_preset({S.ATK_PCT: 0.466 * 3}),
+        extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466, S.CRIT_VALUE: 0.622}),
         time=QING_TIME)
 
     phase = Phase(

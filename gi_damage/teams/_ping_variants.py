@@ -19,7 +19,9 @@ from ..data.characters.ping import PING_COMBO_DICT, PING_NAME, PING_TIME
 from ..data.weapons import DEATHMATCH
 
 PING_MAIN_STATS = {
-    S.ATK_PCT: 0.466 * 3,
+    S.ATK_PCT: 0.466,
+    "dmg_bonus.hydro": 0.466,
+    S.CRIT_VALUE: 0.622,
 }
 
 PING_TEAM_BUILD = Build(

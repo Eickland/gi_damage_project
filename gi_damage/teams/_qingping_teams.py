@@ -32,8 +32,10 @@ HUTAO_MAIN_STATS = {
     "dmg_bonus.pyro": 0.466,
     S.CRIT_VALUE: 0.311 * 2,
 }
-PING_MAIN_STATS = {S.ATK_PCT: 0.466 * 3}
-QING_MAIN_STATS = {S.ATK_PCT: 0.466 * 3}
+PING_MAIN_STATS = {S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466,
+                   S.CRIT_VALUE: 0.622}
+QING_MAIN_STATS = {S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466,
+                   S.CRIT_VALUE: 0.622}
 YELAN_MAIN_STATS = {
     S.HP_PCT: 0.466,
     "dmg_bonus.hydro": 0.466,

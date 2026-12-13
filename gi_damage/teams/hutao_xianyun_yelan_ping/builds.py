@@ -52,7 +52,9 @@ def make_team(name: str = NAME) -> Team:
     ping = Build(
         character=PING_COMBO_DICT["eq_liyue2"], constellation=0,
         weapon=DEATHMATCH.at(1), artifacts=(EMPYREAN,),
-        extra_stats=stats_with_preset({S.ATK_PCT: 0.466 * 3}),
+        extra_stats=stats_with_preset({S.ATK_PCT: 0.466,
+                                       "dmg_bonus.hydro": 0.466,
+                                       S.CRIT_VALUE: 0.622}),
         time=PING_TIME)
 
     phase = Phase(

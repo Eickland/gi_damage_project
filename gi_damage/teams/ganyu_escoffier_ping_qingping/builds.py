@@ -14,12 +14,12 @@ from ...data.characters.ganyu import GANYU_COMBO_DICT, GANYU_KIT, GANYU_NAME
 from ...data.characters.ping import PING_COMBO_DICT, PING_KIT, PING_NAME
 from ...data.characters.qingping import (QING_COMBO_DICT, QING_KIT,
                                           QING_NAME)
-from ...data.tags import BANEWARD, CLEANSING, TTDS_HALF
+from ...data.tags import BANEWARD, CLEANSING, ESCOFFIER_C2, TTDS_HALF
 from ...data.weapons import (FAV_LANCE, SONG_OF_STILLNESS,
                              TTDS_HALF_CATALYSATOR)
 from .._ganyu_vodya import tag_first
 
-NAME = "C1R0 Гань Юй, C0R0 Эскоффье, C0R0 Мадам Пин, C6R0 Цин Пин"
+NAME = "C1R0 Гань Юй, C2R0 Эскоффье, C0R0 Мадам Пин, C6R0 Цин Пин"
 ROTATION = "Эскоффье E / Мадам Пин E Q / Цин Пин E Q / Гань Юй E (C Q C) 4[C]"
 
 GANYU_TIME = 14.2
@@ -32,6 +32,7 @@ def _ganyu():
     sources = tag_first(GANYU_COMBO_DICT["cryo2_c5"].sources,
                         CLEANSING, 8, source_tag=True)
     sources = tag_first(sources, BANEWARD, 8)
+    sources = tag_first(sources, ESCOFFIER_C2, 5)
     return with_rotation(GANYU_KIT, sources=sources)
 
 
@@ -43,19 +44,19 @@ def make_team(name: str = NAME) -> Team:
             S.ATK_PCT: 0.466 * 3, "dmg_bonus.cryo": 0.466,
             S.CRIT_VALUE: 0.622}), time=GANYU_TIME)
     escoffier = Build(
-        character=ESCOFFIER_COMBO_DICT["e_no_q"], constellation=0,
+        character=ESCOFFIER_COMBO_DICT["e_no_q"], constellation=2,
         weapon=FAV_LANCE.at(5), artifacts=(MILLELITH,),
-        extra_stats=stats_with_preset({S.ATK_PCT: 0.466 * 3}),
+        extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466, S.CRIT_VALUE: 0.622}),
         time=ESCOFFIER_TIME)
     ping = Build(
         character=PING_COMBO_DICT["eq_liyue2"], constellation=0,
         weapon=FAV_LANCE.at(5), artifacts=(EMPYREAN,),
-        extra_stats=stats_with_preset({S.ATK_PCT: 0.466 * 3}),
+        extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466, S.CRIT_VALUE: 0.622}),
         time=PING_TIME)
     qing = Build(
         character=QING_COMBO_DICT["eq"], constellation=6,
         weapon=TTDS_HALF_CATALYSATOR.at(5), artifacts=(NOBLESSE,),
-        extra_stats=stats_with_preset({S.ATK_PCT: 0.466 * 3}),
+        extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466, S.CRIT_VALUE: 0.622}),
         time=QING_TIME)
 
     phase = Phase(

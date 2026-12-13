@@ -171,6 +171,7 @@ AIMED = "aimed"
 C6 = "c6"
 SHENHE_Q = "shenhe_q"
 SHENHE_QUILL = "shenhe_quill"
+ESCOFFIER_C2 = "escoffier_c2"
 #: 1+ персонажей Нодкрая: «Зарождающееся сияние» (Nascent Gleam).
 MOONSIGN = "moonsign"
 #: 2+ персонажей Нодкрая: «Лунное знамение» / «Высшее сияние» (Ascendant Gleam).
@@ -187,4 +188,5 @@ __all__ = ["ON", "OFF", "INST", "DREAM", "FROSTGLOW",
            "FACTION_LIYUE","PARAMITA","ARCANE_PROJECTION","FACTION_NATLAN",
            "CLEANSING","CLEANSING_OFF","BREAKTHROUGH","ENLIGHTENED",
            "BANEWARD","BANEWARD_OFF","PLUNGE",
-           "FROSTFLAKE","BLOOM","AIMED","C6","SHENHE_Q","SHENHE_QUILL"]
+           "FROSTFLAKE","BLOOM","AIMED","C6","SHENHE_Q","SHENHE_QUILL",
+           "ESCOFFIER_C2"]

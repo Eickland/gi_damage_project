@@ -72,12 +72,12 @@ def make_team(name: str = NAME) -> Team:
     qing = Build(
         character=_qing(), constellation=6,
         weapon=CODEX_FAVONIUS.at(5), artifacts=(EMPYREAN,),
-        extra_stats=stats_with_preset({S.ATK_PCT: 0.466 * 3}),
+        extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466, S.CRIT_VALUE: 0.622}),
         time=QING_TIME)
     ping = Build(
         character=_ping(), constellation=0,
         weapon=DEATHMATCH.at(1), artifacts=(NOBLESSE,),
-        extra_stats=stats_with_preset({S.ATK_PCT: 0.466 * 3}),
+        extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466, S.CRIT_VALUE: 0.622}),
         time=PING_TIME)
     vodya = Build(
         character=VODYA_COMBO_DICT["off_field"], constellation=0,
