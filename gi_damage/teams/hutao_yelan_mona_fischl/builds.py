@@ -4,17 +4,18 @@ from __future__ import annotations
 
 from ...core.cycle import Phase
 from ...core.engine import Config, Team
-from ...core.entities import Build, Enemy
+from ...core.entities import Build, Enemy, add_state_tags
 from ...core.stats import S
 from ...data.artifacts import (CELESTIAL_GIFT, GOLDEN_TROUPE, NOBLESSE,
                                SHIMENAWA, MILLELITH, EMPYREAN)
-from ...data.artifacts_presets import stats_with_preset
+from ...data.artifacts_presets import stats_with_preset, STANDART_SUBSTAT_FULL_ATK_PRESET
 from ...data.characters.fischl import (FISCHL_COMBO_DICT, FISCHL_KIT,
                                        FISCHL_NAME)
 from ...data.characters.hutao import HUTAO_COMBO_DICT, HUTAO_NAME
 from ...data.characters.mona import (MONA_COMBO_DICT, MONA_KIT, MONA_NAME)
 from ...data.characters.yelan import (YELAN_COMBO_DICT, YELAN_KIT,
                                       YELAN_NAME)
+from ...data.tags import TTDS_HALF
 from ...data.weapons import (BALLAD_OF_THE_FJORDS, CODEX_FAVONIUS, FAV_BOW,
                              ARTEMISIA, TTDS_HALF_CATALYSATOR)
 
@@ -45,7 +46,7 @@ def make_team(name: str = NAME) -> Team:
         character=MONA_COMBO_DICT["mona_support"], constellation=4,
         weapon=TTDS_HALF_CATALYSATOR.at(5), artifacts=(CELESTIAL_GIFT,),
         extra_stats=stats_with_preset({
-            S.CRIT_VALUE: 0.622}), time=MONA_TIME)
+            S.CRIT_VALUE: 0.1,},preset=STANDART_SUBSTAT_FULL_ATK_PRESET), time=MONA_TIME)
     fischl = Build(
         character=FISCHL_COMBO_DICT["support"], constellation=6,
         weapon=ARTEMISIA.at(1), artifacts=(MILLELITH,),
@@ -55,7 +56,8 @@ def make_team(name: str = NAME) -> Team:
 
     phase = Phase(
         "Единая ротация", 1,
-        builds={HUTAO_NAME: lambda b: b, YELAN_NAME: lambda b: b,
+        builds={HUTAO_NAME: lambda b: b,
+                YELAN_NAME: lambda b: b,
                 MONA_NAME: lambda b: b, FISCHL_NAME: lambda b: b},
         rotation=ROTATION,
     )

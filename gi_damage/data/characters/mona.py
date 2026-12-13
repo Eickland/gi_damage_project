@@ -30,7 +30,7 @@ MONA_KIT = Character(
     },
     buffs=(
         # Q: Омен — бонус урона всей команде.
-        Buff(S.DMG_BONUS, 0.60, target=TEAM,
+        Buff(S.DMG_BONUS, 0.50, target=TEAM,
              source="Звёздный фантазм: +60% урона всей команде"),
         # A4: 20% от восстановления энергии в гидро-урон.
         Buff("dmg_bonus.hydro", 0.064, target=SELF,
