@@ -24,6 +24,7 @@ from ...core.buffs import OTHERS, SELF, TEAM, Buff, temp
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.stats import S
 from ...core.sources import elemental, occ
+from ..factions import NATLAN
 from ..tags import *
 
 XILONEN_NAME = "Шилонен"
@@ -32,6 +33,8 @@ XILONEN_NAME = "Шилонен"
 #  Константы                                                                   #
 # --------------------------------------------------------------------------- #
 SKILL_MV = 3.2256                     # выпад, доли ЗЩ
+BLADE_1_MV = 1.10741                  # Blade Roller 1-й удар, доли ЗЩ
+BLADE_2_MV = 1.08815                  # Blade Roller 2-й удар, доли ЗЩ
 
 RES_SHRED, RES_SHRED_C3 = 0.36, 0.45
 SHRED_ELEMENTS = ("electro", "cryo", "pyro", "hydro", "geo")
@@ -53,6 +56,7 @@ XILONEN_KIT = Character(
     name=XILONEN_NAME,
     element="geo",
     weapon_type="sword",
+    faction=NATLAN,
     default_field=OFF,
     crit_mode="balance",
     stats={
@@ -102,6 +106,19 @@ XILONEN_COMBO_DICT = {
         sources=(
             elemental("Скретч Йоуаль — выпад", "def", SKILL_MV, "geo", "skill",
                       [occ(2, ON)]),
+        ),
+    ),
+    # E + N2 для отряда Ху Тао/Е Лань/Шилонен/Син Цю:
+    # 1 выпад + 2 удара Blade Roller.
+    "skill_n2": with_rotation(
+        XILONEN_KIT,
+        sources=(
+            elemental("Скретч Йоуаль — выпад", "def", SKILL_MV, "geo", "skill",
+                      [occ(1, ON)]),
+            elemental("Blade Roller — 1-й удар", "def", BLADE_1_MV, "geo",
+                      "skill", [occ(1, ON)]),
+            elemental("Blade Roller — 2-й удар", "def", BLADE_2_MV, "geo",
+                      "skill", [occ(1, ON)]),
         ),
     ),
 }

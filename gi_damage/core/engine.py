@@ -17,11 +17,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Dict, FrozenSet, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from .buffs import Buff, BuffContext, State, state
 from .entities import Build, Enemy
-from .formulas import (defense_multiplier, elemental_damage, lunar_direct, lunar_reaction, stellar_swirl_direct,
+from .formulas import (amplifying_multiplier, defense_multiplier, elemental_damage, lunar_direct,
+                       lunar_reaction, stellar_swirl_direct,
                        stellar_swirl_reaction,stellar_conduct_direct)
 from .reactions import ReactionEvent, distribute, pick_primary
 from .sources import ELEMENTAL, STELLAR_SWIRL,STELLAR_CONDUCT, LUNAR_MODELS, LUNAR, DamageSource
@@ -59,10 +60,19 @@ class StatResolver:
     TEAM_OWNER = "__team__"
 
     def __init__(self, builds: Sequence[Build], passes: int = 4,
-                 team_buffs: Sequence[Buff] = ()):
+                 team_buffs: Sequence[Buff] = (),
+                 team_tags: Iterable[str] = (),
+                 character_tags: Optional[Mapping[str, Iterable[str]]] = None):
         self.builds: Dict[str, Build] = {b.name: b for b in builds}
         self.passes = max(1, passes)
         self._base: Dict[str, Stats] = {n: b.base_stats() for n, b in self.builds.items()}
+        # Теги фракций/резонансов: team_tags действуют на весь отряд,
+        # character_tags — только на конкретного персонажа (метка фракции).
+        self.team_tags = frozenset(team_tags)
+        self.character_tags: Dict[str, FrozenSet[str]] = {
+            name: frozenset(tags)
+            for name, tags in (character_tags or {}).items()
+        }
         # (владелец, бафф) для всего отряда
         self._buffs: List[Tuple[str, Buff]] = []
         for b in builds:
@@ -81,6 +91,14 @@ class StatResolver:
         """Статы без единого баффа отряда (строки вида «EM no % buff»)."""
         return self._base[character]
 
+    def effective_state(self, character: str, st: State | Iterable[str]) -> State:
+        """Состояние с добавленными тегами фракций и резонансов."""
+        out = frozenset(st) | self.team_tags
+        extra = self.character_tags.get(character)
+        if extra:
+            out |= extra
+        return out
+
     def stats(self, character: str, st: State | Iterable[str]) -> Stats:
         return self._compute(character, frozenset(st), self._depth)
 
@@ -95,7 +113,7 @@ class StatResolver:
         движок применяет их при расчёте статов. Полезно для отчётов:
         «сколько баффов поймал персонаж в этом окне».
         """
-        st = frozenset(st)
+        st = self.effective_state(character, st)
         return [(owner, bf) for owner, bf in self._buffs
                 if bf.applies_to(owner, character) and bf.active_in(st)]
 
@@ -103,6 +121,7 @@ class StatResolver:
     _current_depth = 0
 
     def _compute(self, character: str, st: State, depth: int) -> Stats:
+        st = self.effective_state(character, st)
         key = (character, st, depth)
         cached = self._cache.get(key)
         if cached is not None:
@@ -195,6 +214,10 @@ class TeamResult:
     #: что в переборе осталось постоянным, а что заменяется.
     setup: Dict[str, "BuildSetup"] = field(default_factory=dict)
     rotation: str = ""
+    #: сколько персонажей каждой фракции было в отряде
+    factions: Dict[str, int] = field(default_factory=dict)
+    #: активные резонансы фракций, например «Нодкрай — Лунное знамение (2)»
+    resonances: Tuple[str, ...] = ()
 
     @property
     def dpr(self) -> float:
@@ -287,6 +310,18 @@ class Team:
             return self.dd
         return max(self.builds, key=lambda b: b.time).name
 
+    def faction_state(self):
+        """Фракции отряда и их резонансные теги (см. data/factions.py)."""
+        from ..data.factions import resolve_factions
+        return resolve_factions({b.name: b.character.faction for b in self.builds})
+
+    def stat_resolver(self) -> "StatResolver":
+        """Разрешитель статов с учётом фракций/резонансов отряда."""
+        factions = self.faction_state()
+        return StatResolver(self.builds, self.config.resolve_passes, self.buffs,
+                            team_tags=factions.team_tags,
+                            character_tags=factions.member_tags)
+
     def polar_plan(self) -> "PolarPlan":
         """Стаки Polestar для ударов отряда.
 
@@ -320,7 +355,8 @@ class Team:
         return self._merge_phases(parts)    
     
     def _compute_rotation(self) -> TeamResult:
-        resolver = StatResolver(self.builds, self.config.resolve_passes, self.buffs)
+        resolver = self.stat_resolver()
+        factions = self.faction_state()
         ctx = TeamContext(self.rotation_time,
                           {b.name: b.time for b in self.builds},
                           resolver)
@@ -339,8 +375,10 @@ class Team:
                     st = occurrence.state
                     stats = resolver.stats(b.name, st)
                     polar = plan.stacks(b.name, st)
+                    amplifying = occurrence.amplifying or src.amplifying
                     value = self._source_damage(src, stats, b, multipliers,
-                                                crit_mode, ctx, polar)
+                                                crit_mode, ctx, polar,
+                                                amplifying=amplifying)
                     results[b.name].hits.append(
                         HitResult(src.name, st, occurrence.count, value))
 
@@ -377,7 +415,9 @@ class Team:
             for b in self.builds
         }
         return TeamResult(self.display_name, results, self.rotation_time,
-                          setup=setup, rotation=self.rotation)
+                          setup=setup, rotation=self.rotation,
+                          factions=dict(factions.counts),
+                          resonances=factions.labels())
 
     def _merge_phases(self, parts) -> TeamResult:
         chars: Dict[str, CharacterResult] = {}
@@ -399,12 +439,16 @@ class Team:
                                         for ph, res in parts))
                  for n, s in first.items()}
         rotation = " + ".join(f"{ph.count:g}×[{ph.name}]" for ph, _ in parts)
-        return TeamResult(self.display_name, chars, total_time, setup=setup, rotation=rotation)
+        factions = self.faction_state()
+        return TeamResult(self.display_name, chars, total_time, setup=setup,
+                          rotation=rotation, factions=dict(factions.counts),
+                          resonances=factions.labels())
 
     # ---- отдельные формулы ------------------------------------------------- #
     def _source_damage(self, src: DamageSource, stats: Stats, b: Build,
                        multipliers, crit_mode: str, ctx: TeamContext,
-                       polar: Optional[float] = None) -> float:
+                       polar: Optional[float] = None,
+                       amplifying=None) -> float:
         tags = src.tags()
         # Стат × Множитель (+ доп. слагаемые extra_scaling, напр. «+150% МС»).
         # Дальше в формулы идёт уже готовая база с mv = 1.
@@ -444,6 +488,12 @@ class Team:
 
         for m in src.multipliers:
             value *= multipliers[m](stats)
+        if amplifying is not None:
+            # Melt / Vaporize — множитель к урону самого удара, а не отдельный
+            # источник. Теги удара добавляем к тегам реакции, чтобы работали
+            # и общие "reaction_bonus", и точечные "reaction_bonus.melt".
+            value *= amplifying_multiplier(amplifying.multiplier, stats,
+                                           *amplifying.tags, *tags)
         return value
 
     def _res(self, element: str, stats: Stats, override: Optional[float]) -> float:

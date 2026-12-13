@@ -74,6 +74,18 @@ WEAPONS: Dict[str, Sequence] = {
     "Водяница": (W.MAELSTROM.at(1), W.MAELSTROM.at(5)),
     "Даника": (W.FAV_GREATSWORD, W.ATONEMENT.at(5), W.SPRING_TIDE.at(1), W.SPRING_TIDE.at(5)),
     "Диона": (W.FAV_BOW, W.BREEZEBORNE_BOW.at(1),W.BREEZEBORNE_BOW.at(3), W.BREEZEBORNE_BOW.at(5)),
+    "Ху Тао": (W.STAFF_OF_HOMA.at(1), W.STAFF_OF_HOMA.at(5),
+              W.BALLAD_OF_THE_FJORDS.at(1), W.BALLAD_OF_THE_FJORDS.at(5),
+              W.DEATHMATCH.at(1), W.DEATHMATCH.at(5),
+              W.CALAMITY_QUELLER.at(1), W.CALAMITY_QUELLER.at(5),
+              W.JADE_WINGED_SPEAR.at(1), W.JADE_WINGED_SPEAR.at(5)),
+    "Е Лань": (W.AQUA_SIMULACRA.at(1), W.AQUA_SIMULACRA.at(5), W.FAV_BOW),
+    "Син Цю": (W.FAV_SWORD,),
+    "Чжунли": (W.FAV_LANCE,),
+    "Ситлали": (W.TTDS_FULL_CATALYSATOR.at(5), W.WANDERING_STAR.at(1),
+                W.WANDERING_STAR.at(5)),
+    "Мадам Пин": (W.PING_SIGNATURE.at(1), W.DEATHMATCH.at(1),
+                  W.DEATHMATCH.at(5)),
     "Крио ГГ": (W.EXAIPHANES.at(5), W.FAV_SWORD),
     "Мидзуки": (W.WANDERER_SONG.at(5), W.SUNNY_MORNING_SLEEP_IN.at(1), W.RELIQUARY_OF_TRUTH,
                 W.SAC_JADE.at(5), W.STARCALLERS_WATCH, W.SACFRAG.at(5), W.STARSEALED.at(1)),
@@ -113,13 +125,31 @@ ARTIFACTS: Dict[str, Sequence[Tuple]] = {
     "Фарузан": ((A.VIRIDESCENT,), (A.NOBLESSE,), (A.MILLELITH,), (A.INSTRUCTOR,)),
     "Яэ Мико": ((A.DISENCHANTMENT,), (A.MILLELITH,), (A.HEART_OF_FORGE,)),
     "Ци Ци": ((A.MILLELITH,), (A.HEART_OF_FORGE,)),
-    "Шилонен": ((A.INSTRUCTOR,)),
-    "Николь": ((A.HEART_OF_FORGE.at(2), A.SCARLET_PROOF.at(2))),
+    "Шилонен": ((A.INSTRUCTOR,), (A.HERO_SCROLL,)),
+    "Николь": ((A.HEART_OF_FORGE.at(2), A.SCARLET_PROOF.at(2)),
+               (A.CELESTIAL_GIFT,)),
+    "Ху Тао": ((A.SHIMENAWA,),
+               (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2)),
+               (A.MILLELITH.at(2), A.VOURUKASHA.at(2)),
+               (A.EMPYREAN,)),
+    "Е Лань": ((A.NOBLESSE,),
+               (A.MILLELITH.at(2), A.VOURUKASHA.at(2)),
+               (A.NOBLESSE.at(2), A.MILLELITH.at(2))),
+    "Син Цю": ((A.NOBLESSE,),
+               (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2)),
+               (A.NOBLESSE.at(2), A.GLADIATOR.at(2))),
+    "Чжунли": ((A.MILLELITH,),
+               (A.MILLELITH.at(2), A.VOURUKASHA.at(2)),
+               (A.EMPYREAN,)),
+    "Ситлали": ((A.HERO_SCROLL,), (A.MILLELITH,)),
+    "Мадам Пин": ((A.EMPYREAN,),),
 }
 
 #: 4-шт. наборы с баффом отряду — двое их не носят
 UNIQUE_SETS = {A.VIRIDESCENT.name, A.MILLELITH.name, A.NOBLESSE.name,
-               A.HEART_OF_FORGE.name, A.INSTRUCTOR.name}
+               A.HEART_OF_FORGE.name, A.INSTRUCTOR.name,
+               A.HERO_SCROLL.name, A.CELESTIAL_GIFT.name,
+               A.EMPYREAN.name}
 #: кто надевает Изумрудную тень, если её снял другой
 VV_FALLBACK = ("Фарузан", "Сахароза")
 

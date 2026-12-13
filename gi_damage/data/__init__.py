@@ -1,3 +1,3 @@
-"""Данные: персонажи, оружие, артефакты, теги состояний."""
+"""Данные: персонажи, оружие, артефакты, фракции, теги состояний."""
 
-from . import artifacts, tags, templates, weapons
+from . import artifacts, factions, tags, templates, weapons

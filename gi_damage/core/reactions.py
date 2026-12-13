@@ -1,7 +1,7 @@
 """
-Реакции, наносящие урон сами по себе.
+Реакции: наносящие урон сами по себе и усиливающие (Amplifying).
 
-Пока реализовано звёздное рассеивание (Stellar Swirl, SSW), но модель общая:
+Для урон-реакций (звёздное рассеивание, лунные) модель общая:
 реакция = базовый урон × базовый множитель × множители получателя,
 посчитанные ДЛЯ КАЖДОГО персонажа отряда, а затем распределённые по долям.
 
@@ -11,6 +11,11 @@
     * для анемо-рассеивания «главный» — персонаж, вызвавший реакцию (анемо);
     * для детонации вихря «главный» — сильнейший из крио-персонажей;
     * остальные сортируются по убыванию их собственного урона реакции.
+
+Усиливающие реакции (Melt / Vaporize) отдельного урона не наносят: их
+множитель приписывается к конкретному удару (`DamageSource.amplifying`
+или `Occurrence.amplifying`) и умножает его урон. Формула — в
+`formulas.amplifying_multiplier`.
 """
 
 from __future__ import annotations
@@ -29,6 +34,127 @@ DEFAULT_WEIGHTS: Tuple[float, ...] = (3 / 5, 3 / 10, 1 / 20, 1 / 20)
 REACTION_SSW = "stellar_swirl"
 REACTION_LUNAR_CRYSTALLIZE = "lunar_crystallize"
 REACTION_LUNAR_CHARGED = "lunar_charged"
+
+# --------------------------------------------------------------------------- #
+#  Усиливающие реакции (Amplifying: Melt / Vaporize)                           #
+# --------------------------------------------------------------------------- #
+#: Melt: пиро по крио (×2) или крио по пиро (×1.5).
+REACTION_MELT = "melt"
+#: Vaporize: гидро по пиро (×2) или пиро по гидро (×1.5).
+REACTION_VAPORIZE = "vaporize"
+#: Общий тег усиливающих реакций — для ключей вида "reaction_bonus.amplifying".
+AMPLIFYING = "amplifying"
+AMPLIFYING_REACTIONS = (REACTION_MELT, REACTION_VAPORIZE)
+
+#: Базовый множитель по (реакция, стихия удара-триггера).
+AMPLIFYING_BASE_MULTIPLIER = {
+    (REACTION_MELT, "pyro"): 2.0,       # пиро по крио
+    (REACTION_MELT, "cryo"): 1.5,       # крио по пиро (обратный Melt)
+    (REACTION_VAPORIZE, "hydro"): 2.0,  # гидро по пиро
+    (REACTION_VAPORIZE, "pyro"): 1.5,   # пиро по гидро (обратный Vaporize)
+}
+
+#: Какая стихия уже должна быть на цели для данного направления.
+AMPLIFYING_AURA = {
+    (REACTION_MELT, "pyro"): "cryo",
+    (REACTION_MELT, "cryo"): "pyro",
+    (REACTION_VAPORIZE, "hydro"): "pyro",
+    (REACTION_VAPORIZE, "pyro"): "hydro",
+}
+
+_ELEMENT_RU = {
+    "pyro": "пиро", "cryo": "крио", "hydro": "гидро",
+}
+_REACTION_RU = {
+    REACTION_MELT: "Melt",
+    REACTION_VAPORIZE: "Vaporize",
+}
+
+
+@dataclass(frozen=True)
+class AmplifyingReaction:
+    """Усиливающая реакция, «приписанная» к конкретному удару.
+
+    Такая реакция не наносит отдельного урона: она умножает урон удара,
+    который её вызвал (см. formulas.amplifying_multiplier):
+
+        ReactionMultiplier × (1 + 2.78·МС/(1400+МС) + ReactionBonus%)
+
+    multiplier — 2.0 для прямого направления (пиро по крио, гидро по пиро)
+    и 1.5 для обратного. reaction/trigger/aura нужны для отчёта и для
+    тегов "reaction_bonus.melt" / "reaction_bonus.vaporize".
+    """
+
+    reaction: str
+    multiplier: float
+    aura: str = ""
+    trigger: str = ""
+
+    def __post_init__(self) -> None:
+        if self.reaction not in AMPLIFYING_REACTIONS:
+            raise ValueError(
+                f"Неизвестная усиливающая реакция: {self.reaction!r}; "
+                f"ожидается одна из {AMPLIFYING_REACTIONS}")
+        if self.multiplier <= 0:
+            raise ValueError("Множитель усиливающей реакции должен быть > 0")
+
+    @property
+    def tags(self) -> Tuple[str, ...]:
+        """Теги для reaction_bonus: вид реакции и общий «amplifying»."""
+        return (self.reaction, AMPLIFYING)
+
+    @property
+    def label(self) -> str:
+        """Человекочитаемое направление: «Melt ×2 (пиро по крио)»."""
+        name = _REACTION_RU[self.reaction]
+        prefix = "Обратный " if self.multiplier < 2.0 else ""
+        if self.trigger and self.aura:
+            direction = (f" ({_ELEMENT_RU.get(self.trigger, self.trigger)} "
+                         f"по {_ELEMENT_RU.get(self.aura, self.aura)})")
+        else:
+            direction = ""
+        return f"{prefix}{name} ×{self.multiplier:g}{direction}"
+
+
+def amplifying(reaction: str, trigger: str,
+               multiplier: Optional[float] = None) -> AmplifyingReaction:
+    """Создать усиливающую реакцию для удара стихией `trigger`.
+
+    Базовый множитель берётся из направления реакции; `multiplier` можно
+    задать вручную, если нужен нестандартный коэффициент.
+    """
+    key = (reaction, trigger)
+    if key not in AMPLIFYING_BASE_MULTIPLIER:
+        raise ValueError(
+            f"Для {reaction!r} нет направления с триггером {trigger!r}; "
+            f"допустимые: {sorted(AMPLIFYING_BASE_MULTIPLIER)}")
+    base = (AMPLIFYING_BASE_MULTIPLIER[key] if multiplier is None
+            else float(multiplier))
+    return AmplifyingReaction(
+        reaction=reaction,
+        multiplier=base,
+        aura=AMPLIFYING_AURA[key],
+        trigger=trigger,
+    )
+
+
+def melt(trigger: str = "pyro",
+         multiplier: Optional[float] = None) -> AmplifyingReaction:
+    """Melt от удара `trigger` (по умолчанию пиро по крио — ×2)."""
+    return amplifying(REACTION_MELT, trigger, multiplier)
+
+
+def vaporize(trigger: str = "pyro",
+             multiplier: Optional[float] = None) -> AmplifyingReaction:
+    """Vaporize от удара `trigger` (по умолчанию пиро по гидро — ×1.5)."""
+    return amplifying(REACTION_VAPORIZE, trigger, multiplier)
+
+
+#: Готовые направления — удобно приписывать к ударам в комбо персонажа.
+MELT_PYRO = melt("pyro")                    # ×2
+MELT_CRYO = melt("cryo")                    # ×1.5
+VAPORIZE_HYDRO = vaporize("hydro")          # ×2
+VAPORIZE_PYRO = vaporize("pyro")            # ×1.5
 
 
 @dataclass

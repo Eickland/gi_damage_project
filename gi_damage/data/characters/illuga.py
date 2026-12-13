@@ -22,6 +22,7 @@ from ...core.buffs import OTHERS, SELF, TEAM, Buff, temp
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.stats import S
 from ...core.sources import elemental, occ
+from ..factions import NODKRAI
 from ..tags import *
 
 ILLUGA_NAME = "Иллуги"
@@ -57,6 +58,7 @@ ILLUGA_KIT = Character(
     name=ILLUGA_NAME,
     element="geo",
     weapon_type="polearm",
+    faction=NODKRAI,
     default_field=OFF,
     crit_mode="balance",
     stats={
@@ -75,7 +77,7 @@ ILLUGA_KIT = Character(
              source="Nightingale's Song: лунной кристаллизации +406.66% МС Иллуги (+A4)"),
         Buff("crit_value.geo", A1_CR * 2 + A1_CD, target=OTHERS,
              source="Lightkeeper's Oath: гео урону +5% КШ / +10% КУ"),
-        Buff(S.BASE_EM, A1_EM, target=OTHERS,
+        Buff(S.BASE_EM, A1_EM, target=OTHERS, requires=(MOON_OMEN,),
              source="Lightkeeper's Oath (Ascendant Gleam): +50 МС"),
     ),
     sources=(),
@@ -106,7 +108,7 @@ ILLUGA_KIT = Character(
             buffs=(
                 Buff("crit_value.geo", (C6_CR - A1_CR) * 2 + (C6_CD - A1_CD), target=OTHERS,
                      source="C6 Иллуги: Lightkeeper's Oath до +10% КШ / +30% КУ"),
-                Buff(S.BASE_EM, C6_EM - A1_EM, target=OTHERS,
+                Buff(S.BASE_EM, C6_EM - A1_EM, target=OTHERS, requires=(MOON_OMEN,),
                      source="C6 Иллуги: Lightkeeper's Oath до +80 МС"),
             ),
         ),

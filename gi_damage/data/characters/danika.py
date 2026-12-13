@@ -473,9 +473,11 @@ def tag_stellar_conduct_hits(build: Build, tag: str, hits: float) -> Build:
         for j, o in enumerate(s.occurrences):
             n = take.get((i, j), 0.0)
             if n > 1e-9:
-                new_occ.append(Occurrence(frozenset(o.state | {tag}), n))
+                new_occ.append(Occurrence(frozenset(o.state | {tag}), n,
+                                          o.amplifying))
             if o.count - n > 1e-9:
-                new_occ.append(Occurrence(o.state, o.count - n))
+                new_occ.append(Occurrence(o.state, o.count - n,
+                                          o.amplifying))
         patched.append(replace(s, occurrences=new_occ))
     return replace(build, extra_sources=tuple(patched))
 
@@ -483,6 +485,7 @@ def tag_stellar_conduct_hits(build: Build, tag: str, hits: float) -> Build:
 def add_tags(build: Build, *tags: str) -> Build:
     """Добавить теги ко всем ударам сборки (весь кусок ротации в одном окне)."""
     sources = build.all_sources()
-    patched = [replace(s, occurrences=[Occurrence(frozenset(o.state | set(tags)), o.count)
+    patched = [replace(s, occurrences=[Occurrence(frozenset(o.state | set(tags)), o.count,
+                                                  o.amplifying)
                                        for o in s.occurrences]) for s in sources]
     return replace(build, extra_sources=tuple(patched))

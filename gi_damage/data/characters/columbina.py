@@ -41,6 +41,7 @@ from ...core.entities import Character, Constellation, with_rotation
 from ...core.stats import S
 from ...core.sources import (elemental, occ, lunar_crystallize, lunar_charged,
                              lunar_bloom)
+from ..factions import NODKRAI
 from ..tags import *
 
 COLUMBINA_NAME = "Колумбина"
@@ -88,6 +89,7 @@ COLUMBINA_KIT = Character(
     name=COLUMBINA_NAME,
     element="hydro",
     weapon_type="catalyst",
+    faction=NODKRAI,
     default_field=OFF,
     crit_mode="balance",
     stats={
@@ -101,8 +103,8 @@ COLUMBINA_KIT = Character(
              source="Lunacy's Lure: +15% КШ (3 стака)"),
         Buff(S.LUNAR_BASE_INC,
              lambda ctx: min(MOONSIGN_CAP, MOONSIGN_PER_1000_HP * _columbina_hp(ctx) / 1000.0),
-             target=TEAM,
-             source="Moonsign Benediction: +0.2% базового урона лунных реакций за 1000 HP (макс. 7%)"),
+             target=TEAM, requires=(MOON_OMEN,),
+             source="Moonsign Benediction: +0.2% базового урона лунных реакций за 1000 HP (макс. 7%, Лунное знамение)"),
     ),
     sources=(),
     constellations={

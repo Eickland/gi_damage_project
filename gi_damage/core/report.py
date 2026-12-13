@@ -42,10 +42,18 @@ def team_summary(result: TeamResult) -> str:
                  fmt(sum(c.reaction for c in result.characters.values())),
                  fmt(result.dpr)])
     body = table(rows, ["Персонаж", "Прямой урон", "Урон реакций", "Всего"], align="lrrr")
+    faction_lines = []
+    if result.factions:
+        faction_lines.append(
+            "Фракции: " + ", ".join(f"{name} ×{count}"
+                                    for name, count in result.factions.items()))
+    if result.resonances:
+        faction_lines.append("Резонансы: " + ", ".join(result.resonances))
+    factions = ("\n" + "\n".join(faction_lines)) if faction_lines else ""
     return (f"=== {result.team_name} ===\n{body}\n"
             f"\nВремя ротации: {result.rotation_time:g} с"
             f"\nDPR: {fmt(result.dpr)}"
-            f"\nDPS: {fmt(result.dps)}\n")
+            f"\nDPS: {fmt(result.dps)}{factions}\n")
 
 
 def source_breakdown(result: TeamResult, digits: int = 0) -> str:

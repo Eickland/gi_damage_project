@@ -29,6 +29,7 @@ from ...core.buffs import OTHERS, SELF, TEAM, Buff, temp
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.stats import S
 from ...core.sources import elemental, occ, lunar_bloom
+from ..factions import NODKRAI
 from ..tags import *
 
 NEFER_NAME = "Нефер"
@@ -77,6 +78,7 @@ NEFER_KIT = Character(
     name=NEFER_NAME,
     element="dendro",
     weapon_type="catalyst",
+    faction=NODKRAI,
     default_field=ON,
     crit_mode="balance",
     stats={
@@ -89,8 +91,8 @@ NEFER_KIT = Character(
              source="A Wager of Moonlight: 3 стака Veil of Falsehood, +100 МС"),
         Buff(f"{S.LUNAR_BASE_INC}.lunar_bloom",
              lambda ctx: min(MOONSIGN_CAP, MOONSIGN_PER_EM * _nefer_em(ctx)),
-             target=TEAM,
-             source="Dusklit Eaves: +0.0175% базового урона лунных бутонов за 1 МС (макс. 14%)"),
+             target=TEAM, requires=(MOON_OMEN,),
+             source="Dusklit Eaves: +0.0175% базового урона лунных бутонов за 1 МС (макс. 14%, Лунное знамение)"),
     ),
     multipliers={"veil": lambda stats: veil_multiplier()},
     sources=(),

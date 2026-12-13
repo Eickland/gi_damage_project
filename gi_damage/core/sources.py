@@ -24,9 +24,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Callable, List, Optional, Sequence, Tuple, Union
+from typing import TYPE_CHECKING, Callable, List, Optional, Sequence, Tuple, Union
 
 from .buffs import State, state
+
+if TYPE_CHECKING:                       # без циклического импорта во время работы
+    from .reactions import AmplifyingReaction
 
 # Модель урона:
 #   "elemental"     — обычный элементальный/физический урон (учитывает ЗЩ цели)
@@ -48,15 +51,22 @@ MotionValue = Union[float, Callable[["object"], float]]
 
 @dataclass(frozen=True)
 class Occurrence:
-    """Сколько раз источник срабатывает в данном состоянии."""
+    """Сколько раз источник срабатывает в данном состоянии.
+
+    `amplifying` позволяет приписать усиливающую реакцию (Melt / Vaporize)
+    не всему источнику, а конкретному вхождению — например, если из трёх
+    одинаковых ударов реагирует только один.
+    """
 
     state: State
     count: float = 1.0
+    amplifying: Optional["AmplifyingReaction"] = None
 
 
-def occ(count: float, *tags: str) -> Occurrence:
+def occ(count: float, *tags: str,
+        amplifying: Optional["AmplifyingReaction"] = None) -> Occurrence:
     """Короткая запись: occ(3, "off_field", "instructor")."""
-    return Occurrence(state(*tags), count)
+    return Occurrence(state(*tags), count, amplifying)
 
 
 @dataclass
@@ -82,6 +92,11 @@ class DamageSource:
     #: База удара = Стат × Множитель + Σ Стат_i × k_i (до бонусов урона /
     #: множителя звёздной реакции). Пример: пассивка Сайно A4.
     extra_scaling: Tuple[Tuple[str, float], ...] = ()
+    #: Усиливающая реакция (Melt / Vaporize), приписанная этому удару.
+    #: Множитель реакции зависит от МС и ReactionBonus% и применяется к
+    #: итоговому урону удара (см. formulas.amplifying_multiplier).
+    #: Можно переопределить на уровне отдельного Occurrence.
+    amplifying: Optional["AmplifyingReaction"] = None
     note: str = ""
 
     # Дополнительные теги для поиска бонусов урона: element + kind + пользовательские

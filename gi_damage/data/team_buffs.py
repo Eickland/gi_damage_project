@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from ..core.buffs import TEAM, Buff
 from ..core.stats import S
-from .tags import OFF
+from .tags import MOON_OMEN, OFF
 
 # --------------------------------------------------------------------------- #
 #  Бонус лунных реакций от персонажа НЕ из лунного региона (не Moonsign)       #
@@ -21,8 +21,10 @@ from .tags import OFF
 #      анемо / дендро        — 2.25% за каждые 100 МС
 #  Максимум 36%. Считаются статы ОДНОГО персонажа, эффекты не суммируются —
 #  поэтому добавляйте один такой бафф на отряд.
-#  В отрядах только из Moonsign-персонажей (как Цзы Бай / Линея / Колумбина /
-#  Иллуги) его нет.
+#
+#  Работает только в «Лунном знамении» — при 2+ персонажах Нодкрая
+#  (requires=(MOON_OMEN,)). В отрядах только из Moonsign-персонажей
+#  (как Цзы Бай / Линея / Колумбина / Иллуги) такого персонажа просто нет.
 
 #: (стат, бонус за 1 единицу стата)
 LUNAR_OUTSIDER_SCALING = {
@@ -38,13 +40,15 @@ LUNAR_OUTSIDER_CAP = 0.36
 
 
 def lunar_outsider_buff(character: str, element: str) -> Buff:
-    """Бонус урона ВСЕХ лунных реакций отряду от статов `character` (вне поля)."""
+    """Лунный резонанс отряда от `character` (вне поля) в «Лунном знамении»."""
     stat, per_unit = LUNAR_OUTSIDER_SCALING[element]
     return Buff(
         S.LUNAR_BONUS,
         lambda ctx: min(LUNAR_OUTSIDER_CAP,
                         per_unit * ctx.stat(character, stat, frozenset({OFF}))),
         target=TEAM,
+        requires=(MOON_OMEN,),
         source=f"{character} (не из лунного региона): бонус лунных реакций от "
-               f"{ {'atk': 'АТК', 'hp': 'HP', 'def': 'ЗЩ', 'em': 'МС'}[stat] } (макс. 36%)",
+               f"{ {'atk': 'АТК', 'hp': 'HP', 'def': 'ЗЩ', 'em': 'МС'}[stat] } "
+               f"(макс. 36%, Лунное знамение)",
     )

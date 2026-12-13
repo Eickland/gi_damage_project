@@ -102,9 +102,23 @@ class BuffContext:
     
 
     # -- состав отряда -------------------------------------------------------- #
-    def elements(self) -> dict:
-        """Стихии отряда: {имя персонажа: стихия}."""
-        return {name: b.element for name, b in self._resolver.builds.items()}
+    def faction(self, character: str) -> str:
+        """Фракция персонажа (пустая строка, если фракции нет)."""
+        build = self._resolver.builds.get(character)
+        return build.character.faction if build is not None else ""
+
+    def owner_faction(self) -> str:
+        """Фракция владельца баффа (носителя оружия/артефакта)."""
+        return self.faction(self.owner)
+
+    def owner_constellation(self) -> int:
+        """Уровень созвездия владельца баффа (0, если сборки нет)."""
+        build = self._resolver.builds.get(self.owner)
+        return build.constellation if build is not None else 0
+
+    def owner_element(self) -> str:
+        """Стихия владельца баффа."""
+        return self.elements().get(self.owner, "")
 
     def recipient_element(self) -> str:
         """Стихия получателя баффа (для «всем гео и гидро персонажам …»)."""
@@ -114,6 +128,29 @@ class BuffContext:
         """Сколько персонажей стихии `element` в отряде (по умолчанию без владельца)."""
         return sum(1 for name, el in self.elements().items()
                    if el == element and not (others_only and name == self.owner))
+
+    def element_counts(self) -> dict:
+        """Сколько персонажей каждой стихии в отряде."""
+        out: dict = {}
+        for element in self.elements().values():
+            out[element] = out.get(element, 0) + 1
+        return out
+
+    def majority_element(self) -> str:
+        """Стихия с уникальным большинством персонажей или "" при равенстве."""
+        counts = self.element_counts()
+        if not counts:
+            return ""
+        top = max(counts.values())
+        winners = [element for element, count in counts.items() if count == top]
+        return winners[0] if len(winners) == 1 else ""
+
+    def dd_element(self) -> str:
+        """Стихия ДД отряда — персонажа с максимальным временем на поле."""
+        builds = self._resolver.builds
+        if not builds:
+            return ""
+        return max(builds.values(), key=lambda b: b.time).element
 
     # -- работа с состояниями ------------------------------------------------ #
     def mirror(self, *base_tags: str, keep: Iterable[str] = ()) -> State:

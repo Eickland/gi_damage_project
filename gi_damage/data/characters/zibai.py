@@ -35,6 +35,7 @@ from ...core.buffs import OTHERS, SELF, TEAM, Buff, temp
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.stats import S
 from ...core.sources import elemental, occ, lunar_crystallize
+from ..factions import NODKRAI
 from ..tags import *
 
 ZIBAI_NAME = "Цзы Бай"
@@ -78,6 +79,7 @@ ZIBAI_KIT = Character(
     name=ZIBAI_NAME,
     element="geo",
     weapon_type="sword",
+    faction=NODKRAI,
     default_field=ON,
     crit_mode="balance",
     stats={
@@ -93,8 +95,8 @@ ZIBAI_KIT = Character(
              target=SELF, source="Layered Peaks: +60 МС за каждого гидро"),
         Buff(f"{S.LUNAR_BASE_INC}.lunar_crystallize",
              lambda ctx: min(MOONSIGN_CAP, MOONSIGN_PER_100_DEF * _zibai_def(ctx) / 100.0),
-             target=TEAM,
-             source="Moonsign Benediction: +0.7% базового урона LC за 100 ЗЩ (макс. 14%)"),
+             target=TEAM, requires=(MOON_OMEN,),
+             source="Moonsign Benediction: +0.7% базового урона LC за 100 ЗЩ (макс. 14%, Лунное знамение)"),
     ),
     sources=(),
     constellations={

@@ -31,6 +31,7 @@ from ...core.buffs import OTHERS, SELF, TEAM, Buff, temp
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.stats import S
 from ...core.sources import elemental, occ, lunar_bloom
+from ..factions import NODKRAI
 from ..tags import *
 
 LAUMA_NAME = "Лаума"
@@ -62,6 +63,7 @@ LAUMA_KIT = Character(
     name=LAUMA_NAME,
     element="dendro",
     weapon_type="catalyst",
+    faction=NODKRAI,
     default_field=OFF,
     crit_mode="balance",
     stats={
@@ -84,8 +86,8 @@ LAUMA_KIT = Character(
              target=SELF, source="Cleansing for the Spring: урон навыка +0.04% за 1 МС (макс. 32%)"),
         Buff(f"{S.LUNAR_BASE_INC}.lunar_bloom",
              lambda ctx: min(MOONSIGN_CAP, MOONSIGN_PER_EM * _lauma_em(ctx)),
-             target=TEAM,
-             source="Nature's Chorus: +0.0175% базового урона лунных бутонов за 1 МС (макс. 14%)"),
+             target=TEAM, requires=(MOON_OMEN,),
+             source="Nature's Chorus: +0.0175% базового урона лунных бутонов за 1 МС (макс. 14%, Лунное знамение)"),
     ),
     sources=(),
     constellations={

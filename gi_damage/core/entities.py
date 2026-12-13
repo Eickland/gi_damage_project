@@ -130,6 +130,9 @@ class Character:
     #: не зависит (например, НР щита Дионы или МС баффов Сахарозы). Нужны
     #: для честного подсчёта полезных сабстатов в боевой карточке.
     support_stats: Tuple[str, ...] = ()
+    #: Фракция персонажа (см. data/factions.py). Пустая строка — без фракции.
+    #: От числа персонажей одной фракции в отряде зависят резонансы.
+    faction: str = ""
     note: str = ""
 
 
@@ -405,7 +408,7 @@ def add_state_tags(build: Build, *tags: str) -> Build:
     patched = []
     for src in build.all_sources():
         patched.append(replace(src, occurrences=[
-            Occurrence(frozenset(o.state | set(tags)), o.count)
+            Occurrence(frozenset(o.state | set(tags)), o.count, o.amplifying)
             for o in src.occurrences
         ]))
     return replace(build, extra_sources=tuple(patched))

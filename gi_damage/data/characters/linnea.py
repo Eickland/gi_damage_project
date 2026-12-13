@@ -30,6 +30,7 @@ from ...core.buffs import OTHERS, SELF, TEAM, Buff, temp
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.stats import S
 from ...core.sources import elemental, occ, lunar_crystallize
+from ..factions import NODKRAI
 from ..tags import *
 
 LINNEA_NAME = "Линея"
@@ -41,7 +42,8 @@ PUMMELER_MV, PUMMELER_MV_C3 = 1.728, 2.04
 HAMMER_MV, HAMMER_MV_C3 = 1.80, 2.125
 CRUSH_MV, CRUSH_MV_C3 = 7.20, 8.50        # Million Ton Crush (ultra_power)
 
-A1_GEO_RES = 0.15 + 0.15       # −15% и ещё −15% (Ascendant Gleam)
+A1_GEO_RES_BASE = 0.15         # часть, не зависящая от Лунного знамения
+A1_GEO_RES_OMEN = 0.15         # прибавка Ascendant Gleam
 A4_EM_PER_DEF = 0.05           # +МС активному = 5% ЗЩ Линеи
 MOONSIGN_PER_100_DEF = 0.007
 MOONSIGN_CAP = 0.14
@@ -68,6 +70,7 @@ LINNEA_KIT = Character(
     name=LINNEA_NAME,
     element="geo",
     weapon_type="bow",
+    faction=NODKRAI,
     default_field=OFF,
     crit_mode="balance",
     stats={
@@ -75,15 +78,20 @@ LINNEA_KIT = Character(
         S.CRIT_VALUE: 0.988,
     },
     buffs=(
-        Buff("res_reduction.geo", A1_GEO_RES, target=TEAM,
-             source="Field Observation Notes: −30% гео сопротивления (с Ascendant Gleam)"),
-        Buff(S.FLAT_EM, lambda ctx: A4_EM_PER_DEF * _linnea_def(ctx),
+        Buff("res_reduction.geo", A1_GEO_RES_BASE, target=TEAM,
+             source="Field Observation Notes: −15% гео сопротивления"),
+        Buff("res_reduction.geo", A1_GEO_RES_OMEN, target=TEAM,
+             requires=(MOON_OMEN,),
+             source="Field Observation Notes (Ascendant Gleam): ещё −15% гео сопротивления"),
+        Buff(S.FLAT_EM,
+             lambda ctx: (A4_EM_PER_DEF * _linnea_def(ctx)
+                          if ctx.has(FACTION_NODKRAI) else 0.0),
              target=OTHERS, requires=(ON,),
              source="Universal Naturalist Archive: активному Moonsign +МС = 5% ЗЩ Линеи"),
         Buff(f"{S.LUNAR_BASE_INC}.lunar_crystallize",
              lambda ctx: min(MOONSIGN_CAP, MOONSIGN_PER_100_DEF * _linnea_def(ctx) / 100.0),
-             target=TEAM,
-             source="Habitat Survey: +0.7% базового урона LC за 100 ЗЩ (макс. 14%)"),
+             target=TEAM, requires=(MOON_OMEN,),
+             source="Habitat Survey: +0.7% базового урона LC за 100 ЗЩ (макс. 14%, Лунное знамение)"),
     ),
     sources=(),
     constellations={

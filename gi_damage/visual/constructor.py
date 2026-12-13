@@ -156,6 +156,7 @@ def catalog_team(team_id: str) -> dict:
                 "dendro": "Дендро", "hydro": "Гидро", "pyro": "Пиро",
                 "cryo": "Крио", "physical": "Физический",
             }.get(build.element, build.element),
+            "faction": build.character.faction,
             "options": {
                 "constellations": [
                     {"id": str(c), "label": f"C{c}", "description": ""}

@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gi_damage.visual.constructor import build_card, catalog_team
 
 
-DEFAULT_CARDS = "combat_cards.json"
+DEFAULT_CARDS = ("combat_cards.json", "liyue_combat_cards.json")
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8091
 
@@ -72,25 +72,43 @@ def _warmup() -> bool:
     return True
 
 
-def load_team_index(path: str) -> list[dict]:
-    """Список уже посчитанных отрядов: id + имя для выпадающего списка."""
+def _load_team_index_file(path: str | Path) -> list[dict]:
     file = Path(path)
-    if file.is_file():
-        data = json.loads(file.read_text(encoding="utf-8"))
-        return [
-            {
-                "id": team["id"],
-                "name": team["name"],
-                "short_name": team.get("short_name") or team["name"],
-                "characters": [
-                    character["name"]
-                    for character in team.get("characters", [])
-                    if character.get("name")
-                ],
-            }
-            for team in data.get("teams", [])
-            if team.get("id") and team.get("name")
-        ]
+    if not file.is_file():
+        return []
+    data = json.loads(file.read_text(encoding="utf-8"))
+    return [
+        {
+            "id": team["id"],
+            "name": team["name"],
+            "short_name": team.get("short_name") or team["name"],
+            "characters": [
+                character["name"]
+                for character in team.get("characters", [])
+                if character.get("name")
+            ],
+        }
+        for team in data.get("teams", [])
+        if team.get("id") and team.get("name")
+    ]
+
+
+def load_team_index(paths) -> list[dict]:
+    """Список уже посчитанных отрядов: id + имя для выпадающего списка.
+
+    ``paths`` — один JSON или несколько (например, звёздные + Ли Юэ).
+    """
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
+    out: list[dict] = []
+    seen: set[str] = set()
+    for path in paths:
+        for row in _load_team_index_file(path):
+            if row["id"] not in seen:
+                seen.add(row["id"])
+                out.append(row)
+    if out:
+        return out
     # Резервный вариант: все звёздные отряды из скрипта, даже если карточки
     # ещё не собраны. Именами будут id папок.
     try:
@@ -360,8 +378,8 @@ def main() -> int:
     )
     parser.add_argument("--host", default=DEFAULT_HOST)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
-    parser.add_argument("--cards", default=DEFAULT_CARDS,
-                        help="combat_cards.json со списком отрядов")
+    parser.add_argument("--cards", nargs="+", default=list(DEFAULT_CARDS),
+                        help="combat_cards.json со списком отрядов (можно несколько)")
     parser.add_argument("--cache", type=int, default=128,
                         help="сколько карточек держать в памяти")
     parser.add_argument("--max-concurrent", type=int, default=1,

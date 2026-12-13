@@ -21,6 +21,15 @@
 
    Базовый множитель: 0.75 для анемо-рассеивания,
    2 при 1–2 стаках вихря и 3 при 3–6 стаках для крио-детонации.
+
+4. Усиливающие реакции (Melt / Vaporize) не наносят отдельного урона:
+   они умножают урон удара, который их вызвал:
+
+       Множитель = ReactionMultiplier × (1 + 2.78·МС/(1400+МС)
+                                         + ReactionBonus%)
+
+   ReactionMultiplier = 2 для прямого направления (пиро по крио,
+   гидро по пиро) и 1.5 для обратного.
 """
 
 from __future__ import annotations
@@ -40,6 +49,27 @@ SSW_VORTEX_MULTIPLIER = {1: 2.0, 2: 2.0, 3: 3.0, 4: 3.0, 5: 3.0, 6: 3.0}
 def em_swirl_term(em: float) -> float:
     """6·МС / (МС + 2000) — вклад мастерства стихий в звёздное рассеивание."""
     return 6.0 * em / (em + 2000.0)
+
+
+# --------------------------------------------------------------------------- #
+#  Усиливающие реакции (Amplifying: Melt / Vaporize)                           #
+# --------------------------------------------------------------------------- #
+def em_amplifying_term(em: float) -> float:
+    """2.78·МС / (1400 + МС) — вклад МС в усиливающую реакцию."""
+    return 2.78 * em / (1400.0 + em)
+
+
+def amplifying_multiplier(multiplier: float, stats: Stats, *tags: str) -> float:
+    """Множитель усиливающей реакции (Melt / Vaporize).
+
+        ReactionMultiplier × (1 + 2.78·МС/(1400+МС) + ReactionBonus%)
+
+    `multiplier` — базовый множитель направления реакции: 2.0 для прямого
+    Melt/Vaporize, 1.5 для обратного. Итоговое значение применяется к урону
+    удара, вызвавшего реакцию (после крита, сопротивления и возвышения).
+    """
+    return multiplier * (1.0 + em_amplifying_term(stats.em)
+                         + stats.reaction_bonus(*tags))
 
 
 def ssw_multiplier(stats: Stats, *tags: str) -> float:
@@ -205,6 +235,7 @@ def inverse_resistance_multiplier(mult: float) -> float:
 __all__ = [
     "STELLAR_SWIRL_BASE_DMG", "SSW_ANEMO_MULTIPLIER", "SSW_VORTEX_MULTIPLIER",
     "em_swirl_term", "ssw_multiplier", "base_increase",
+    "em_amplifying_term", "amplifying_multiplier",
     "elemental_damage", "stellar_swirl_direct", "stellar_swirl_reaction",
     "defense_multiplier", "resistance_multiplier",
     "inverse_resistance_multiplier", "S", "Stats",

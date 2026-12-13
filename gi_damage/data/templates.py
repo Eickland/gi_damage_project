@@ -26,6 +26,7 @@ from ..core.roster import Roster, Variation
 from ..core.sources import elemental, occ, stellar_swirl
 from ..core.stats import S
 from .tags import INST, OFF, ON
+from .artifacts_presets import stats_with_preset
 
 # =========================================================================== #
 # 1. ПЕРСОНАЖ                                                                 #
@@ -35,6 +36,7 @@ TEMPLATE_CHARACTER = Character(
     element="anemo",              # anemo / cryo / pyro / hydro / electro / geo / dendro
     weapon_type="catalyst",
     level=90,
+    # faction=NODKRAI,            # фракция необязательна; см. data/factions.py
     default_field=OFF,            # ON, если персонаж находится на поле во время реакций
     crit_mode="expected",         # expected | always | none | balance
 
@@ -166,15 +168,14 @@ TEMPLATE_BUILD = Build(
     constellation=1,
     weapon=TEMPLATE_WEAPON.at(5),
     artifacts=(TEMPLATE_ARTIFACT_SET,),
-    # всё, что не разложено по источникам: главстаты, сабстаты, ручные правки
-    extra_stats={
+    # В билде — только ГЛАВНЫЕ статы. Сабстаты добавляет stats_with_preset
+    # (по умолчанию STANDART_SUBSTAT_PRESET), а не конфиг симулятора.
+    extra_stats=stats_with_preset({
         S.ATK_PCT: 0.466 * 2,
-        S.FLAT_ATK: 350.0,
+        S.FLAT_ATK: 311.0,
         S.BASE_EM: 187.0,
-        S.CRIT_RATE: 0.75,
-        S.CRIT_DMG: 1.60,
-        S.CRIT_VALUE: 3.40,
-    },
+        S.CRIT_VALUE: 0.622,
+    }),
     extra_buffs=(),
     extra_sources=(),
     time=8.5,                   # сколько секунд ротации занимает персонаж
@@ -246,13 +247,30 @@ CHEATSHEET = """
     res_reduction[.<стихия>]           снижение сопротивления цели (0.2 = -20% RES)
     ssw_bonus                          «Stellar Swirl DMG Bonus%»
     ssw_base_inc                       «Base DMG Increase%» звёздного рассеивания
+    reaction_bonus[.melt|.vaporize]    «Reaction DMG Bonus%» усиливающих реакций
     elevation                          «Возвышение»
     flat_base_dmg                      «Дополнительный базовый урон»
+
+УСИЛИВАЮЩИЕ РЕАКЦИИ (gi_damage.core.reactions)
+    MELT_PYRO / MELT_CRYO              пиро по крио ×2 / крио по пиро ×1.5
+    VAPORIZE_HYDRO / VAPORIZE_PYRO     гидро по пиро ×2 / пиро по гидро ×1.5
+    elemental(..., amplifying=MELT_PYRO)       реакция на весь источник
+    occ(1, ON, amplifying=MELT_PYRO)           реакция только на это вхождение
 
 ТЕГИ СОСТОЯНИЙ (gi_damage.data.tags)
     on_field / off_field               где персонаж
     instructor                         окно «Инструктор + A4 Сахарозы»
     ...любые свои строки
+
+ФРАКЦИИ (gi_damage.data.factions)
+    Character(faction=NODKRAI)         метка фракции у персонажа (необязательна)
+    MOONSIGN / MOON_OMEN               резонансные теги Нодкрая (1+ / 2+ персонажа)
+    Buff(..., requires=(MOON_OMEN,))   эффект работает только в «Лунном знамении»
+    team.faction_state()               счётчики и активные резонансы отряда
+
+СТАТЫ АРТЕФАКТОВ В БИЛДАХ
+    extra_stats=stats_with_preset({...})   главстаты + сабстаты из пресета
+    (по умолчанию STANDART_SUBSTAT_PRESET; конфиг симулятора не копируем)
 
 ЦЕЛЬ (Enemy)
     res        БАЗОВОЕ сопротивление по стихиям в долях; снижения из

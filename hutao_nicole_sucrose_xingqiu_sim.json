@@ -1,0 +1,94 @@
+{
+  "source": {
+    "simulator": "gcsim v7.3.3",
+    "config": "C:/Users/mnbv2/Desktop/kqmsim-kqmsim-v7.3.3/HuTaoNicoleSucroseXin.txt",
+    "sample_log": "C:/Users/mnbv2/Desktop/kqmsim-kqmsim-v7.3.3/sample_hutao.json",
+    "result_json": "C:/Users/mnbv2/Desktop/kqmsim-kqmsim-v7.3.3/result_hutao.json",
+    "iterations": 1000,
+    "sample_seed": "7148705188249266466"
+  },
+  "simulation": {
+    "loops": 4,
+    "duration_mean": 82.93743333333333,
+    "duration_per_loop_mean": 20.734358333333334,
+    "dps_mean": 97497.0,
+    "total_damage_mean": 8085904.46
+  },
+  "field_time_seconds": {
+    "hutao": 49.6,
+    "xingqiu": 18.58706666666668,
+    "sucrose": 4.066666666666666,
+    "nicole": 10.683699999999986,
+    "per_loop": {
+      "hutao": 12.4,
+      "xingqiu": 4.64676666666667,
+      "sucrose": 1.0166666666666665,
+      "nicole": 2.670925
+    }
+  },
+  "actions_4_loops": {
+    "hutao": {"skill": 4, "burst": 2, "attack": 92, "charge": 40, "dash": 36, "swap": 4},
+    "xingqiu": {"skill": 4, "burst": 4, "attack": 24, "dash": 4, "swap": 4},
+    "sucrose": {"skill": 4, "burst": 2, "attack": 2, "dash": 4, "swap": 4},
+    "nicole": {"skill": 4, "burst": 4, "attack": 4, "swap": 4}
+  },
+  "actions_per_loop": {
+    "hutao": {"skill": 1, "burst": 0.5, "attack": 23, "charge": 10, "dash": 9},
+    "xingqiu": {"skill": 1, "burst": 1, "attack": 6, "dash": 1},
+    "sucrose": {"skill": 1, "burst": 0.5, "attack": 0.5, "dash": 1},
+    "nicole": {"skill": 1, "burst": 1, "attack": 1}
+  },
+  "combo_per_loop": {
+    "xingqiu": "E, dash, N1, Q, N1, ... после Hu Tao: N4",
+    "nicole": "E, Q, N1",
+    "sucrose": "E, dash, [Q или N1]",
+    "hutao": "E, (N1+N2, CA, dash) x9, N1+N2+N3, CA, [Q], N1+N2",
+    "burst_pattern": {
+      "hutao": "Q в циклах 1 и 3; в циклах 2 и 4 вместо Q сразу N1+N2",
+      "sucrose": "Q в циклах 1 и 4; в циклах 2 и 3 вместо Q N1"
+    }
+  },
+  "hits_4_loops": {
+    "hutao": {
+      "normal_1": 44,
+      "normal_2": 44,
+      "normal_3": 4,
+      "charged": 40,
+      "blood_blossom": 14,
+      "burst": 2,
+      "skill_casts": 4
+    },
+    "xingqiu": {
+      "skill_hits": 8,
+      "rain_sword": 192,
+      "normal_1": 12,
+      "normal_2": 4,
+      "normal_3": 8,
+      "normal_4": 4,
+      "burst_casts": 4
+    },
+    "sucrose": {
+      "skill_casts": 4,
+      "burst_casts": 2,
+      "burst_main_ticks": 8,
+      "burst_absorb_ticks": 8,
+      "normal_1": 2
+    },
+    "nicole": {
+      "skill_casts": 4,
+      "burst_casts": 4,
+      "arcane_projection": 16,
+      "normal_1": 4
+    }
+  },
+  "vaporize_4_loops": {
+    "hutao": {
+      "normal_1": {"total": 44, "vaporize": 15},
+      "normal_2": {"total": 44, "vaporize": 12},
+      "normal_3": {"total": 4, "vaporize": 0},
+      "charged": {"total": 40, "vaporize": 40},
+      "blood_blossom": {"total": 14, "vaporize": 11},
+      "burst": {"total": 2, "vaporize": 2}
+    }
+  }
+}

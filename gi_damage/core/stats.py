@@ -70,6 +70,11 @@ class S:
     LUNAR_BONUS = "lunar_bonus"        # «Lunar-… DMG Bonus%» — внутрь скобки с МС
     LUNAR_BASE_INC = "lunar_base_inc"  # «Base DMG Increase%» лунных реакций — (1 + x)
 
+    # Усиливающие реакции (Amplifying: Melt / Vaporize).
+    # «Reaction DMG Bonus%» из формулы: можно точечно
+    # "reaction_bonus.melt", "reaction_bonus.vaporize", "reaction_bonus.amplifying".
+    REACTION_BONUS = "reaction_bonus"
+
     # Прочее
     ELEVATION = "elevation"    # «Возвышение», итоговый множитель = 1 + elevation
     FLAT_BASE_DMG = "flat_base_dmg"  # «Дополнительный базовый урон» (звёздные модели)
@@ -185,6 +190,15 @@ class Stats:
 
     def lunar_base_inc(self, *tags: str) -> float:
         return self._tagged_sum(S.LUNAR_BASE_INC, tags)
+
+    def reaction_bonus(self, *tags: str) -> float:
+        """«Reaction DMG Bonus%» усиливающих реакций (Melt / Vaporize).
+
+        Учитывает общий ключ "reaction_bonus" и точечные:
+        "reaction_bonus.melt", "reaction_bonus.vaporize",
+        "reaction_bonus.amplifying".
+        """
+        return self._tagged_sum(S.REACTION_BONUS, tags)
 
     def ssw_base_inc(self, *tags: str) -> float:
         return self._tagged_sum(S.SSW_BASE_INC, tags)

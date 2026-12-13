@@ -238,7 +238,8 @@ SANDRONE_SHORT_FACTOR = 2.0 / 3.0   #: доля ударов, остающаяс
 def _scale_source(src, factor: float, keep_kinds):
     if src.kind in keep_kinds:
         return src
-    return replace(src, occurrences=[Occurrence(o.state, o.count * factor)
+    return replace(src, occurrences=[Occurrence(o.state, o.count * factor,
+                                                o.amplifying)
                                      for o in src.occurrences])
 
 

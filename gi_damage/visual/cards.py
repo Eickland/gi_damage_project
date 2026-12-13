@@ -50,6 +50,7 @@ def _character_column(name: str, setup, store: IconStore) -> str:
     artifacts = [a for a in (setup.artifacts or "").split("/") if a]
 
     badge_r = f'<span class="badge br">R{refinement}</span>' if refinement else ""
+    arts_cls = "arts double" if len(artifacts) > 1 else "arts"
     arts = "".join(
         f'<div class="ic art">{store.img("artifacts", a, "pic")}</div>'
         for a in artifacts
@@ -59,7 +60,7 @@ def _character_column(name: str, setup, store: IconStore) -> str:
         <div class="ic portrait">{store.img("characters", name, "pic")}
           <span class="badge bc">C{setup.constellation}</span></div>
         <div class="ic weapon">{store.img("weapons", weapon, "pic") if weapon else ""}{badge_r}</div>
-        <div class="arts">{arts}</div>
+        <div class="{arts_cls}">{arts}</div>
         <div class="wname">{html.escape(weapon or "—")}</div>
         <div class="aname">{html.escape(" + ".join(artifacts) or "—")}</div>
       </div>"""
@@ -144,6 +145,7 @@ h1{margin:18px 20px 0;font-size:20px;font-weight:600}
 .ic.weapon,.ic.art{width:48px;height:48px}
 .ic .pic{width:100%;height:100%;object-fit:cover;display:block}
 .arts{display:flex;gap:2px;justify-content:center}
+.arts.double .ic.art{width:36px;height:36px}
 .badge{position:absolute;padding:0 5px;font-size:11px;font-weight:700;border-radius:3px;
   background:#000c;color:var(--ink)}
 .bc{left:2px;bottom:2px}.br{right:2px;bottom:2px}
@@ -202,6 +204,7 @@ svg.ph{width:100%;height:100%;display:block}
   .unit{width:68px}
   .ic{width:56px;height:56px}
   .ic.weapon,.ic.art{width:42px;height:42px}
+  .arts.double .ic.art{width:31.5px;height:31.5px}
   /* в таблице ростера: номер и первый меняющийся столбец остаются на месте */
   .rt td.v .vcell span{white-space:normal;max-width:8.5em;font-size:11px}
   .rt th.rk,.rt td.rk{position:sticky;left:0;z-index:1;background:var(--panel);

@@ -115,6 +115,16 @@ NIGHTINGALE = "nightingale_song"
 #: Удар лунных бутонов, тратящий стак Pale Hymn (взрыв Лаумы)
 PALE_HYMN = "pale_hymn"
 
+# --- Ху Тао ------------------------------------ #
+#: Окно «Путеводитель по загробной жизни» (Paramita Papilio):
+#: бонус АТК от макс. HP и пиро-инфузия обычных/заряженных атак.
+PARAMITA = "paramita_papilio"
+
+# --- Николь ------------------------------------ #
+#: Уникальный тег источника «Проекция священного таинства»:
+#: на него навешивается плоская добавка от пассивки Николь.
+ARCANE_PROJECTION = "arcane_projection"
+
 #Элегия
 ELEGY = "ELEGY"
 
@@ -128,8 +138,37 @@ DANIKA_C2 = "danika_c2"
 #: (чтобы бафф «12.5% АТК отряду» не считал сам себя).
 DANIKA_SNAPSHOT = "danika_snapshot"
 
+# --- Фракции ---------------------------------- #
+# Фракция персонажа задаётся в его файле: Character(..., faction=NODKRAI).
+# Движок считает, сколько персонажей каждой фракции в отряде, и добавляет
+# в состояние теги резонансов (см. data/factions.py). Баффы, таланты,
+# оружие и артефакты могут требовать эти теги через Buff(requires=...).
+#
+#: Персонаж принадлежит фракции «Нодкрай» (метка на самом персонаже).
+FACTION_NODKRAI = "faction_nodkrai"
+#: Персонаж принадлежит фракции «Ведьмовство».
+FACTION_WITCHCRAFT = "faction_witchcraft"
+#: Персонаж принадлежит фракции «Ли Юэ».
+FACTION_LIYUE = "faction_liyue"
+#: Персонаж принадлежит фракции «Натлан».
+FACTION_NATLAN = "faction_natlan"
+#: Заряды Очищения Мадам Пин на удары на поле и вне поля.
+CLEANSING = "cleansing"
+CLEANSING_OFF = "cleansing_off"
+#: Удары Breakthrough Barb / Exquisite Breakthrough Barb Е Лань.
+BREAKTHROUGH = "breakthrough"
+#: 1+ персонажей Нодкрая: «Зарождающееся сияние» (Nascent Gleam).
+MOONSIGN = "moonsign"
+#: 2+ персонажей Нодкрая: «Лунное знамение» / «Высшее сияние» (Ascendant Gleam).
+MOON_OMEN = "moon_omen"
+#: 2+ персонажей Ведьмовства: резонанс фракции (эффекты пока не добавлены).
+WITCHCRAFT_COVEN = "witchcraft_coven"
+
 __all__ = ["ON", "OFF", "INST", "DREAM", "FROSTGLOW",
            "ARMED", "DA1", "DA2", "DA3", "DA4", "DA5", "DA6","VODYA_LEAD","VODYA_CHORUS","TTDS_HALF","VV_CRYO","VV_PYRO"
            ,"VV_HYDRO","VV_ELECTRO","CATS_TAIL","SEVEN_SACRED","MIZUKI_C1","DECODING","TTDS_FULL","SANDRONE_CA_STACKS_1","SANDRONE_CA_STACKS_2","SANDRONE_CA_STACKS_3",
            "NOBLE","PACTSWORN","TOGETHER_WE_RISE","SESSHOU_SAKURA","STARSAME","ELEGY","OFFENSIVE_DIRECTIVE","WRIO_C1","THEOSIS","VODYA_LEAD_ELEM",
-           "ZIBAI_C1","FIELD_CATALOG","NIGHTINGALE","PALE_HYMN","SUCROSE_PASSIVE","AUBADE_SPECIAL","DANIKA_C2","DANIKA_SNAPSHOT"]
+           "ZIBAI_C1","FIELD_CATALOG","NIGHTINGALE","PALE_HYMN","SUCROSE_PASSIVE","AUBADE_SPECIAL","DANIKA_C2","DANIKA_SNAPSHOT",
+           "FACTION_NODKRAI","FACTION_WITCHCRAFT","MOONSIGN","MOON_OMEN","WITCHCRAFT_COVEN",
+           "FACTION_LIYUE","PARAMITA","ARCANE_PROJECTION","FACTION_NATLAN",
+           "CLEANSING","CLEANSING_OFF","BREAKTHROUGH"]

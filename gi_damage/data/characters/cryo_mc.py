@@ -249,7 +249,8 @@ def cmc_extra_n2(combo: Character, extra: int) -> Character:
         if src.name in _N2_SOURCES and src.occurrences:
             occs = list(src.occurrences)
             i = max(range(len(occs)), key=lambda k: len(occs[k].state))
-            occs[i] = Occurrence(occs[i].state, occs[i].count + extra)
+            occs[i] = Occurrence(occs[i].state, occs[i].count + extra,
+                                 occs[i].amplifying)
             src = replace(src, occurrences=occs)
         sources.append(src)
     assert sum(s.name in _N2_SOURCES for s in sources) == 2, "в комбо нет N1/N2"

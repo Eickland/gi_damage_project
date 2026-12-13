@@ -70,6 +70,14 @@ TAG_RU: Dict[str, str] = {
     "wriothesley_c1": "C1 Ризли",
     "danika_c2": "C2 Даники",
     "valera_c6": "C6 Валеры",
+    "moonsign": "Зарождающееся сияние",
+    "moon_omen": "Лунное знамение",
+    "witchcraft_coven": "Шабаш",
+    "paramita_papilio": "Путеводитель по загробной жизни",
+    "faction_nodkrai": "Нодкрай",
+    "faction_witchcraft": "Ведьмовство",
+    "faction_liyue": "Ли Юэ",
+    "faction_natlan": "Натлан",
     "stellar_conduct": "звёздный проводник",
     "stellar_swirl": "звёздное рассеивание",
     "elemental": "обычный",
@@ -84,6 +92,8 @@ TAG_ORDER = (
     "offensive_directive", "dreamdrifter", "frostglow",
     "armed_for_action", "pactsworn_pathclearer", "vodya_lead",
     "vodya_chorus", "aubade_special",
+    "paramita_papilio",
+    "moonsign", "moon_omen", "witchcraft_coven",
 )
 
 SUBSTAT_LABELS: Dict[str, str] = {
@@ -140,6 +150,7 @@ PCT_KEYS = {
     S.DMG_BONUS, S.SSW_BONUS, S.SSW_BASE_INC,
     S.SC_BONUS, S.SC_BASE_INC,
     S.LUNAR_BONUS, S.LUNAR_BASE_INC,
+    S.REACTION_BONUS,
     S.ELEVATION, S.RES_REDUCTION, S.DEF_IGNORE,
 }
 
@@ -147,6 +158,7 @@ PCT_PREFIXES = (
     S.DMG_BONUS, S.SSW_BONUS, S.SSW_BASE_INC,
     S.SC_BONUS, S.SC_BASE_INC,
     S.LUNAR_BONUS, S.LUNAR_BASE_INC,
+    S.REACTION_BONUS,
     S.ELEVATION, S.RES_REDUCTION, S.DEF_IGNORE,
     S.CRIT_RATE, S.CRIT_DMG, S.CRIT_VALUE,
 )
@@ -174,6 +186,7 @@ BASE_LABELS: Dict[str, str] = {
     S.SC_BASE_INC: "Базовый урон реакции (SC)",
     S.LUNAR_BONUS: "Бонус лунных реакций",
     S.LUNAR_BASE_INC: "Базовый урон реакции (Lunar)",
+    S.REACTION_BONUS: "Бонус усиливающих реакций",
     S.ELEVATION: "Возвышение",
     S.FLAT_BASE_DMG: "Доп. базовый урон",
     S.FLAT_DMG: "Плоский бонус урона",
@@ -192,6 +205,7 @@ BONUS_ORDER = (
     S.DMG_BONUS, S.SSW_BONUS, S.SSW_BASE_INC,
     S.SC_BONUS, S.SC_BASE_INC,
     S.LUNAR_BONUS, S.LUNAR_BASE_INC,
+    S.REACTION_BONUS,
     S.ELEVATION, S.FLAT_BASE_DMG, S.FLAT_DMG,
 )
 SUPPORT_ORDER = (S.RES_REDUCTION, S.DEF_IGNORE)
@@ -497,6 +511,10 @@ TAG_OWNERS: Dict[str, set] = {
 
 
 def _tag_visible(tag: str, team: Team) -> bool:
+    # Метка фракции — свойство персонажа, а не окно ротации: в подписи окна
+    # она только дублирует карточку персонажа.
+    if tag.startswith("faction_"):
+        return False
     owners = TAG_OWNERS.get(tag)
     if not owners:
         return True
@@ -518,6 +536,10 @@ def window_label(st, team: Team | None = None) -> str:
     if not st:
         return "—"
     tags = sorted(st, key=lambda tag: (TAG_ORDER.index(tag) if tag in TAG_ORDER else 999, tag))
+    # В «Лунном знамении» тег «Зарождающегося сияния» уже не показываем:
+    # он остаётся в состоянии только для накопительных requires.
+    if "moon_omen" in tags:
+        tags = [tag for tag in tags if tag != "moonsign"]
     if team is not None:
         tags = [tag for tag in tags if _tag_visible(tag, team)]
     return " · ".join(_tag_label_for_team(tag, team) if team is not None
@@ -681,6 +703,7 @@ def build_character(team: Team, build, result: TeamResult,
     damage = char_result.total
     share = damage / result.dpr if result.dpr else 0.0
     buff_labels, buff_more = _buff_labels(active)
+    shown_state = resolver.effective_state(build.name, state)
 
     portrait = store.data_uri("characters", build.character.name) or ""
     weapon = build.weapon.name if build.weapon is not None else ""
@@ -690,6 +713,7 @@ def build_character(team: Team, build, result: TeamResult,
         "name": build.name,
         "element": build.element,
         "element_label": ELEMENT_RU.get(build.element, build.element),
+        "faction": build.character.faction,
         "role": "ДД" if build.name == team.dd_name() else "саппорт",
         "level": build.character.level,
         "constellation": build.constellation,
@@ -703,8 +727,8 @@ def build_character(team: Team, build, result: TeamResult,
         "buffs": len(active),
         "buff_list": buff_labels,
         "buff_more": buff_more,
-        "window": window_label(state, team),
-        "window_tags": sorted(state),
+        "window": window_label(shown_state, team),
+        "window_tags": sorted(shown_state),
         "stats": _stat_rows(base, combat, tags, build.effective_crit_mode()),
         "all_stats": _all_stats(base, combat),
         "substats": substats_for(build, team),
@@ -716,8 +740,9 @@ def build_team_card(team_id: str, team: Team,
                     result: TeamResult | None = None) -> dict:
     store = store or IconStore()
     result = result or team.compute()
-    resolver = StatResolver(team.builds, team.config.resolve_passes, team.buffs)
+    resolver = team.stat_resolver()
     states = team_states(team)
+    factions = team.faction_state()
 
     characters = [build_character(team, build, result, resolver, states, store)
                   for build in team.builds]
@@ -738,6 +763,8 @@ def build_team_card(team_id: str, team: Team,
         "dd": team.dd_name(),
         "window": characters[0]["window"] if common else "",
         "window_common": common,
+        "factions": dict(factions.counts),
+        "resonances": list(factions.labels()),
         "characters": characters,
     }
 

@@ -8,7 +8,8 @@ from __future__ import annotations
 from ..core.buffs import SELF, Buff, TEAM, temp, OTHERS
 from ..core.entities import Weapon
 from ..core.stats import S
-from .tags import TTDS_HALF, ON, OFF, TTDS_FULL, ELEGY
+from .factions import LIYUE
+from .tags import TTDS_HALF, ON, OFF, TTDS_FULL, ELEGY, MOON_OMEN
 
 # --------------------------------------------------------------------------- #
 WANDERER_SONG = Weapon(
@@ -829,9 +830,13 @@ BLACKMARROW = Weapon(
     base_atk=454.0,
     refinement=5,
     stats={S.BASE_EM: 221.0},
-    # +24% урона лунных бутонов и ещё +24% при Moonsign: Ascendant Gleam
-    # (бонус к урону цветения пока не используется — реакции нет)
-    stats_by_refinement={5: {"lunar_bonus.lunar_bloom": 0.24 + 0.24}},
+    # +24% урона лунных бутонов и ещё +24% при Moonsign: Ascendant Gleam.
+    # Второй +24% — бафф с requires=(MOON_OMEN,): в отряде с 2+ персонажами
+    # Нодкрая он работает, без «Лунного знамения» — нет.
+    stats_by_refinement={5: {"lunar_bonus.lunar_bloom": 0.24}},
+    buffs=(Buff("lunar_bonus.lunar_bloom", 0.24, target=SELF,
+                requires=(MOON_OMEN,),
+                source="Blackmarrow: +24% урона лунных бутонов (Лунное знамение)"),),
     note="Катализатор. Значения пассивки — как в описании.",
 )
 
@@ -913,6 +918,13 @@ CODEX_FAVONIUS = Weapon(
     base_atk=510.0,
     refinement=1,
     note="Катализатор. Учитывается только базовая атака.",
+)
+
+OATHSWORN_EYE = Weapon(
+    name="Око клятвы",
+    base_atk=565.0,
+    refinement=5,
+    note="Катализатор. ВЭ 30.6% и пассивка на ВЭ в проекте не моделируются.",
 )
 
 
@@ -1081,5 +1093,131 @@ CHAIN_BREAKER = Weapon(
     note="Базовая АТК 565, АТК 27.6%. Бафф постоянный.",
 )
 
+#: Баллада фьордов: МС по рангу пробуждения при 3+ разных стихиях.
+BALLAD_OF_THE_FJORDS_EM = {1: 120.0, 2: 150.0, 3: 180.0, 4: 210.0, 5: 240.0}
+
+BALLAD_OF_THE_FJORDS = Weapon(
+    name="Баллада фьордов",
+    base_atk=510.0,
+    refinement=1,
+    stats={S.CRIT_VALUE: 0.276 * 2},
+    buffs_by_refinement={
+        r: (Buff(S.BASE_EM,
+                 lambda ctx, em=em: (
+                     em if len(set(ctx.elements().values())) >= 3 else 0.0),
+                 target=SELF,
+                 source=f"Истории тундры R{r}: +{em:g} МС при 3+ разных стихиях"),)
+        for r, em in BALLAD_OF_THE_FJORDS_EM.items()
+    },
+    note="Копьё. Базовая АТК 510, крит. шанс 27.6%. "
+         "Бафф МС работает при 3+ разных элементах в отряде.",
+)
+
+#: Посох Хомы: HP% и добавка АТК от макс. HP по рангу.
+HOMA_HP = {r: 0.20 + 0.05 * (r - 1) for r in range(1, 6)}
+HOMA_ATK_PER_HP = {r: 0.018 + 0.004 * (r - 1) for r in range(1, 6)}
+
+STAFF_OF_HOMA = Weapon(
+    name="Посох Хомы",
+    base_atk=608.0,
+    refinement=1,
+    stats={S.CRIT_VALUE: 0.662},
+    stats_by_refinement={r: {S.HP_PCT: hp} for r, hp in HOMA_HP.items()},
+    buffs_by_refinement={
+        r: (Buff(S.FLAT_ATK, lambda ctx, k=k: k * ctx.own("hp"),
+                 target=SELF,
+                 source=f"Посох Хомы R{r}: +{k:.1%} макс. HP к АТК"),)
+        for r, k in HOMA_ATK_PER_HP.items()
+    },
+    note="Копьё. CRIT DMG 66.2%; HP% и добавка АТК от макс. HP.",
+)
+
+#: Аква симулякрум: HP% и общий бонус урона по рангу.
+AQUA_HP = {r: 0.16 + 0.04 * (r - 1) for r in range(1, 6)}
+AQUA_DMG = {r: 0.20 + 0.05 * (r - 1) for r in range(1, 6)}
+
+AQUA_SIMULACRA = Weapon(
+    name="Аква симулякрум",
+    base_atk=542.0,
+    refinement=1,
+    stats={S.CRIT_VALUE: 0.882},
+    stats_by_refinement={r: {S.HP_PCT: hp} for r, hp in AQUA_HP.items()},
+    buffs_by_refinement={
+        r: (Buff(S.DMG_BONUS, dmg, target=SELF,
+                 source=f"Аква симулякрум R{r}: +{dmg:.0%} урона"),)
+        for r, dmg in AQUA_DMG.items()
+    },
+    note="Лук. CRIT DMG 88.2%; HP% и общий бонус урона.",
+)
+
+#: Усмиритель бед: элементальный бонус и АТК, дополнительная АТК вне поля.
+CALAMITY_DMG = {r: 0.12 + 0.03 * (r - 1) for r in range(1, 6)}
+CALAMITY_ATK = {r: 0.18 + 0.045 * (r - 1) for r in range(1, 6)}
+
+CALAMITY_QUELLER = Weapon(
+    name="Усмиритель бед",
+    base_atk=741.0,
+    refinement=1,
+    stats={S.ATK_PCT: 0.165},
+    buffs_by_refinement={
+        r: (
+            Buff(S.DMG_BONUS, dmg, target=SELF,
+                 source=f"Усмиритель бед R{r}: +{dmg:.0%} урона всеми элементами"),
+            Buff(S.ATK_PCT, atk, target=SELF,
+                 source=f"Усмиритель бед R{r}: +{atk:.0%} АТК"),
+            Buff(S.ATK_PCT, atk, target=SELF, requires=(OFF,),
+                 source=f"Усмиритель бед R{r}: ещё +{atk:.0%} АТК вне поля"),
+        )
+        for r in range(1, 6)
+        for dmg, atk in ((CALAMITY_DMG[r], CALAMITY_ATK[r]),)
+    },
+    note="Копьё. Базовая АТК 741, АТК 16.5%. R5 — двойные значения пассивки.",
+)
+
+#: Нефритовый коршун: АТК на поле по рангу.
+JADE_ATK = {r: 0.30 + 0.075 * (r - 1) for r in range(1, 6)}
+
+JADE_WINGED_SPEAR = Weapon(
+    name="Нефритовый коршун",
+    base_atk=674.0,
+    refinement=1,
+    stats={S.CRIT_VALUE: 0.221 * 2},
+    buffs_by_refinement={
+        r: (Buff(S.ATK_PCT, atk, target=SELF, requires=(ON,),
+                 source=f"Нефритовый коршун R{r}: +{atk:.1%} АТК на поле"),)
+        for r, atk in JADE_ATK.items()
+    },
+    note="Копьё. CRIT Rate 22.1%; АТК на поле, R5 — 60%.",
+)
+
+PING_SIGNATURE = Weapon(
+    name="Сигна мадам Пин",
+    base_atk=674.0,
+    refinement=1,
+    stats={S.CRIT_VALUE: 0.221 * 2},
+    buffs_by_refinement={
+        1: (
+            Buff(S.ATK_PCT, 0.20, target=SELF,
+                 source="Сигна мадам Пин: +20% АТК"),
+            Buff(S.DMG_BONUS, 0.20, target=SELF,
+                 source="Сигна мадам Пин: +20% бонуса урона"),
+            Buff(S.ATK_PCT,
+                 lambda ctx: 0.20 if ctx.owner_faction() == LIYUE else 0.0,
+                 target=OTHERS,
+                 source="Сигна мадам Пин: +20% АТК остальной команде "
+                        "(Ли Юэ)"),
+            Buff(S.DMG_BONUS,
+                 lambda ctx: 0.20 if ctx.owner_faction() == LIYUE else 0.0,
+                 target=OTHERS,
+                 source="Сигна мадам Пин: +20% урона остальной команде "
+                        "(Ли Юэ)"),
+        ),
+    },
+    note="Копьё. CRIT Rate 22.1%. Только R1: +20% АТК и +20% урона; "
+         "если носитель из Ли Юэ — то же остальной команде.",
+)
+
 ALL = {w.name: w for w in (WANDERER_SONG, SUNNY_MORNING_SLEEP_IN, EXAIPHANES,
-                           SILVER_LIGHT, SACFRAG,FAV_BOW)}
+                           SILVER_LIGHT, SACFRAG,FAV_BOW, BALLAD_OF_THE_FJORDS,
+                           STAFF_OF_HOMA, AQUA_SIMULACRA, CALAMITY_QUELLER,
+                           JADE_WINGED_SPEAR, PING_SIGNATURE)}
