@@ -87,6 +87,9 @@ WEAPONS: Dict[str, Sequence] = {
                 W.WANDERING_STAR.at(5),W.STAFF_OF_HOMA.at(1), W.STAFF_OF_HOMA.at(5),),
     "Мадам Пин": (W.PING_SIGNATURE.at(1), W.DEATHMATCH.at(1),
                   W.DEATHMATCH.at(5),W.PING_SIGNATURE.at(5)),
+    "Цин Пин": (W.TTDS_FULL_CATALYSATOR.at(5),
+                W.TTDS_HALF_CATALYSATOR.at(5),
+                W.SAC_JADE.at(1), W.SAC_JADE.at(5)),
     "Крио ГГ": (W.EXAIPHANES.at(5), W.FAV_SWORD),
     "Мидзуки": (W.WANDERER_SONG.at(5), W.SUNNY_MORNING_SLEEP_IN.at(1), W.RELIQUARY_OF_TRUTH,
                 W.SAC_JADE.at(5), W.STARCALLERS_WATCH, W.SACFRAG.at(5), W.STARSEALED.at(1)),
@@ -144,6 +147,9 @@ ARTIFACTS: Dict[str, Sequence[Tuple]] = {
                (A.EMPYREAN,)),
     "Ситлали": ((A.HERO_SCROLL,), (A.MILLELITH,)),
     "Мадам Пин": ((A.EMPYREAN,),),
+    "Цин Пин": ((A.NOBLESSE,), (A.EMPYREAN,),
+                (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2)),
+                (A.MILLELITH,)),
 }
 
 #: 4-шт. наборы с баффом отряду — двое их не носят

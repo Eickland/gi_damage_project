@@ -61,6 +61,7 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Е Лань": "yelan",
         "Ситлали": "citlali",
         "Мадам Пин": "madame_ping",
+        "Цин Пин": "qingping",
     },
     "weapons": {
         "Песнь странника": "wanderers_song",
@@ -109,6 +110,7 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Нефритовый коршун":"jade_winged_spear",
         "Сигна мадам Пин":"ping_signature",
         "Сигна Чжунли":"zhongli_signature",
+        "Жертвенный нефрит":"jade",
         "Завет мороза":"covenant",
         "Погибель драконов":"dragons_bane",
         "Янтарь":"amber",
