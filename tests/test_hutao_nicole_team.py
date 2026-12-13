@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.core.entities import Build, Character
 from gi_damage.core.engine import Team
-from gi_damage.data.characters.hutao import HUTAO_COMBO_DICT
+from gi_damage.data.characters.hutao import HUTAO_COMBO_DICT, NA_MV
 from gi_damage.data.characters.nicole import (ARCANE_PROJECTION,
                                               NICOLE_COMBO_DICT, NICOLE_KIT)
 from gi_damage.data.characters.sucrose import (SUCROSE_KIT, HEXEREI_TEAM_DMG,
@@ -102,11 +102,17 @@ class HuTaoComboTest(unittest.TestCase):
 
 
 class TeamTest(unittest.TestCase):
+    def test_no_liyue_resonance_disables_enlightenment(self) -> None:
+        team = team_mod.make_team("тест")
+        n1 = next(s for s in team.build("Ху Тао").all_sources()
+                  if s.name == "N1")
+        self.assertAlmostEqual(n1.mv, NA_MV[1])
+
     def test_team_is_two_rotations(self) -> None:
         team = team_mod.make_team("тест")
         result = team.compute()
         self.assertAlmostEqual(result.rotation_time, 42.33, places=2)
-        self.assertEqual(result.factions, {"Ли Юэ": 2, "Ведьмовство": 2})
+        self.assertEqual(result.factions, {"Ли Юэ": 1, "Ведьмовство": 2})
         self.assertIn("Ведьмовство — Шабаш (2)", result.resonances)
         self.assertGreater(result.dpr, 0.0)
 

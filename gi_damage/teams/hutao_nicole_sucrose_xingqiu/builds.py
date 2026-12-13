@@ -87,7 +87,7 @@ def enemy() -> Enemy:
 
 def hutao_build() -> Build:
     return Build(
-        character=HUTAO_COMBO_DICT["c1_q"],
+        character=HUTAO_COMBO_DICT["c1_q_no_liyue"],
         constellation=1,
         weapon=BALLAD_OF_THE_FJORDS.at(1),
         artifacts=(SHIMENAWA,),
@@ -174,7 +174,8 @@ def make_team(name: str) -> Team:
     phase_a = Phase(
         "Ротация 1: Q Ху Тао + Q Сахарозы", 1,
         builds={
-            HUTAO_NAME: hutao_phase("c1_q", PHASE_A_TIMES[HUTAO_NAME]),
+            HUTAO_NAME: hutao_phase("c1_q_no_liyue",
+                                    PHASE_A_TIMES[HUTAO_NAME]),
             XINGQIU_NAME: xingqiu_phase(PHASE_A_TIMES[XINGQIU_NAME]),
             "Сахароза": sucrose_phase("vv_q"),
             NICOLE_NAME: nicole_patch,
@@ -184,7 +185,8 @@ def make_team(name: str) -> Team:
     phase_b = Phase(
         "Ротация 2: без Q Ху Тао и без Q Сахарозы", 1,
         builds={
-            HUTAO_NAME: hutao_phase("c1_no_q", PHASE_B_TIMES[HUTAO_NAME]),
+            HUTAO_NAME: hutao_phase("c1_no_q_no_liyue",
+                                    PHASE_B_TIMES[HUTAO_NAME]),
             XINGQIU_NAME: xingqiu_phase(PHASE_B_TIMES[XINGQIU_NAME]),
             "Сахароза": sucrose_phase("vv_no_q"),
             NICOLE_NAME: nicole_patch,

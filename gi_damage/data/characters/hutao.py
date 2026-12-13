@@ -75,6 +75,16 @@ CA_LIYUE_MULT = 1.10
 C6_CRIT_DMG = 1.50                  # +150% CRIT DMG
 
 
+def _liyue_resonance(ctx) -> bool:
+    return sum(1 for name in ctx.elements()
+               if ctx.faction(name) == LIYUE) >= 2
+
+
+def _scatterbloom_crit(ctx) -> float:
+    """+40% CRIT DMG только при резонансе Ли Юэ."""
+    return 0.40 if _liyue_resonance(ctx) else 0.0
+
+
 def hutao_e_atk_bonus(ctx) -> float:
     """Прибавка АТК от E: 6.26% макс. HP (C3: 7.15%), не более 400% базовой АТК."""
     per_hp = E_ATK_PER_HP_C3 if ctx.owner_constellation() >= 3 else E_ATK_PER_HP
@@ -125,10 +135,12 @@ HUTAO_KIT = Character(
                     "(макс. 400% базовой АТК с оружием)"),
         Buff("dmg_bonus.pyro", PYRO_DMG_PASSIVE, target=SELF,
              source="Кровавая сангина: +44% пиро урона"),
-        Buff(S.CRIT_DMG, 0.40, target=SELF,
-             source="Enlightenment: Scatterbloom: +40% крит. урона"),
-        Buff(S.CRIT_VALUE, 0.40, target=SELF,
-             source="Enlightenment: Scatterbloom: +40% крит. урона"),
+        Buff(S.CRIT_DMG, _scatterbloom_crit, target=SELF,
+             source="Enlightenment: Scatterbloom: +40% крит. урона "
+                    "при резонансе Ли Юэ"),
+        Buff(S.CRIT_VALUE, _scatterbloom_crit, target=SELF,
+             source="Enlightenment: Scatterbloom: +40% крит. урона "
+                    "при резонансе Ли Юэ"),
     ),
     sources=(),
     constellations={
@@ -198,24 +210,26 @@ HUTAO_KIT = Character(
 #: См. HUTAO_TAGS и hutao_phase() в
 #: teams/hutao_nicole_sucrose_xingqiu/builds.py.
 def _hutao_sources(*, with_burst: bool, blood_vape: float,
-                   blood_plain: float):
+                   blood_plain: float, liyue: bool = True):
+    na_mult = NA_LIYUE_MULT if liyue else 1.0
+    ca_mult = CA_LIYUE_MULT if liyue else 1.0
     sources = [
-        elemental("N1", "atk", NA_MV[1] * NA_LIYUE_MULT, "pyro", "normal", [
+        elemental("N1", "atk", NA_MV[1] * na_mult, "pyro", "normal", [
             occ(4, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
             occ(7, ON, PARAMITA),
         ]),
-        elemental("N2", "atk", NA_MV[2] * NA_LIYUE_MULT, "pyro", "normal", [
+        elemental("N2", "atk", NA_MV[2] * na_mult, "pyro", "normal", [
             occ(3, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
             occ(8, ON, PARAMITA),
         ]),
-        elemental("N3", "atk", NA_MV[3] * NA_LIYUE_MULT, "pyro", "normal",
+        elemental("N3", "atk", NA_MV[3] * na_mult, "pyro", "normal",
                   [occ(1, ON, PARAMITA)]),
         elemental("Заряженная атака (Очищение)", "atk",
-                  CHARGED_MV * CA_LIYUE_MULT, "pyro", "charged",
+                  CHARGED_MV * ca_mult, "pyro", "charged",
                   [occ(8, ON, PARAMITA, CLEANSING,
                        amplifying=VAPORIZE_PYRO)],
                   extra_tags=(CLEANSING,)),
-        elemental("Заряженная атака", "atk", CHARGED_MV * CA_LIYUE_MULT,
+        elemental("Заряженная атака", "atk", CHARGED_MV * ca_mult,
                   "pyro", "charged",
                   [occ(2, ON, PARAMITA, amplifying=VAPORIZE_PYRO)]),
         elemental("Кровавый цветок", "atk", BLOOD_BLOSSOM_MV, "pyro", "skill",
@@ -245,6 +259,17 @@ HUTAO_COMBO_DICT = {
         HUTAO_KIT,
         sources=_hutao_sources(with_burst=False, blood_vape=3.0,
                                blood_plain=1.0),
+    ),
+    # Без 2+ персонажей Ли Юэ Enlightenment не работает.
+    "c1_q_no_liyue": with_rotation(
+        HUTAO_KIT,
+        sources=_hutao_sources(with_burst=True, blood_vape=2.0,
+                               blood_plain=0.0, liyue=False),
+    ),
+    "c1_no_q_no_liyue": with_rotation(
+        HUTAO_KIT,
+        sources=_hutao_sources(with_burst=False, blood_vape=3.0,
+                               blood_plain=1.0, liyue=False),
     ),
     # 3[N2W N2C] 5N2C + N1: 23 N1, 22 N2, 8 CA; W — просто шаг.
     # Вейпы: 8 N1, 6 N2, 8 CA, 2 Кровавых цветка (оценка по старому профилю).

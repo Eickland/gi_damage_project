@@ -1196,28 +1196,68 @@ PING_SIGNATURE = Weapon(
     refinement=1,
     stats={S.CRIT_VALUE: 0.221 * 2},
     buffs_by_refinement={
-        1: (
-            Buff(S.ATK_PCT, 0.20, target=SELF,
-                 source="Сигна мадам Пин: +20% АТК"),
-            Buff(S.DMG_BONUS, 0.20, target=SELF,
-                 source="Сигна мадам Пин: +20% бонуса урона"),
+        r: (
+            Buff(S.ATK_PCT, value, target=SELF,
+                 source=f"Сигна мадам Пин R{r}: +{value:.0%} АТК"),
+            Buff(S.DMG_BONUS, value, target=SELF,
+                 source=f"Сигна мадам Пин R{r}: +{value:.0%} урона"),
             Buff(S.ATK_PCT,
-                 lambda ctx: 0.20 if ctx.owner_faction() == LIYUE else 0.0,
+                 lambda ctx, v=value: v if ctx.owner_faction() == LIYUE else 0.0,
                  target=OTHERS,
-                 source="Сигна мадам Пин: +20% АТК остальной команде "
-                        "(Ли Юэ)"),
+                 source=f"Сигна мадам Пин R{r}: +{value:.0%} АТК "
+                        "остальной команде (Ли Юэ)"),
             Buff(S.DMG_BONUS,
-                 lambda ctx: 0.20 if ctx.owner_faction() == LIYUE else 0.0,
+                 lambda ctx, v=value: v if ctx.owner_faction() == LIYUE else 0.0,
                  target=OTHERS,
-                 source="Сигна мадам Пин: +20% урона остальной команде "
-                        "(Ли Юэ)"),
-        ),
+                 source=f"Сигна мадам Пин R{r}: +{value:.0%} урона "
+                        "остальной команде (Ли Юэ)"),
+        )
+        for r, value in ((1, 0.20), (5, 0.40))
     },
-    note="Копьё. CRIT Rate 22.1%. Только R1: +20% АТК и +20% урона; "
-         "если носитель из Ли Юэ — то же остальной команде.",
+    note="Копьё. CRIT Rate 22.1%. R1: +20% АТК и +20% урона; "
+         "R5 — по 40%. Если носитель из Ли Юэ — то же остальной команде.",
+)
+
+ZHONGLI_SIG_HP = {1: 0.16, 5: 0.32}
+ZHONGLI_SIG_PER_1000 = {1: 0.007, 5: 0.014}
+ZHONGLI_SIG_CAP = {1: 0.28, 5: 0.56}
+
+
+def _zhongli_sig_dmg(ctx, per: float, cap: float) -> float:
+    mult = 1.5 if ctx.owner_faction() == LIYUE else 1.0
+    return min(cap * mult, per * mult * ctx.own("hp") / 1000.0)
+
+
+ZHONGLI_SIGNATURE = Weapon(
+    name="Сигна Чжунли",
+    base_atk=476.0,
+    refinement=1,
+    stats={S.CRIT_VALUE: 1.103},
+    stats_by_refinement={
+        r: {S.HP_PCT: hp} for r, hp in ZHONGLI_SIG_HP.items()
+    },
+    buffs_by_refinement={
+        r: (
+            Buff(S.DMG_BONUS,
+                 lambda ctx, p=per, c=cap: _zhongli_sig_dmg(ctx, p, c),
+                 target=SELF,
+                 source=f"Сигна Чжунли R{r}: +0.7% урона за 1000 HP"),
+            Buff(S.DMG_BONUS,
+                 lambda ctx, p=per, c=cap: _zhongli_sig_dmg(ctx, p, c),
+                 target=OTHERS, requires=(ON,),
+                 source=f"Сигна Чжунли R{r}: бонус активному персонажу"),
+        )
+        for r, per, cap in (
+            (1, ZHONGLI_SIG_PER_1000[1], ZHONGLI_SIG_CAP[1]),
+            (5, ZHONGLI_SIG_PER_1000[5], ZHONGLI_SIG_CAP[5]),
+        )
+    },
+    note="Копьё. CRIT DMG 110.3%. R1/R5: HP% и бонус урона от макс. HP; "
+         "для Ли Юэ +50%; R5 — двойные значения.",
 )
 
 ALL = {w.name: w for w in (WANDERER_SONG, SUNNY_MORNING_SLEEP_IN, EXAIPHANES,
                            SILVER_LIGHT, SACFRAG,FAV_BOW, BALLAD_OF_THE_FJORDS,
                            STAFF_OF_HOMA, AQUA_SIMULACRA, CALAMITY_QUELLER,
-                           JADE_WINGED_SPEAR, PING_SIGNATURE)}
+                           JADE_WINGED_SPEAR, PING_SIGNATURE,
+                           ZHONGLI_SIGNATURE)}

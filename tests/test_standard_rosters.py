@@ -46,6 +46,7 @@ class StandardRostersDataTest(unittest.TestCase):
     def test_xingqiu_zhongli_citlali(self) -> None:
         self.assertIn(W.FAV_SWORD.name, _weapon_names("Син Цю"))
         self.assertIn(W.FAV_LANCE.name, _weapon_names("Чжунли"))
+        self.assertIn(W.ZHONGLI_SIGNATURE.name, _weapon_names("Чжунли"))
         self.assertIn(W.TTDS_FULL_CATALYSATOR.name, _weapon_names("Ситлали"))
         self.assertIn(W.WANDERING_STAR.name, _weapon_names("Ситлали"))
 

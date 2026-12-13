@@ -58,7 +58,7 @@ class CitlaliTest(unittest.TestCase):
         team = next(iter(team_mod.all_teams().values()))
         result = team.compute()
         self.assertAlmostEqual(result.rotation_time, 44.6, places=1)
-        self.assertEqual(result.factions, {"Ли Юэ": 3, "Натлан": 1})
+        self.assertEqual(result.factions, {"Ли Юэ": 2, "Натлан": 1})
         self.assertEqual(result.resonances, ())
         self.assertGreater(result.dpr, 0.0)
 

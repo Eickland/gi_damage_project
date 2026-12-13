@@ -12,8 +12,8 @@ from gi_damage.core.engine import Team
 from gi_damage.core.entities import Build
 from gi_damage.core.stats import S
 from gi_damage.data.characters.zhongli import (DOMINANCE_OF_EARTH_HP,
-                                               HOLD_E_MV, STELE_MV,
-                                               ZHONGLI_COMBO_DICT,
+                                               EMPYREAN_STELE_HP, HOLD_E_MV,
+                                               STELE_MV, ZHONGLI_COMBO_DICT,
                                                ZHONGLI_KIT, ZHONGLI_NAME)
 from gi_damage.data.factions import LIYUE
 from gi_damage.data.tags import NOBLE
@@ -45,6 +45,11 @@ class ZhongliTest(unittest.TestCase):
             sum(o.count for s in stele for o in s.occurrences
                 if NOBLE in o.state), 6.0)
 
+        c1 = Build(character=ZHONGLI_COMBO_DICT["hold_e"], constellation=1)
+        empyrean = next(s for s in c1.all_sources()
+                        if s.name == "Стела: Эмпирея")
+        self.assertAlmostEqual(empyrean.mv, EMPYREAN_STELE_HP * 1.3)
+
     def test_resistance_shred(self) -> None:
         team = Team("Чжунли", [Build(character=ZHONGLI_KIT)])
         stats = team.stat_resolver().stats(ZHONGLI_NAME, frozenset())
@@ -55,7 +60,7 @@ class ZhongliTest(unittest.TestCase):
         team = next(iter(team_mod.all_teams().values()))
         result = team.compute()
         self.assertAlmostEqual(result.rotation_time, 43.6, places=1)
-        self.assertEqual(result.factions, {"Ли Юэ": 3, "Ведьмовство": 1})
+        self.assertEqual(result.factions, {"Ли Юэ": 2, "Ведьмовство": 1})
         self.assertEqual(result.resonances, ())
         self.assertGreater(result.dpr, 0.0)
 

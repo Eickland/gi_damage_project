@@ -34,7 +34,6 @@ from ...core.buffs import SELF, TEAM, Buff
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.sources import elemental, occ
 from ...core.stats import S
-from ..factions import LIYUE
 from ..tags import *
 
 XINGQIU_NAME = "Син Цю"
@@ -77,7 +76,7 @@ XINGQIU_KIT = Character(
     name=XINGQIU_NAME,
     element="hydro",
     weapon_type="sword",
-    faction=LIYUE,
+    faction="",
     default_field=OFF,
     crit_mode="balance",
     stats={

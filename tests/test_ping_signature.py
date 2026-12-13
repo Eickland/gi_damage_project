@@ -45,6 +45,17 @@ class PingSignatureTest(unittest.TestCase):
         self.assertAlmostEqual(stats.get(S.ATK_PCT), 0.0)
         self.assertAlmostEqual(stats.dmg_bonus(), 0.0)
 
+    def test_r5_doubles(self) -> None:
+        wearer = Character(name="Пин", element="hydro", faction=LIYUE, stats={})
+        ally = Character(name="Союзник", element="pyro", stats={})
+        team = Team("тест", [
+            Build(character=wearer, weapon=PING_SIGNATURE.at(5)),
+            Build(character=ally),
+        ])
+        stats = team.stat_resolver().stats("Пин", frozenset({ON}))
+        self.assertAlmostEqual(stats.get(S.ATK_PCT), 0.40)
+        self.assertAlmostEqual(stats.dmg_bonus(), 0.40)
+
     def test_signature_mapping(self) -> None:
         self.assertEqual(signature_refinement("Мадам Пин", PING_SIGNATURE.at(1)), 1)
 

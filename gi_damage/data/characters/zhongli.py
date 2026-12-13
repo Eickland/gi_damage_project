@@ -35,6 +35,7 @@ HOLD_E_MV = 1.44                  # 144% АТК
 STELE_MV = 0.288                  # 28.8% АТК
 DOMINANCE_OF_EARTH_HP = 0.019     # +1.9% макс. HP
 EMPYREAN_STELE_HP = 0.259         # Enlightenment: Empyrean
+C1_EMPYREAN_MULT = 1.30             # C1: 130% от исходного урона
 EMPYREAN_RES_MAX = 0.10
 C6_HITS = 5
 C6_HP = 0.59
@@ -48,6 +49,10 @@ def empyrean_res_shred(ctx) -> float:
            if ctx.faction(name) == LIYUE) < 2:
         return 0.0
     return min(EMPYREAN_RES_MAX, 0.0025 * ctx.own("hp") / 1000.0)
+
+
+def _c1_empyrean(src):
+    return replace(src, mv=EMPYREAN_STELE_HP * C1_EMPYREAN_MULT)
 
 ZHONGLI_KIT = Character(
     name=ZHONGLI_NAME,
@@ -71,6 +76,10 @@ ZHONGLI_KIT = Character(
     ),
     sources=(),
     constellations={
+        1: Constellation(
+            number=1, name="C1",
+            patches={"Стела: Эмпирея": _c1_empyrean},
+        ),
         2: Constellation(
             number=2, name="C2",
             buffs=(Buff(S.DMG_BONUS, 0.50, target=TEAM, requires=(ON,),

@@ -71,7 +71,7 @@ class HuTaoTest(unittest.TestCase):
 
 class XingqiuTest(unittest.TestCase):
     def test_base_and_faction(self) -> None:
-        self.assertEqual(XINGQIU_KIT.faction, LIYUE)
+        self.assertEqual(XINGQIU_KIT.faction, "")
         self.assertEqual(XINGQIU_KIT.element, "hydro")
         self.assertEqual(XINGQIU_KIT.weapon_type, "sword")
         self.assertEqual(XINGQIU_RARITY, 4)
@@ -121,12 +121,12 @@ class XingqiuTest(unittest.TestCase):
 
 
 class LiyueFactionTest(unittest.TestCase):
-    def test_two_liyue_members_count_but_have_no_resonance(self) -> None:
-        state = resolve_factions({"Ху Тао": LIYUE, "Син Цю": LIYUE})
-        self.assertEqual(state.counts, {LIYUE: 2})
+    def test_xingqiu_does_not_count_for_liyue(self) -> None:
+        state = resolve_factions({"Ху Тао": LIYUE, "Син Цю": ""})
+        self.assertEqual(state.counts, {LIYUE: 1})
         self.assertEqual(state.team_tags, frozenset())
         self.assertEqual(state.labels(), ())
-        self.assertEqual(state.member_tags["Ху Тао"], frozenset({FACTION_LIYUE}))
+        self.assertNotIn("Син Цю", state.member_tags)
 
 
 if __name__ == "__main__":

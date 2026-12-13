@@ -108,6 +108,7 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Усмиритель бед":"calamity_queller",
         "Нефритовый коршун":"jade_winged_spear",
         "Сигна мадам Пин":"ping_signature",
+        "Сигна Чжунли":"zhongli_signature",
         "Завет мороза":"covenant",
         "Погибель драконов":"dragons_bane",
         "Янтарь":"amber",
