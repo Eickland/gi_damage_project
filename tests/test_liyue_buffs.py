@@ -46,8 +46,10 @@ class HuTaoBuffsTest(unittest.TestCase):
         team = Team("Ху Тао", [Build(character=HUTAO_KIT),
                                Build(character=ally)])
         stats = team.stat_resolver().stats("Е Лань", frozenset())
-        self.assertAlmostEqual(stats.crit_rate(), 0.12)
-        self.assertAlmostEqual(stats.get(S.CRIT_VALUE), 0.24)
+        self.assertAlmostEqual(stats.crit_rate(), 0.06)
+        self.assertAlmostEqual(stats.get(S.CRIT_VALUE), 0.12)
+        hu_tao = team.stat_resolver().stats("Ху Тао", frozenset())
+        self.assertAlmostEqual(hu_tao.crit_rate(), 0.12)
 
     def test_new_constellations(self) -> None:
         c1 = Build(character=HUTAO_COMBO_DICT["c1_q"], constellation=1)

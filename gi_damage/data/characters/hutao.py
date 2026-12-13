@@ -29,7 +29,7 @@
 from __future__ import annotations
 from dataclasses import replace  # noqa: F401 — для patches= в файлах отрядов
 
-from ...core.buffs import SELF, TEAM, Buff
+from ...core.buffs import OTHERS, SELF, Buff
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.reactions import VAPORIZE_PYRO
 from ...core.sources import elemental, occ
@@ -141,10 +141,16 @@ HUTAO_KIT = Character(
         Buff(S.CRIT_VALUE, _scatterbloom_crit, target=SELF,
              source="Enlightenment: Scatterbloom: +40% крит. урона "
                     "при резонансе Ли Юэ"),
-        Buff(S.CRIT_RATE, 0.12, target=TEAM, requires=(ENLIGHTENED,),
-             source="Ху Тао: +12% крит. шанса всем Просветлённым"),
-        Buff(S.CRIT_VALUE, 0.24, target=TEAM, requires=(ENLIGHTENED,),
-             source="Ху Тао: +12% крит. шанса всем Просветлённым"),
+        Buff(S.CRIT_RATE, 0.12, target=SELF,
+             source="Ху Тао: +12% крит. шанса"),
+        Buff(S.CRIT_VALUE, 0.24, target=SELF,
+             source="Ху Тао: +12% крит. шанса"),
+        Buff(S.CRIT_RATE, 0.06, target=OTHERS,
+             requires=(ENLIGHTENED,),
+             source="Ху Тао: +6% крит. шанса другим Просветлённым"),
+        Buff(S.CRIT_VALUE, 0.12, target=OTHERS,
+             requires=(ENLIGHTENED,),
+             source="Ху Тао: +6% крит. шанса другим Просветлённым"),
     ),
     sources=(),
     constellations={
