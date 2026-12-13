@@ -1256,8 +1256,8 @@ ZHONGLI_SIGNATURE = Weapon(
          "для Ли Юэ +50%; R5 — двойные значения.",
 )
 
-SONG_OF_STILLNESS = Weapon(
-    name="Мелодия покоя",
+
+SONG_OF_STILLNESS = Weapon(    name="Мелодия покоя",
     base_atk=510.0,
     refinement=5,
     stats={S.ATK_PCT: 0.413},

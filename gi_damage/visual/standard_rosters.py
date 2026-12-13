@@ -98,6 +98,10 @@ WEAPONS: Dict[str, Sequence] = {
                  W.DEATHMATCH.at(5)),
     "Шэнь Хэ": (W.CALAMITY_QUELLER.at(1), W.FAV_LANCE.at(5),
                 W.DEATHMATCH.at(1)),
+    "Мона": (W.WANDERER_SONG.at(5), W.CODEX_FAVONIUS.at(5),
+             W.TTDS_FULL_CATALYSATOR.at(5)),
+    "Фишль": (W.ARTEMISIA.at(1), W.FAV_BOW.at(5),
+              W.AQUA_SIMULACRA.at(1)),
     "Крио ГГ": (W.EXAIPHANES.at(5), W.FAV_SWORD),
     "Мидзуки": (W.WANDERER_SONG.at(5), W.SUNNY_MORNING_SLEEP_IN.at(1), W.RELIQUARY_OF_TRUTH,
                 W.SAC_JADE.at(5), W.STARCALLERS_WATCH, W.SACFRAG.at(5), W.STARSEALED.at(1)),
@@ -165,6 +169,10 @@ ARTIFACTS: Dict[str, Sequence[Tuple]] = {
     "Эскоффье": ((A.GOLDEN_TROUPE,), (A.MILLELITH,), (A.NOBLESSE,)),
     "Шэнь Хэ": ((A.NOBLESSE,), (A.MILLELITH,),
                 (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2))),
+    "Мона": ((A.NOBLESSE,), (A.MILLELITH,),
+             (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2))),
+    "Фишль": ((A.GOLDEN_TROUPE,), (A.NOBLESSE,),
+              (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2))),
 }
 
 #: 4-шт. наборы с баффом отряду — двое их не носят

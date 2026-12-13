@@ -67,6 +67,8 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Гань Юй": "ganyu",
         "Эскоффье": "escoffier",
         "Шэнь Хэ": "shenhe",
+        "Мона": "mona",
+        "Фишль": "fischl",
     },
     "weapons": {
         "Песнь странника": "wanderers_song",
