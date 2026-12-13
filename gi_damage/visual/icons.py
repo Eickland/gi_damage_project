@@ -62,6 +62,11 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Ситлали": "citlali",
         "Мадам Пин": "madame_ping",
         "Цин Пин": "qingping",
+        "Сянь Юнь": "xianyun",
+        "Цапля": "xianyun",
+        "Гань Юй": "ganyu",
+        "Эскоффье": "escoffier",
+        "Шэнь Хэ": "shenhe",
     },
     "weapons": {
         "Песнь странника": "wanderers_song",
@@ -111,6 +116,7 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Сигна мадам Пин":"ping_signature",
         "Сигна Чжунли":"zhongli_signature",
         "Жертвенный нефрит":"jade",
+        "Мелодия покоя":"song_of_stillness",
         "Завет мороза":"covenant",
         "Погибель драконов":"dragons_bane",
         "Янтарь":"amber",
@@ -152,6 +158,8 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Свиток героя":"hero_scroll",
         "Эмпирейское бытие":"empyrean_existence",
         "Гладиатор":"glad",
+        "Заблудший в метели":"blizzard_strayer",
+        "Золотая труппа":"golden_troupe",
     },
 }
 

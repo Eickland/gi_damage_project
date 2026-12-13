@@ -48,7 +48,7 @@ NICOLE_MAIN_STATS = {S.ATK_PCT: 0.466 * 3}
 ZHONGLI_MAIN_STATS = {S.HP_PCT: 0.466 * 3}
 
 PING_TIME = 2.5
-QING_TIME = 2.5
+QING_TIME = 1.6
 
 HUTAO_TAGS = (ON, PARAMITA, NOBLE, TTDS_FULL)
 HUTAO_TAGS_HALF = (ON, PARAMITA, NOBLE, TTDS_HALF)
@@ -71,11 +71,12 @@ def ping() -> Build:
                  time=PING_TIME)
 
 
-def qing(ttds_half: bool = False) -> Build:
+def qing(ttds_half: bool = False, millelith: bool = False) -> Build:
     weapon = (TTDS_HALF_CATALYSATOR.at(5) if ttds_half
               else TTDS_FULL_CATALYSATOR.at(5))
+    artifacts = (MILLELITH,) if millelith else (NOBLESSE,)
     return Build(character=QING_COMBO_DICT["eq"], constellation=6,
-                 weapon=weapon, artifacts=(NOBLESSE,),
+                 weapon=weapon, artifacts=artifacts,
                  extra_stats=stats_with_preset(QING_MAIN_STATS),
                  time=QING_TIME)
 
@@ -120,11 +121,13 @@ def make_qingping_team(name: str, fourth: Build,
                        times_a: Mapping[str, float],
                        times_b: Mapping[str, float],
                        rotation: str,
+                       rotation_b: str | None = None,
                        hydro_resonance: bool = False,
-                       ttds_half: bool = False) -> Team:
+                       ttds_half: bool = False,
+                       qing_millelith: bool = False) -> Team:
     hu_a, hu_b = hutao(times_a[HUTAO_NAME], times_b[HUTAO_NAME])
     p = ping()
-    q = qing(ttds_half)
+    q = qing(ttds_half, qing_millelith)
     f_a = replace(fourth, character=fourth_combo_a,
                   time=times_a[fourth.name])
     f_b = replace(fourth, character=fourth_combo_b,
@@ -157,7 +160,7 @@ def make_qingping_team(name: str, fourth: Build,
             QING_NAME: _patch(QING_COMBO_DICT["eq"], QING_TIME),
             fourth.name: _patch(fourth_combo_b, times_b[fourth.name]),
         },
-        rotation=rotation,
+        rotation=rotation_b or rotation,
     )
     return Team(name=name, builds=builds,
                 enemy=Enemy(res={"pyro": 0.1, "hydro": 0.1, "cryo": 0.1,

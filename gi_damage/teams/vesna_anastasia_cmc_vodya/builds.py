@@ -26,7 +26,9 @@ from ...core.sources import occ
 from ...core.stats import S
 from ...core.utilits import merge_dicts
 from ...data.artifacts import *
-from ...data.artifacts_presets import STANDART_SUBSTAT_PRESET,HIGH_SUBSTAT_PRESET
+from ...data.artifacts_presets import (STANDART_SUBSTAT_PRESET,
+                                       STANDART_SUBSTAT_FULL_HP_PRESET,
+                                       HIGH_SUBSTAT_PRESET)
 from ...data.tags import *
 from ...data.characters.cryo_mc import CMC_COMBO_DICT
 from ...data.characters.vodyanitsa import VODYA_COMBO_DICT
@@ -130,7 +132,7 @@ def vodya_build(constellation: int = 0, weapon=TTDS_HALF_CATALYSATOR, artifacts=
         constellation=constellation,
         weapon=weapon,
         artifacts=artifacts,
-        extra_stats=merge_dicts({S.HP_PCT: 0.466 * 3}, STANDART_SUBSTAT_PRESET),
+        extra_stats=merge_dicts({S.HP_PCT: 0.466 * 3}, STANDART_SUBSTAT_FULL_HP_PRESET),
         extra_buffs=tuple(extra_buffs),
         time=TIMES["Водяница"],
     )

@@ -48,6 +48,10 @@ def _ping_phase(build: Build) -> Build:
     return replace(build, time=PING_TIME)
 
 
+def _swap_removed(text: str, remove: str) -> str:
+    return text.replace(remove, PING_NAME) if text else text
+
+
 def make_ping_variant(base_folder: str, remove: str, team_name: str,
                       rotation: Optional[str] = None) -> Team:
     module = importlib.import_module(f"gi_damage.teams.{base_folder}.builds")
@@ -65,12 +69,12 @@ def make_ping_variant(base_folder: str, remove: str, team_name: str,
         phases.append(replace(
             phase,
             builds=mapping,
-            rotation=rotation or phase.rotation,
+            rotation=rotation or _swap_removed(phase.rotation, remove),
         ))
     return replace(
         base,
         name=team_name,
         builds=builds,
         phases=tuple(phases),
-        rotation=rotation or base.rotation,
+        rotation=rotation or _swap_removed(base.rotation, remove),
     )

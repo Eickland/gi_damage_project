@@ -27,6 +27,7 @@ from dataclasses import replace  # noqa: F401 — для patches= в файла�
 
 from ...core.buffs import SELF, TEAM, Buff
 from ...core.entities import Character, Constellation, with_rotation
+from ...core.reactions import VAPORIZE_HYDRO
 from ...core.sources import elemental, occ
 from ...core.stats import S
 from ..factions import LIYUE
@@ -41,6 +42,8 @@ SKILL_MV, SKILL_MV_C5 = 0.407, 0.4805
 BURST_MV, BURST_MV_C3 = 0.1315, 0.1553
 THROW_MV, THROW_MV_C3 = 0.0877, 0.1035
 C2_ARROW_MV = 0.14
+EXQUISITE_MV = 0.128
+C6_BARB_MV = EXQUISITE_MV * 1.56
 
 #: Пассивка: уникальные стихии в отряде -> бонус HP.
 HP_BY_ELEMENTS = {1: 0.06, 2: 0.12, 3: 0.18, 4: 0.30}
@@ -132,12 +135,8 @@ YELAN_KIT = Character(
         ),
         6: Constellation(
             number=6, name="C6",
-            buffs=(
-                Buff("crit_dmg.breakthrough", 1.0, target=SELF,
-                     source="C6: +100% крит. урона Breakthrough Barb"),
-                Buff("crit_value.breakthrough", 1.0, target=SELF,
-                     source="C6: +100% крит. урона Breakthrough Barb"),
-            ),
+            # C6 — отдельный on-field режим после Q; в off-field комбо
+            # «noble_burst» пять стрел не добавляются.
         ),
     },
     note="Легендарный персонаж (5★), C0 стоит 1 кост. Ли Юэ.",
@@ -173,9 +172,37 @@ YELAN_COMBO_DICT = {
                       [occ(8, OFF, BANEWARD_OFF),
                        occ(19, OFF, NOBLE), occ(10, OFF)]),
             # Enlightenment: Jadecaster — усиленный Exquisite Breakthrough Barb.
-            elemental("Exquisite Breakthrough Barb", "hp", 0.128, "hydro",
-                      "burst", [occ(1, OFF)],
+            elemental("Exquisite Breakthrough Barb", "hp", EXQUISITE_MV,
+                      "hydro", "burst", [occ(1, OFF)],
                       extra_tags=(BREAKTHROUGH,)),
         ),
     ),
 }
+
+# C6 — отдельный on-field режим: 5 стрел после Q.
+YELAN_COMBO_DICT["c6_burst"] = with_rotation(
+    YELAN_KIT,
+    sources=YELAN_COMBO_DICT["noble_burst"].sources + (
+        elemental("C6: Breakthrough Barb", "hp", C6_BARB_MV,
+                  "hydro", "charged", [occ(5, ON)],
+                  extra_tags=(BREAKTHROUGH,)),
+    ),
+)
+
+# Сянь Юнь: 18 Изысканных бросков за ротацию, 1 вейп.
+YELAN_COMBO_DICT["xianyun"] = with_rotation(
+    YELAN_KIT,
+    sources=(
+        elemental(SKILL_NAME, "hp", SKILL_MV, "hydro", "skill",
+                  [occ(1, ON)]),
+        elemental(BURST_NAME, "hp", BURST_MV, "hydro", "burst",
+                  [occ(1, ON)]),
+        elemental(THROW_CLEANSING_NAME, "hp", THROW_MV, "hydro", "burst",
+                  [occ(1, OFF, CLEANSING_OFF,
+                       amplifying=VAPORIZE_HYDRO),
+                   occ(7, OFF, CLEANSING_OFF)],
+                  extra_tags=(CLEANSING_OFF,)),
+        elemental(THROW_NAME, "hp", THROW_MV, "hydro", "burst",
+                  [occ(8, OFF, BANEWARD_OFF, VV_HYDRO), occ(2, OFF)]),
+    ),
+)

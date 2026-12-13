@@ -162,6 +162,15 @@ ENLIGHTENED = "enlightened"
 #: Дополнительный стак Очищения от Baneward.
 BANEWARD = "baneward"
 BANEWARD_OFF = "baneward_off"
+#: Удары падающей атаки.
+PLUNGE = "plunge"
+#: Стрелы/цветение Гань Юй.
+FROSTFLAKE = "frostflake"
+BLOOM = "bloom"
+AIMED = "aimed"
+C6 = "c6"
+SHENHE_Q = "shenhe_q"
+SHENHE_QUILL = "shenhe_quill"
 #: 1+ персонажей Нодкрая: «Зарождающееся сияние» (Nascent Gleam).
 MOONSIGN = "moonsign"
 #: 2+ персонажей Нодкрая: «Лунное знамение» / «Высшее сияние» (Ascendant Gleam).
@@ -177,4 +186,5 @@ __all__ = ["ON", "OFF", "INST", "DREAM", "FROSTGLOW",
            "FACTION_NODKRAI","FACTION_WITCHCRAFT","MOONSIGN","MOON_OMEN","WITCHCRAFT_COVEN",
            "FACTION_LIYUE","PARAMITA","ARCANE_PROJECTION","FACTION_NATLAN",
            "CLEANSING","CLEANSING_OFF","BREAKTHROUGH","ENLIGHTENED",
-           "BANEWARD","BANEWARD_OFF"]
+           "BANEWARD","BANEWARD_OFF","PLUNGE",
+           "FROSTFLAKE","BLOOM","AIMED","C6","SHENHE_Q","SHENHE_QUILL"]

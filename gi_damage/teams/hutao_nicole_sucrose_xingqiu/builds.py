@@ -57,9 +57,10 @@ PHASE_B_TIMES = {HUTAO_NAME: 11.67, XINGQIU_NAME: 5.82,
                  "Сахароза": 1.01, NICOLE_NAME: 2.67}
 
 ROTATION = (
-    "Син Цю E dash N1 Q N1 / Николь E Q N1 / Сахароза E dash Q / "
-    "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA Q N1N2 / Син Цю N4"
-    " || вторая ротация: без Q Ху Тао и без Q Сахарозы"
+    'Син Цю E dash N1 Q N1 / Николь E Q N1 / Сахароза E dash Q / Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2 / Син Цю N4'
+)
+ROTATION_B = (
+    'Син Цю E dash N1 Q N1 / Николь E Q N1 / Сахароза E dash / Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2 / Син Цю N4'
 )
 
 #: Пирорезонанс: Ху Тао + Николь.
@@ -191,7 +192,7 @@ def make_team(name: str) -> Team:
             "Сахароза": sucrose_phase("vv_no_q"),
             NICOLE_NAME: nicole_patch,
         },
-        rotation=ROTATION,
+        rotation=ROTATION_B,
     )
     return replace(base, phases=(phase_a, phase_b))
 

@@ -48,6 +48,7 @@ from ..data.artifacts import (
 from ..data.artifacts_presets import (
     STANDART_SUBSTAT_FULL_ATK_PRESET,
     STANDART_SUBSTAT_PRESET,
+    STANDART_SUBSTAT_FULL_HP_PRESET,
 )
 from ..data.tags import NOBLE, OFF, SUCROSE_PASSIVE
 from ..data.characters.alyosha import ALYOSHA_COMBO_DICT
@@ -361,7 +362,7 @@ def _vodya_build(
         constellation=constellation,
         weapon=weapon,
         artifacts=tuple(artifacts),
-        extra_stats=merge_dicts(MAIN_HP, STANDART_SUBSTAT_PRESET),
+        extra_stats=merge_dicts(MAIN_HP, STANDART_SUBSTAT_FULL_HP_PRESET),
         extra_buffs=tuple(extra_buffs),
         time=SUPPORT_TIME["Водяница"],
     )

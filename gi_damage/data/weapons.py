@@ -1256,8 +1256,20 @@ ZHONGLI_SIGNATURE = Weapon(
          "для Ли Юэ +50%; R5 — двойные значения.",
 )
 
+SONG_OF_STILLNESS = Weapon(
+    name="Мелодия покоя",
+    base_atk=510.0,
+    refinement=5,
+    stats={S.ATK_PCT: 0.413},
+    buffs_by_refinement={
+        5: (Buff(S.DMG_BONUS, 0.32, target=SELF,
+                 source="Мелодия покоя R5: +32% урона"),),
+    },
+    note="Лук. ATK 41.3%. R5: +32% урона.",
+)
+
 ALL = {w.name: w for w in (WANDERER_SONG, SUNNY_MORNING_SLEEP_IN, EXAIPHANES,
                            SILVER_LIGHT, SACFRAG,FAV_BOW, BALLAD_OF_THE_FJORDS,
                            STAFF_OF_HOMA, AQUA_SIMULACRA, CALAMITY_QUELLER,
                            JADE_WINGED_SPEAR, PING_SIGNATURE,
-                           ZHONGLI_SIGNATURE)}
+                           ZHONGLI_SIGNATURE, SONG_OF_STILLNESS)}

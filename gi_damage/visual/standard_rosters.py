@@ -90,6 +90,14 @@ WEAPONS: Dict[str, Sequence] = {
     "Цин Пин": (W.TTDS_FULL_CATALYSATOR.at(5),
                 W.TTDS_HALF_CATALYSATOR.at(5),
                 W.SAC_JADE.at(1), W.SAC_JADE.at(5)),
+    "Сянь Юнь": (W.OATHSWORN_EYE.at(5), W.CODEX_FAVONIUS.at(5),
+                 W.TTDS_FULL_CATALYSATOR.at(5)),
+    "Гань Юй": (W.SONG_OF_STILLNESS.at(5), W.AQUA_SIMULACRA.at(1),
+                W.AQUA_SIMULACRA.at(5)),
+    "Эскоффье": (W.FAV_LANCE.at(5), W.DEATHMATCH.at(1),
+                 W.DEATHMATCH.at(5)),
+    "Шэнь Хэ": (W.CALAMITY_QUELLER.at(1), W.FAV_LANCE.at(5),
+                W.DEATHMATCH.at(1)),
     "Крио ГГ": (W.EXAIPHANES.at(5), W.FAV_SWORD),
     "Мидзуки": (W.WANDERER_SONG.at(5), W.SUNNY_MORNING_SLEEP_IN.at(1), W.RELIQUARY_OF_TRUTH,
                 W.SAC_JADE.at(5), W.STARCALLERS_WATCH, W.SACFRAG.at(5), W.STARSEALED.at(1)),
@@ -150,6 +158,13 @@ ARTIFACTS: Dict[str, Sequence[Tuple]] = {
     "Цин Пин": ((A.NOBLESSE,), (A.EMPYREAN,),
                 (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2)),
                 (A.MILLELITH,)),
+    "Сянь Юнь": ((A.VIRIDESCENT,), (A.NOBLESSE,), (A.MILLELITH,),
+                 (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2))),
+    "Гань Юй": ((A.BLIZZARD,), (A.NOBLESSE,),
+                (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2))),
+    "Эскоффье": ((A.GOLDEN_TROUPE,), (A.MILLELITH,), (A.NOBLESSE,)),
+    "Шэнь Хэ": ((A.NOBLESSE,), (A.MILLELITH,),
+                (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2))),
 }
 
 #: 4-шт. наборы с баффом отряду — двое их не носят

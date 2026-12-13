@@ -311,6 +311,32 @@ SHIMENAWA = ArtifactSet(
     note="2ч: +18% АТК; 4ч: +50% урона обычной, заряженной и атаки в падении.",
 )
 
+GOLDEN_TROUPE = ArtifactSet(
+    name="Золотая труппа",
+    pieces=4,
+    stats_by_pieces={2: {"dmg_bonus.skill": 0.20}},
+    buffs_by_pieces={
+        4: (
+            Buff("dmg_bonus.skill", 0.25, target=SELF,
+                 source="Золотая труппа 4ч: +25% урона навыка"),
+            Buff("dmg_bonus.skill", 0.25, target=SELF, requires=(OFF,),
+                 source="Золотая труппа 4ч: +25% урона навыка вне поля"),
+        ),
+    },
+    note="2ч: +20% урона навыка; 4ч: ещё +25%, +25% вне поля.",
+)
+
+BLIZZARD = ArtifactSet(
+    name="Заблудший в метели",
+    pieces=4,
+    stats_by_pieces={2: {"dmg_bonus.cryo": 0.15}},
+    buffs_by_pieces={
+        4: (Buff(S.CRIT_RATE, 0.20, target=SELF,
+                 source="Заблудший в метели 4ч: +20% КШ по крио"),),
+    },
+    note="2ч: +15% крио; 4ч: +20% крит. шанса по крио.",
+)
+
 GILDED = ArtifactSet(
     name="Позолоченные сны",
     pieces=4,
@@ -368,4 +394,4 @@ EMPYREAN = ArtifactSet(
 
 ALL = {a.name: a for a in (INSTRUCTOR, VIRIDESCENT, MILLELITH, HEART_OF_FORGE,
                            CELESTIAL_GIFT, SHIMENAWA, HERO_SCROLL, GLADIATOR,
-                           EMPYREAN)}
+                           EMPYREAN, BLIZZARD, GOLDEN_TROUPE)}

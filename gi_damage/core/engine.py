@@ -438,7 +438,8 @@ class Team:
         setup = {n: replace(s, time=sum(ph.count * res.setup[n].time
                                         for ph, res in parts))
                  for n, s in first.items()}
-        rotation = " + ".join(f"{ph.count:g}×[{ph.name}]" for ph, _ in parts)
+        rotation = " → ".join(
+            dict.fromkeys(ph.rotation for ph, _ in parts if ph.rotation))
         factions = self.faction_state()
         return TeamResult(self.display_name, chars, total_time, setup=setup,
                           rotation=rotation, factions=dict(factions.counts),

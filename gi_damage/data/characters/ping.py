@@ -219,15 +219,15 @@ def _ping_sources(liyue2: bool):
     if lake_tagged:
         sources.append(elemental(
             VISTA_ON_CLEANSING_NAME, "atk", VISTA_ON_MV, "hydro", "skill",
-            [occ(lake_tagged, ON, CLEANSING)],
+            [occ(lake_tagged, ON, CLEANSING, VV_HYDRO)],
             extra_tags=(CLEANSING,)))
     if lake_plain:
         sources.append(elemental(
             "Vista: Lake Lotus", "atk", VISTA_ON_MV, "hydro", "skill",
-            [occ(lake_plain, ON)]))
+            [occ(lake_plain, ON, VV_HYDRO)]))
     sources.extend((
         elemental("Vista: Mountain Pavilion", "atk", VISTA_OFF_MV, "hydro",
-                  "burst", [occ(mountain, ON, BANEWARD)]),
+                  "burst", [occ(mountain, ON, BANEWARD, VV_HYDRO)]),
         elemental("Vista: Arbored Zithersong", "atk", VISTA_SELF_MV, "hydro",
                   "burst", [occ(zither, ON)]),
     ))

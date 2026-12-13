@@ -96,6 +96,22 @@ class YelanTest(unittest.TestCase):
         self.assertIn("Exquisite Breakthrough Barb",
                       {s.name for s in YELAN_COMBO_DICT["noble_burst"].sources})
 
+    def test_c6_five_breakthrough_barbs(self) -> None:
+        c0 = Build(character=YELAN_COMBO_DICT["noble_burst"])
+        self.assertFalse(any(s.name == "C6: Breakthrough Barb"
+                             for s in c0.all_sources()))
+        c6 = Build(character=YELAN_COMBO_DICT["c6_burst"], constellation=6)
+        barb = next(s for s in c6.all_sources()
+                    if s.name == "C6: Breakthrough Barb")
+        self.assertEqual(sum(o.count for o in barb.occurrences), 5.0)
+        self.assertAlmostEqual(barb.mv, 0.128 * 1.56)
+        self.assertEqual(barb.kind, "charged")
+
+        off_field = Build(character=YELAN_COMBO_DICT["noble_burst"],
+                          constellation=6)
+        self.assertFalse(any(s.name == "C6: Breakthrough Barb"
+                             for s in off_field.all_sources()))
+
     def test_c4_team_hp(self) -> None:
         ally = Character(name="Союзник", element="pyro", stats={})
         team = Team("Е Лань", [

@@ -61,9 +61,10 @@ PHASE_B_TIMES = {HUTAO_NAME: 11.9, YELAN_NAME: 3.6,
                  CITLALI_NAME: CITLALI_TIME, XINGQIU_NAME: 3.4}
 
 ROTATION = (
-    "Син Цю Q / Е Лань Q / Ситлали E Q / "
-    "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA Q N1N2"
-    " || вторая ротация: без Q Ху Тао"
+    'Е Лань E Q / Син Цю E Q / Ситлали E Q / Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2'
+)
+ROTATION_B = (
+    'Е Лань E Q / Син Цю E Q / Ситлали E Q / Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2'
 )
 
 TEAM_BUFFS = (
@@ -160,7 +161,7 @@ def make_team(name: str) -> Team:
             CITLALI_NAME: citlali_phase,
             XINGQIU_NAME: xingqiu_phase(PHASE_B_TIMES[XINGQIU_NAME]),
         },
-        rotation=ROTATION,
+        rotation=ROTATION_B,
     )
     return replace(base, phases=(phase_a, phase_b))
 

@@ -28,7 +28,9 @@ from ...core.reactions import ssw_anemo, ssw_vortex
 from ...core.stats import S
 from ...core.utilits import merge_dicts
 from ...data.artifacts import *
-from ...data.artifacts_presets import STANDART_SUBSTAT_PRESET,STANDART_SUBSTAT_PRESET_EM_SCALE
+from ...data.artifacts_presets import (STANDART_SUBSTAT_PRESET,
+                                       STANDART_SUBSTAT_FULL_HP_PRESET,
+                                       STANDART_SUBSTAT_PRESET_EM_SCALE)
 from ...data.tags import DREAM, INST, OFF, ON, VODYA_CHORUS, VODYA_LEAD
 from ...data.weapons import *
 from ...data.characters.odette import odette_burst_buffs, ODETTE_BURST_TIME, ODETTE_COMBO_DICT, ODETTE_BURST_SOURCES
@@ -133,7 +135,7 @@ def vodya_build(constellation: int = 0,weapon=TTDS_HALF_CATALYSATOR,artifacts=(M
         artifacts=artifacts,
         extra_stats=merge_dicts(
             {S.HP_PCT: 0.466 * 3},
-            STANDART_SUBSTAT_PRESET),
+            STANDART_SUBSTAT_FULL_HP_PRESET),
         extra_buffs=tuple(extra_buffs),
         time=TIMES["Водяница"],
     )
