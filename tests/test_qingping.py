@@ -19,8 +19,6 @@ from gi_damage.data.tags import ENLIGHTENED
 
 TEAMS = (
     "hutao_ping_qingping_yelan",
-    "hutao_ping_qingping_zhongli",
-    "hutao_ping_qingping_nicole",
     "hutao_ping_qingping_xingqiu",
 )
 
