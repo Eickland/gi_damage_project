@@ -33,6 +33,11 @@ class EscoffierTest(unittest.TestCase):
         self.assertEqual(sum(o.count for o in sources["Surging Blade"].occurrences), 2.0)
         self.assertEqual(sum(o.count for o in sources["E"].occurrences), 1.0)
 
+        c3 = Build(character=ESCOFFIER_COMBO_DICT["e_no_q"], constellation=3)
+        parfait = next(s for s in c3.all_sources()
+                       if s.name == "Frosty Parfait")
+        self.assertAlmostEqual(parfait.mv, 2.55)
+
     def test_a4_and_c1(self) -> None:
         team = Team("тест", [Build(character=ESCOFFIER_KIT)])
         stats = team.stat_resolver().stats(ESCOFFIER_NAME, frozenset())

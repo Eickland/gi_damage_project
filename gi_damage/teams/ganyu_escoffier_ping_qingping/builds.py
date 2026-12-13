@@ -19,7 +19,7 @@ from ...data.weapons import (FAV_LANCE, SONG_OF_STILLNESS,
                              TTDS_HALF_CATALYSATOR)
 from .._ganyu_vodya import tag_first
 
-NAME = "C1R0 Гань Юй, C2R0 Эскоффье, C0R0 Мадам Пин, C6R0 Цин Пин"
+NAME = "C1R0 Гань Юй, C0R0 Эскоффье, C0R0 Мадам Пин, C6R0 Цин Пин"
 ROTATION = "Эскоффье E / Мадам Пин E Q / Цин Пин E Q / Гань Юй E (C Q C) 4[C]"
 
 GANYU_TIME = 14.2
@@ -28,23 +28,24 @@ PING_TIME = 2.1
 QING_TIME = 1.6
 
 
-def _ganyu():
+def _ganyu(escoffier_c: int = 0):
     sources = tag_first(GANYU_COMBO_DICT["cryo2_c5"].sources,
                         CLEANSING, 8, source_tag=True)
     sources = tag_first(sources, BANEWARD, 8)
-    sources = tag_first(sources, ESCOFFIER_C2, 5)
+    if escoffier_c >= 2:
+        sources = tag_first(sources, ESCOFFIER_C2, 5)
     return with_rotation(GANYU_KIT, sources=sources)
 
 
-def make_team(name: str = NAME) -> Team:
+def make_team(name: str = NAME, escoffier_c: int = 0) -> Team:
     ganyu = Build(
-        character=_ganyu(), constellation=1,
+        character=_ganyu(escoffier_c), constellation=1,
         weapon=SONG_OF_STILLNESS.at(5), artifacts=(BLIZZARD,),
         extra_stats=stats_with_preset({
             S.ATK_PCT: 0.466 * 3, "dmg_bonus.cryo": 0.466,
             S.CRIT_VALUE: 0.622}), time=GANYU_TIME)
     escoffier = Build(
-        character=ESCOFFIER_COMBO_DICT["e_no_q"], constellation=2,
+        character=ESCOFFIER_COMBO_DICT["e_no_q"], constellation=escoffier_c,
         weapon=FAV_LANCE.at(5), artifacts=(MILLELITH,),
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466, S.CRIT_VALUE: 0.622}),
         time=ESCOFFIER_TIME)

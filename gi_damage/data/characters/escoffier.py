@@ -83,6 +83,9 @@ ESCOFFIER_KIT = Character(
         Buff("crit_dmg.cryo", lambda ctx: 0.60 if _c1_active(ctx) else 0.0,
              target=TEAM,
              source="C1: +60% КУ крио при 4 Гидро/Крио"),
+        Buff("crit_value.cryo", lambda ctx: 0.60 if _c1_active(ctx) else 0.0,
+             target=TEAM,
+             source="C1: +60% КУ крио при 4 Гидро/Крио"),
     ),
     sources=(),
     constellations={
