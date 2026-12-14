@@ -242,7 +242,8 @@ def _hutao_sources(*, with_burst: bool, blood_vape: float,
                   CHARGED_MV * ca_mult, "pyro", "charged",
                   [occ(8, ON, PARAMITA, CLEANSING,
                        amplifying=VAPORIZE_PYRO)],
-                  extra_tags=(CLEANSING,)),
+                  extra_tags=(CLEANSING,)
+                  ),
         elemental("Заряженная атака", "atk", CHARGED_MV * ca_mult,
                   "pyro", "charged",
                   [occ(2, ON, PARAMITA, BANEWARD,
@@ -286,7 +287,6 @@ HUTAO_COMBO_DICT = {
         sources=_hutao_sources(with_burst=False, blood_vape=3.0,
                                blood_plain=1.0, liyue=False),
     ),
-    # Цин Пин C6? Нет — тут только Ху Тао/Сянь Юнь/Е Лань/Пин.
     "xianyun_plunge": with_rotation(
         HUTAO_KIT,
         sources=(
@@ -357,7 +357,7 @@ HUTAO_COMBO_DICT = {
                        occ(8, ON, PARAMITA, BANEWARD, TTDS_HALF),]),
             elemental("N2", "atk", NA_MV[2] * NA_LIYUE_MULT, "pyro", "normal",
                       [occ(6, ON, PARAMITA, TTDS_HALF, amplifying=VAPORIZE_PYRO),
-                       occ(6, ON, PARAMITA, BANEWARD),]),
+                       occ(6, ON, PARAMITA),]),
             elemental("Заряженная атака (Очищение)", "atk",
                       CHARGED_MV * CA_LIYUE_MULT, "pyro", "charged",
                       [occ(9, ON, PARAMITA, CLEANSING, TTDS_HALF,

@@ -64,7 +64,7 @@ PANORAMA_CAP = 0.40
 C1_ATK_STACKS = 0.30
 C1_PANORAMA_ATK = 0.20
 
-PING_TIME = 2.5
+PING_TIME = 2.1
 
 
 def _cleansing_value(ctx, on_field: bool) -> float:
@@ -204,11 +204,11 @@ PING_KIT = Character(
 
 
 def _ping_sources(liyue2: bool):
-    lake = 8 if liyue2 else 6
-    mountain = 8 if liyue2 else 5
+    lake = 5 if liyue2 else 3
+    mountain = 6 if liyue2 else 4
     zither = 8 if liyue2 else 5
-    # В отряде с Liyue-пассивкой все 8 лотосов идут под Очищением.
-    lake_tagged = min(8, lake)
+    # В отряде с Liyue-пассивкой все 5 лотосов идут под Очищением.
+    lake_tagged = min(5, lake)
     lake_plain = lake - lake_tagged
     sources = [
         elemental("Sanctifying Strains", "atk", SKILL_MV, "hydro", "skill",
@@ -219,17 +219,17 @@ def _ping_sources(liyue2: bool):
     if lake_tagged:
         sources.append(elemental(
             VISTA_ON_CLEANSING_NAME, "atk", VISTA_ON_MV, "hydro", "skill",
-            [occ(lake_tagged, ON, CLEANSING, VV_HYDRO)],
+            [occ(lake_tagged, OFF, CLEANSING, VV_HYDRO)],
             extra_tags=(CLEANSING,)))
     if lake_plain:
         sources.append(elemental(
             "Vista: Lake Lotus", "atk", VISTA_ON_MV, "hydro", "skill",
-            [occ(lake_plain, ON, VV_HYDRO)]))
+            [occ(lake_plain, OFF, VV_HYDRO)]))
     sources.extend((
         elemental("Vista: Mountain Pavilion", "atk", VISTA_OFF_MV, "hydro",
-                  "burst", [occ(mountain, ON, BANEWARD, VV_HYDRO)]),
+                  "burst", [occ(mountain, OFF, BANEWARD, VV_HYDRO)]),
         elemental("Vista: Arbored Zithersong", "atk", VISTA_SELF_MV, "hydro",
-                  "burst", [occ(zither, ON)]),
+                  "burst", [occ(zither, OFF)]),
     ))
     return tuple(sources)
 
