@@ -57,7 +57,7 @@ class CitlaliTest(unittest.TestCase):
     def test_two_rotation_team(self) -> None:
         team = next(iter(team_mod.all_teams().values()))
         result = team.compute()
-        self.assertAlmostEqual(result.rotation_time, 44.6, places=1)
+        self.assertAlmostEqual(result.rotation_time, 20.9, places=1)
         self.assertEqual(result.factions, {"Ли Юэ": 3, "Натлан": 1})
         self.assertEqual(result.resonances,
                          ("Ли Юэ — Просветление (2)",))

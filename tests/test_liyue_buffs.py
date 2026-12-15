@@ -56,10 +56,10 @@ class HuTaoBuffsTest(unittest.TestCase):
     def test_new_constellations(self) -> None:
         c1 = Build(character=HUTAO_COMBO_DICT["c1_q"], constellation=1)
         c1_sources = {s.name: s for s in c1.all_sources()}
+        # C1: стаки Умбры получают только первые 3 заряженные атаки.
         self.assertEqual(sum(o.count for o in
-                             c1_sources["C1: Умбра (2 стака)"].occurrences), 9.0)
-        self.assertEqual(sum(o.count for o in
-                             c1_sources["C1: Умбра (3 стака)"].occurrences), 1.0)
+                             c1_sources["C1: Умбра (2 стака)"].occurrences), 3.0)
+        self.assertNotIn("C1: Умбра (3 стака)", c1_sources)
 
         c4 = Build(character=HUTAO_COMBO_DICT["c1_q"], constellation=4)
         c4_sources = {s.name: s for s in c4.all_sources()}

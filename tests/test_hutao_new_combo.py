@@ -30,21 +30,18 @@ class NewComboTest(unittest.TestCase):
         self.assertEqual(sum(o.count for o in ca.occurrences
                              if CLEANSING in o.state), 8.0)
 
-    def test_c1_umbra_uses_four_stacks(self) -> None:
+    def test_c1_umbra_has_first_three_charged_attacks(self) -> None:
         build = Build(character=HUTAO_COMBO_DICT["n2w_n2c"],
                       constellation=1)
-        four = next(s for s in build.all_sources()
-                    if s.name == "C1: Умбра (4 стака)")
-        two = next(s for s in build.all_sources()
-                   if s.name == "C1: Умбра (2 стака)")
+        sources = {s.name: s for s in build.all_sources()}
+        four = sources["C1: Умбра (4 стака)"]
         self.assertEqual(sum(o.count for o in four.occurrences), 3.0)
-        self.assertEqual(sum(o.count for o in two.occurrences), 5.0)
+        self.assertNotIn("C1: Умбра (2 стака)", sources)
         ally = Character(name="Союзник", element="hydro", faction=LIYUE,
                          enlightened=True, stats={})
         team = Team("тест", [build, Build(character=ally)])
         ctx = TeamContext(0.0, {}, team.stat_resolver())
         self.assertAlmostEqual(four.motion_value(ctx), 5.0)
-        self.assertAlmostEqual(two.motion_value(ctx), 0.60)
 
 
 if __name__ == "__main__":

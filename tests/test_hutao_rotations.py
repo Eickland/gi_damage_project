@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 import unittest
 from dataclasses import replace
@@ -26,6 +27,7 @@ from gi_damage.teams.hutao.hutao_nicole_sucrose_xingqiu import (
 from gi_damage.teams.hutao.hutao_ping_qingping_yelan import (
     builds as qingping_builder,
 )
+from gi_damage.teams import catalog
 
 
 class HutaoRotationRegistryTest(unittest.TestCase):
@@ -117,6 +119,30 @@ class HutaoRotationRegistryTest(unittest.TestCase):
         nicole_alt = add_one_phase("nicole_sucrose_xingqiu")
         nicole_team = nicole_builder.make_team("тест", rotation=nicole_alt)
         self.assertEqual(len(nicole_team.phases), 1)
+
+    def test_two_hydro_teams_use_n2w_combos(self) -> None:
+        combo_names = {id(character): name
+                       for name, character in HUTAO_COMBO_DICT.items()}
+        for entry in catalog.all_entries():
+            if "hutao" not in entry.slug:
+                continue
+            module = importlib.import_module(entry.builds_module)
+            for team in module.all_teams().values():
+                hydro = [build for build in team.builds
+                         if build.character.element == "hydro"]
+                if len(hydro) < 2:
+                    continue
+                names = {build.name for build in team.builds}
+                combo = combo_names[id(team.build("Ху Тао").character)]
+                if "Сянь Юнь" in names:
+                    self.assertEqual(combo, "xianyun_plunge", entry.slug)
+                    continue
+                expected = (
+                    "n2w_n2c"
+                    if {"Син Цю", "Е Лань"} <= names
+                    else "n2w_n2c_less_vape"
+                )
+                self.assertEqual(combo, expected, entry.slug)
 
 
 if __name__ == "__main__":

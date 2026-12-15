@@ -15,7 +15,7 @@ class TeamTest(unittest.TestCase):
     def test_liyue_team(self) -> None:
         team = team_mod.make_team("тест")
         result = team.compute()
-        self.assertAlmostEqual(result.rotation_time, 45.4, places=1)
+        self.assertAlmostEqual(result.rotation_time, 20.9, places=1)
         self.assertEqual(result.factions, {"Ли Юэ": 4})
         self.assertEqual(result.resonances,
                          ("Ли Юэ — Просветление (3)",))

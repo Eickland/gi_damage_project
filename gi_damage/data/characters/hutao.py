@@ -178,14 +178,10 @@ HUTAO_KIT = Character(
                      source="C1: Умбра — +33% урона заряженных атак"),
             ),
             sources=(
-                # 9 заряженных после N1N2 — по 2 стака; последняя после N1N2N3 — 3.
+                # Умбра: стаки получают только первые 3 заряженные атаки — 3×2 стака.
                 elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60),
                           "pyro", "charged",
-                          [occ(9, ON, PARAMITA,
-                               amplifying=VAPORIZE_PYRO)]),
-                elemental("C1: Умбра (3 стака)", "atk", umbra_mv(0.90),
-                          "pyro", "charged",
-                          [occ(1, ON, PARAMITA,
+                          [occ(3, ON, PARAMITA,
                                amplifying=VAPORIZE_PYRO)]),
             ),
         ),
@@ -370,8 +366,7 @@ def _nicole_sucrose_phase_a() -> Character:
                   _nicole_sucrose_hits((1, True, True, "GIPT"))),
     )
     c1 = _nicole_sucrose_c1_sources(
-        ((2, True, True, "INPT"), (7, True, True, "GINPT")),
-        ((1, True, True, "GIPT"),),
+        ((3, True, True, "INPT"),),((0, True, True, "INPT"),)
     )
     return with_rotation(HUTAO_KIT, sources=sources,
                          constellation_sources={1: c1})
@@ -433,8 +428,8 @@ def _nicole_sucrose_phase_b() -> Character:
                   ), extra_tags=(ARCANE_PROJECTION,)),
     )
     c1 = _nicole_sucrose_c1_sources(
-        ((2, True, True, "INPSTV"), (7, True, True, "GINPSTV")),
-        ((1, True, True, "GPTV"),),
+        ((3, True, True, "INPSTV"),),
+        ((0, True, True, "GPTV"),),
     )
     return with_rotation(HUTAO_KIT, sources=sources,
                          constellation_sources={1: c1})
@@ -521,7 +516,7 @@ HUTAO_COMBO_DICT = {
         constellation_sources={
             1: (elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60),
                           "pyro", "charged",
-                          [occ(11, ON, PARAMITA,
+                          [occ(3, ON, PARAMITA,
                                amplifying=VAPORIZE_PYRO)]),),
         },
     ),
@@ -535,28 +530,57 @@ HUTAO_COMBO_DICT = {
                        occ(6, ON, PARAMITA),]),
             elemental("Заряженная атака (Очищение)", "atk",
                       CHARGED_MV * CA_LIYUE_MULT, "pyro", "charged",
-                      [occ(9, ON, PARAMITA, CLEANSING, TTDS,
-                           amplifying=VAPORIZE_PYRO)],
+                      [occ(6, ON, PARAMITA, CLEANSING, TTDS,
+                           amplifying=VAPORIZE_PYRO),
+                        occ(3, ON, PARAMITA,
+                           amplifying=VAPORIZE_PYRO),],
                       extra_tags=(CLEANSING,)),
             elemental("Кровавый цветок", "atk", BLOOD_BLOSSOM_MV, "pyro",
                       "skill",
                       [occ(2, ON, PARAMITA, TTDS, amplifying=VAPORIZE_PYRO)]),
         ),
+
         constellation_sources={
             1: (
                 # 3 раза N2W N2C: 4 стака -> 4×30% + 380% = 500% АТК.
                 elemental("C1: Умбра (4 стака)", "atk", umbra_mv(5.00),
                           "pyro", "charged",
-                          [occ(4, ON, PARAMITA,
-                               amplifying=VAPORIZE_PYRO)]),
-                # 5 раз N2C: 2 стака -> 60% АТК.
-                elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60),
-                          "pyro", "charged",
-                          [occ(5, ON, PARAMITA, TTDS,
+                          [occ(3, ON, PARAMITA,
                                amplifying=VAPORIZE_PYRO)]),
             ),
         },
     ),
+
+    "n2w_n2c_less_vape": with_rotation(HUTAO_KIT,
+        sources=(
+            elemental("N1", "atk", NA_MV[1] * NA_LIYUE_MULT, "pyro", "normal",
+                      [occ(2, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
+                       occ(10, ON, PARAMITA, BANEWARD, TTDS),]),
+            elemental("N2", "atk", NA_MV[2] * NA_LIYUE_MULT, "pyro", "normal",
+                      [occ(3, ON, PARAMITA, TTDS, amplifying=VAPORIZE_PYRO),
+                       occ(9, ON, PARAMITA),]),
+            elemental("Заряженная атака (Очищение)", "atk",
+                      CHARGED_MV * CA_LIYUE_MULT, "pyro", "charged",
+                      [occ(8, ON, PARAMITA, CLEANSING, TTDS,
+                           amplifying=VAPORIZE_PYRO),
+                        occ(1, ON, PARAMITA,),],
+                      extra_tags=(CLEANSING,)),
+            elemental("Кровавый цветок", "atk", BLOOD_BLOSSOM_MV, "pyro",
+                      "skill",
+                      [occ(2, ON, PARAMITA, TTDS, amplifying=VAPORIZE_PYRO)]),
+        ),
+
+        constellation_sources={
+            1: (
+                # 3 раза N2W N2C: 4 стака -> 4×30% + 380% = 500% АТК.
+                elemental("C1: Умбра (4 стака)", "atk", umbra_mv(5.00),
+                          "pyro", "charged",
+                          [occ(3, ON, PARAMITA,
+                               amplifying=VAPORIZE_PYRO)]),
+            ),
+        },
+    ),
+
     "nicole_sucrose_q": _nicole_sucrose_phase_a(),
     "nicole_sucrose_no_q": _nicole_sucrose_phase_b(),
 }
@@ -598,6 +622,7 @@ HUTAO_ROTATIONS: dict[str, HutaoRotation] = {
             ),
         ),
     )),
+
     "yelan_mona_fischl": HutaoRotation(phases=(
         HutaoRotationPhase(
             name="Единая ротация",
@@ -609,6 +634,19 @@ HUTAO_ROTATIONS: dict[str, HutaoRotation] = {
             ),
         ),
     )),
+
+    "pingmo_qing_n2w_n2c": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c_less_vape",
+            tags=(),
+            rotation=(
+                "Мадам Пин EQ / Е Лань EQ /Цин Пин EQ/"
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+
     "xingqiu_zhongli_yelan": HutaoRotation(phases=(
         HutaoRotationPhase(
             name="Ротация 1: Q Ху Тао",
@@ -753,6 +791,96 @@ HUTAO_ROTATIONS: dict[str, HutaoRotation] = {
             ),
         ),
     )),
+
+    # Двухгидро отряды: комбо n2w_n2c (оба XQ+Yelan) или less_vape.
+    "yelan_mona_fischl_less_vape": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c_less_vape",
+            tags=(),
+            rotation=(
+                "Е Лань E Q N2 / Фишль E/Q / Мона E Q N1 / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+    "xingqiu_zhongli_yelan_n2w_n2c": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c",
+            tags=(ON, PARAMITA, NOBLE),
+            rotation=(
+                "Син Цю E Q / Чжунли hE / Е Лань E Q / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+    "xingqiu_zhongli_yelan_less_vape": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c_less_vape",
+            tags=(ON, PARAMITA, NOBLE),
+            rotation=(
+                "Син Цю E Q / Чжунли hE / Е Лань E Q / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+    "yelan_citlali_xingqiu_n2w_n2c": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c",
+            tags=(TTDS,),
+            rotation=(
+                "Е Лань E Q / Син Цю E Q / Ситлали E Q / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+    "yelan_citlali_xingqiu_less_vape": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c_less_vape",
+            tags=(TTDS,),
+            rotation=(
+                "Е Лань E Q / Син Цю E Q / Ситлали E Q / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+    "yelan_xilonen_xingqiu_n2w_n2c": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c",
+            tags=(),
+            rotation=(
+                "Е Лань E Q / Шилонен E N2 / Син Цю E Q / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+    "yelan_xilonen_xingqiu_less_vape": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c_less_vape",
+            tags=(),
+            rotation=(
+                "Е Лань E Q / Шилонен E N2 / Син Цю E Q / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+    "qingping_xingqiu_less_vape": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c_less_vape",
+            tags=(ON, PARAMITA, NOBLE, TTDS),
+            rotation=(
+                "Мадам Пин E Q / Син Цю E Q / Цин Пин E Q / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
 }
 
 
@@ -765,6 +893,11 @@ HUTAO_ROTATION_TIMES: dict[str, tuple[dict[str, float], ...]] = {
     "yelan_mona_fischl": (
         {"Ху Тао": 12.0, "Е Лань": 2.9, "Мона": 2.87, "Фишль": 1.2},
     ),
+
+    "pingmo_qing_n2w_n2c": (
+        {"Ху Тао": 12.0, "Е Лань": 2.9, "Мадам Пин": 2.5, "Цин Пин": 1.6},
+    ),
+
     "xingqiu_zhongli_yelan": (
         {"Ху Тао": 13.1, "Син Цю": 4.4, "Чжунли": 1.6,
          "Е Лань": 3.6},
@@ -807,23 +940,58 @@ HUTAO_ROTATION_TIMES: dict[str, tuple[dict[str, float], ...]] = {
         {"Ху Тао": 11.67, "Син Цю": 5.82, "Сахароза": 1.01,
          "Николь": 2.67},
     ),
+    "yelan_mona_fischl_less_vape": (
+        {"Ху Тао": 12.0, "Е Лань": 2.9, "Мона": 2.87, "Фишль": 1.2},
+    ),
+    "xingqiu_zhongli_yelan_n2w_n2c": (
+        {"Ху Тао": 12.0, "Син Цю": 4.4, "Чжунли": 1.6,
+         "Е Лань": 2.9},
+    ),
+    "xingqiu_zhongli_yelan_less_vape": (
+        {"Ху Тао": 12.0, "Син Цю": 4.4, "Чжунли": 1.6,
+         "Е Лань": 2.9},
+    ),
+    "yelan_citlali_xingqiu_n2w_n2c": (
+        {"Ху Тао": 12.0, "Е Лань": 2.9, "Ситлали": 2.8,
+         "Син Цю": 3.2},
+    ),
+    "yelan_citlali_xingqiu_less_vape": (
+        {"Ху Тао": 12.0, "Е Лань": 2.9, "Ситлали": 2.8,
+         "Син Цю": 3.2},
+    ),
+    "yelan_xilonen_xingqiu_n2w_n2c": (
+        {"Ху Тао": 12.0, "Е Лань": 2.9, "Шилонен": 1.3,
+         "Син Цю": 3.2},
+    ),
+    "yelan_xilonen_xingqiu_less_vape": (
+        {"Ху Тао": 12.0, "Е Лань": 2.9, "Шилонен": 1.3,
+         "Син Цю": 3.2},
+    ),
+    "qingping_xingqiu_less_vape": (
+        {"Ху Тао": 12.0, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+         "Син Цю": 4.0},
+    ),
 }
 
 
 #: Семейство отряда -> выбранная ротация по умолчанию. Меняйте значение
 #: на другой совместимый ключ из HUTAO_ROTATIONS, чтобы переключить отряд.
 #: Профиль должен содержать всех персонажей отряда; число фаз берётся из
-#: самого профиля. Ping-варианты наследуют выбор семейства.
+#: самого профиля. Ping-варианты с другим набором Гидро берут свой профиль.
 HUTAO_TEAM_ROTATIONS: dict[str, str] = {
     "xianyun_yelan_ping": "xianyun_yelan_ping",
-    "yelan_mona_fischl": "yelan_mona_fischl",
-    "xingqiu_zhongli_yelan": "xingqiu_zhongli_yelan",
-    "yelan_citlali_xingqiu": "yelan_citlali_xingqiu",
-    "yelan_xilonen_xingqiu": "yelan_xilonen_xingqiu",
+    "yelan_mona_fischl": "yelan_mona_fischl_less_vape",
+    "xingqiu_zhongli_yelan": "xingqiu_zhongli_yelan_n2w_n2c",
+    "xingqiu_zhongli_yelan_less_vape": "xingqiu_zhongli_yelan_less_vape",
+    "yelan_citlali_xingqiu": "yelan_citlali_xingqiu_n2w_n2c",
+    "yelan_citlali_xingqiu_less_vape": "yelan_citlali_xingqiu_less_vape",
+    "yelan_xilonen_xingqiu": "yelan_xilonen_xingqiu_n2w_n2c",
+    "yelan_xilonen_xingqiu_less_vape": "yelan_xilonen_xingqiu_less_vape",
     "xingqiu_zhongli_nicole": "xingqiu_zhongli_nicole",
-    "qingping_xingqiu": "qingping_xingqiu",
+    "qingping_xingqiu": "qingping_xingqiu_less_vape",
     "qingping_yelan": "qingping_yelan",
     "nicole_sucrose_xingqiu": "nicole_sucrose_xingqiu",
+    "pingmo_qing_n2w_n2c": "pingmo_qing_n2w_n2c",
 }
 
 
