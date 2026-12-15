@@ -9,8 +9,8 @@ from ...core.cycle import Phase
 from ...core.engine import Config, Team
 from ...core.entities import Build, Enemy
 from ...core.stats import S
-from ...data.artifacts import (EMPYREAN, GLADIATOR, MILLELITH, NOBLESSE,
-                              SHIMENAWA, CELESTIAL_GIFT)
+from ...data.artifacts import (EMPYREAN, MILLELITH, NOBLESSE, SHIMENAWA,
+                              CELESTIAL_GIFT)
 from ...data.artifacts_presets import stats_with_preset
 from ...data.characters.hutao import (HUTAO_COMBO_DICT, HUTAO_NAME,
                                       resolve_rotation, rotation_patch)
@@ -88,7 +88,7 @@ def nicole() -> Build:
 def xingqiu() -> Build:
     return Build(character=XINGQIU_COMBO_DICT["burst_combo"], constellation=6,
                  weapon=FAV_SWORD.at(1),
-                 artifacts=(GLADIATOR, NOBLESSE.at(2)),
+                 artifacts=(MILLELITH,),
                  extra_stats=stats_with_preset(XINGQIU_MAIN_STATS))
 
 

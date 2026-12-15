@@ -8,7 +8,7 @@
     Ху Тао  — C1, Баллада фьордов R1, Симэнава 4ч;
     Е Лань  — C0, Лук фавония R3, Знать 4ч;
     Ситлали — C0, Эпос R5, Свиток героя 4ч;
-    Син Цю  — C6, Меч фавония R1, Гладиатор 2ч + Знать 2ч.
+    Син Цю  — C6, Меч фавония R1, Эмпирейское бытие 4ч.
 
 Ситлали: E Q, 2.8 с, 8 ударов Морозного урагана; пресет поддержки без критов,
 часы на ВЭ не моделируются (поэтому у неё два главных стата на МС).
@@ -25,7 +25,7 @@ from ....core.cycle import Phase
 from ....core.engine import Config, Team
 from ....core.entities import Build, Enemy
 from ....core.stats import S
-from ....data.artifacts import GLADIATOR, HERO_SCROLL, NOBLESSE, SHIMENAWA
+from ....data.artifacts import EMPYREAN, HERO_SCROLL, NOBLESSE, SHIMENAWA
 from ....data.artifacts_presets import SUPPORT_SUBSTAT_PRESET, stats_with_preset
 from ....data.characters.citlali import CITLALI_COMBO_DICT, CITLALI_NAME
 from ....data.characters.hutao import (HUTAO_COMBO_DICT, HUTAO_NAME,
@@ -93,10 +93,10 @@ def citlali_build(time_value: float) -> Build:
                  time=time_value)
 
 
-def xingqiu_build(time_value: float) -> Build:
+def xingqiu_build(time_value: float, artifacts=(EMPYREAN,)) -> Build:
     return Build(character=XINGQIU_COMBO_DICT["burst_combo"], constellation=6,
                  weapon=FAV_SWORD.at(1),
-                 artifacts=(GLADIATOR, NOBLESSE.at(2)),
+                 artifacts=artifacts,
                  extra_stats=stats_with_preset(XINGQIU_MAIN_STATS),
                  time=time_value)
 
@@ -122,7 +122,8 @@ def xingqiu_phase(time_value: float):
     return patch
 
 
-def make_team(name: str, rotation: str | None = None) -> Team:
+def make_team(name: str, rotation: str | None = None,
+              xingqiu_artifacts=(EMPYREAN,)) -> Team:
     selected = rotation or HUTAO_TEAM_ROTATIONS[TEAM_KEY]
     profile, times = resolve_rotation(
         selected,
@@ -135,7 +136,7 @@ def make_team(name: str, rotation: str | None = None) -> Team:
             hutao_build(profile.phases[0], first[HUTAO_NAME]),
             yelan_build(first[YELAN_NAME]),
             citlali_build(first[CITLALI_NAME]),
-            xingqiu_build(first[XINGQIU_NAME]),
+            xingqiu_build(first[XINGQIU_NAME], xingqiu_artifacts),
         ],
         enemy=enemy(),
         buffs=TEAM_BUFFS,
