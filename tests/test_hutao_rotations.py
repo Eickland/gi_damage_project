@@ -139,7 +139,8 @@ class HutaoRotationRegistryTest(unittest.TestCase):
                     continue
                 expected = (
                     "n2w_n2c"
-                    if {"Син Цю", "Е Лань"} <= names
+                    if ({"Син Цю", "Е Лань"} <= names
+                        or {"Е Лань", "Мона"} <= names)
                     else "n2w_n2c_less_vape"
                 )
                 self.assertEqual(combo, expected, entry.slug)

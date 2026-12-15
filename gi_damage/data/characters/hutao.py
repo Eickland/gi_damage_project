@@ -792,7 +792,7 @@ HUTAO_ROTATIONS: dict[str, HutaoRotation] = {
         ),
     )),
 
-    # Двухгидро отряды: комбо n2w_n2c (оба XQ+Yelan) или less_vape.
+    # Двухгидро отряды: n2w_n2c (оба XQ+Yelan, а также Yelan+Mona) или less_vape.
     "yelan_mona_fischl_less_vape": HutaoRotation(phases=(
         HutaoRotationPhase(
             name="Единая ротация",
@@ -980,7 +980,8 @@ HUTAO_ROTATION_TIMES: dict[str, tuple[dict[str, float], ...]] = {
 #: самого профиля. Ping-варианты с другим набором Гидро берут свой профиль.
 HUTAO_TEAM_ROTATIONS: dict[str, str] = {
     "xianyun_yelan_ping": "xianyun_yelan_ping",
-    "yelan_mona_fischl": "yelan_mona_fischl_less_vape",
+    # Исключение: Yelan+Mona остаётся на обычном n2w_n2c.
+    "yelan_mona_fischl": "yelan_mona_fischl",
     "xingqiu_zhongli_yelan": "xingqiu_zhongli_yelan_n2w_n2c",
     "xingqiu_zhongli_yelan_less_vape": "xingqiu_zhongli_yelan_less_vape",
     "yelan_citlali_xingqiu": "yelan_citlali_xingqiu_n2w_n2c",
