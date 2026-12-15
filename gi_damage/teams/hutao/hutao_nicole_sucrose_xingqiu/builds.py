@@ -59,7 +59,11 @@ NICOLE_MAIN_STATS = {
 
 SUCROSE_NAME = "Сахароза"
 TEAM_KEY = "nicole_sucrose_xingqiu"
-SUCROSE_PHASE_COMBOS = ("vv_q", "vv_no_q")
+#: Комбо Сахарозы следует за Q-фазой Ху Тао, а не за номером фазы в билдере.
+SUCROSE_COMBO_BY_HUTAO = {
+    "nicole_sucrose_q": "vv_q",
+    "nicole_sucrose_no_q": "vv_no_q",
+}
 
 #: Пирорезонанс: Ху Тао + Николь.
 TEAM_BUFFS = (
@@ -150,7 +154,6 @@ def make_team(name: str, rotation: str | None = None) -> Team:
     profile, times = resolve_rotation(
         selected,
         (HUTAO_NAME, XINGQIU_NAME, SUCROSE_NAME, NICOLE_NAME),
-        phases=2,
     )
     first = times[0]
     base = Team(
@@ -158,7 +161,8 @@ def make_team(name: str, rotation: str | None = None) -> Team:
         builds=[
             hutao_build(profile.phases[0], first[HUTAO_NAME]),
             xingqiu_build(first[XINGQIU_NAME]),
-            sucrose_build(SUCROSE_PHASE_COMBOS[0], first[SUCROSE_NAME]),
+            sucrose_build(SUCROSE_COMBO_BY_HUTAO[profile.phases[0].combo],
+                          first[SUCROSE_NAME]),
             nicole_build(first[NICOLE_NAME]),
         ],
         enemy=enemy(),
@@ -173,13 +177,13 @@ def make_team(name: str, rotation: str | None = None) -> Team:
                 HUTAO_NAME: rotation_patch(phase, phase_times[HUTAO_NAME]),
                 XINGQIU_NAME: xingqiu_phase(phase_times[XINGQIU_NAME]),
                 SUCROSE_NAME: sucrose_phase(
-                    SUCROSE_PHASE_COMBOS[index],
+                    SUCROSE_COMBO_BY_HUTAO[phase.combo],
                     phase_times[SUCROSE_NAME]),
                 NICOLE_NAME: nicole_phase(phase_times[NICOLE_NAME]),
             },
             rotation=phase.rotation,
         )
-        for index, (phase, phase_times) in enumerate(zip(profile.phases, times))
+        for phase, phase_times in zip(profile.phases, times)
     )
     return replace(base, phases=phases)
 

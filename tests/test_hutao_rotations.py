@@ -20,6 +20,12 @@ from gi_damage.data.characters.hutao import (
 from gi_damage.teams._shared.builders import (
     hutao_xingqiu_zhongli_yelan as builder,
 )
+from gi_damage.teams.hutao.hutao_nicole_sucrose_xingqiu import (
+    builds as nicole_builder,
+)
+from gi_damage.teams.hutao.hutao_ping_qingping_yelan import (
+    builds as qingping_builder,
+)
 
 
 class HutaoRotationRegistryTest(unittest.TestCase):
@@ -28,6 +34,7 @@ class HutaoRotationRegistryTest(unittest.TestCase):
         for name, rotation in HUTAO_ROTATIONS.items():
             times = HUTAO_ROTATION_TIMES[name]
             self.assertEqual(len(rotation.phases), len(times), name)
+            self.assertEqual(rotation.phase_count, len(rotation.phases), name)
             self.assertGreater(len(rotation.phases), 0, name)
             for phase in rotation.phases:
                 self.assertIn(phase.combo, HUTAO_COMBO_DICT, name)
@@ -87,6 +94,29 @@ class HutaoRotationRegistryTest(unittest.TestCase):
         team = builder.make_team("тест")
         self.assertEqual([phase.name for phase in team.phases],
                          ["Тестовая фаза 1", "Тестовая фаза 2"])
+
+    def test_builders_take_phase_count_from_profile(self) -> None:
+        def add_one_phase(name: str) -> str:
+            alt = f"{name}_one_phase_test"
+            base = HUTAO_ROTATIONS[name]
+            HUTAO_ROTATIONS[alt] = HutaoRotation(phases=(base.phases[0],))
+            HUTAO_ROTATION_TIMES[alt] = HUTAO_ROTATION_TIMES[name][:1]
+            self.addCleanup(HUTAO_ROTATIONS.pop, alt, None)
+            self.addCleanup(HUTAO_ROTATION_TIMES.pop, alt, None)
+            return alt
+
+        shared_alt = add_one_phase("xingqiu_zhongli_yelan")
+        shared_team = builder.make_team("тест", rotation=shared_alt)
+        self.assertEqual(len(shared_team.phases), 1)
+
+        qingping_alt = add_one_phase("qingping_yelan")
+        qingping_team = next(iter(
+            qingping_builder.all_teams(rotation=qingping_alt).values()))
+        self.assertEqual(len(qingping_team.phases), 1)
+
+        nicole_alt = add_one_phase("nicole_sucrose_xingqiu")
+        nicole_team = nicole_builder.make_team("тест", rotation=nicole_alt)
+        self.assertEqual(len(nicole_team.phases), 1)
 
 
 if __name__ == "__main__":

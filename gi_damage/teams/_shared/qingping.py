@@ -106,7 +106,6 @@ def make_qingping_team(name: str, fourth: Build,
     profile, times = resolve_rotation(
         rotation,
         (HUTAO_NAME, PING_NAME, QING_NAME, fourth.name),
-        phases=2,
     )
     first = times[0]
     hu_a = Build(

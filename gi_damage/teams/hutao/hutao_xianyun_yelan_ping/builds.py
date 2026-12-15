@@ -28,7 +28,6 @@ def make_team(name: str = NAME, rotation: str | None = None) -> Team:
     profile, times = resolve_rotation(
         selected,
         (HUTAO_NAME, XIANYUN_NAME, YELAN_NAME, PING_NAME),
-        phases=1,
     )
     first = times[0]
     hutao = Build(

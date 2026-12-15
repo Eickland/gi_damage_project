@@ -578,6 +578,11 @@ class HutaoRotation:
 
     phases: tuple[HutaoRotationPhase, ...]
 
+    @property
+    def phase_count(self) -> int:
+        """Число фаз — тоже часть ротации, а не отряда."""
+        return len(self.phases)
+
 
 #: Все текущие ротации Ху Тао с уже проставленными ей отрядными баффами.
 #: Ключи HUTAO_ROTATIONS и HUTAO_ROTATION_TIMES совпадают.
@@ -807,8 +812,8 @@ HUTAO_ROTATION_TIMES: dict[str, tuple[dict[str, float], ...]] = {
 
 #: Семейство отряда -> выбранная ротация по умолчанию. Меняйте значение
 #: на другой совместимый ключ из HUTAO_ROTATIONS, чтобы переключить отряд.
-#: Профиль должен содержать то же число фаз и всех персонажей отряда;
-#: Ping-варианты наследуют выбор семейства.
+#: Профиль должен содержать всех персонажей отряда; число фаз берётся из
+#: самого профиля. Ping-варианты наследуют выбор семейства.
 HUTAO_TEAM_ROTATIONS: dict[str, str] = {
     "xianyun_yelan_ping": "xianyun_yelan_ping",
     "yelan_mona_fischl": "yelan_mona_fischl",
@@ -825,19 +830,17 @@ HUTAO_TEAM_ROTATIONS: dict[str, str] = {
 def resolve_rotation(
     name: str,
     members: Iterable[str] | None = None,
-    phases: int | None = None,
 ) -> tuple[HutaoRotation, tuple[dict[str, float], ...]]:
-    """Достать ротацию и её тайминги, проверив совместимость с отрядом."""
+    """Достать ротацию и её тайминги, проверив совместимость с отрядом.
+
+    Число фаз определяется самой ротацией, а не билдером отряда.
+    """
     rotation = HUTAO_ROTATIONS[name]
     times = HUTAO_ROTATION_TIMES[name]
     if len(rotation.phases) != len(times):
         raise ValueError(
             f"{name}: фаз в ротации {len(rotation.phases)}, "
             f"а наборов времени {len(times)}"
-        )
-    if phases is not None and len(rotation.phases) != phases:
-        raise ValueError(
-            f"{name}: нужно фаз {phases}, а в ротации {len(rotation.phases)}"
         )
     if members is not None:
         required = set(members)
@@ -859,7 +862,9 @@ def available_rotations(
     required = set(members) if members is not None else None
     result = []
     for name, rotation in HUTAO_ROTATIONS.items():
-        times = HUTAO_ROTATION_TIMES[name]
+        times = HUTAO_ROTATION_TIMES.get(name)
+        if times is None:
+            continue
         if len(rotation.phases) != len(times):
             continue
         if phases is not None and len(rotation.phases) != phases:
