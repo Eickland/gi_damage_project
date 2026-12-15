@@ -111,7 +111,8 @@ class TeamTest(unittest.TestCase):
     def test_no_liyue_resonance_disables_c1_umbra(self) -> None:
         team = team_mod.make_team("тест")
         ctx = TeamContext(0.0, {}, team.stat_resolver())
-        for character in (team_mod.HUTAO_PHASE_A, team_mod.HUTAO_PHASE_B):
+        for character in (HUTAO_COMBO_DICT["nicole_sucrose_q"],
+                          HUTAO_COMBO_DICT["nicole_sucrose_no_q"]):
             sources = [
                 src for src in Build(
                     character=character, constellation=1).all_sources()
@@ -130,6 +131,9 @@ class TeamTest(unittest.TestCase):
         self.assertGreater(result.dpr, 0.0)
 
     def test_hutao_buff_windows_follow_sample(self) -> None:
+        character_a = HUTAO_COMBO_DICT["nicole_sucrose_q"]
+        character_b = HUTAO_COMBO_DICT["nicole_sucrose_no_q"]
+
         def sources(character):
             return Build(character=character, constellation=1).all_sources()
 
@@ -138,8 +142,8 @@ class TeamTest(unittest.TestCase):
                     if not s.name.startswith("C1:")
                     for o in s.occurrences]
 
-        a = states(team_mod.HUTAO_PHASE_A)
-        b = states(team_mod.HUTAO_PHASE_B)
+        a = states(character_a)
+        b = states(character_b)
         # В фазе A Сахароза рассеивает только гидро: VV_PYRO и A1
         # (SUCROSE_PASSIVE) у Ху Тао не работают. В фазе B — работают.
         self.assertFalse(any(VV_PYRO in st for st in a))
@@ -152,16 +156,16 @@ class TeamTest(unittest.TestCase):
             self.assertTrue(any(THEOSIS not in st for st in hits))
         # Удары после окончания E в sample физические.
         self.assertEqual(
-            {s.name for s in sources(team_mod.HUTAO_PHASE_A)
+            {s.name for s in sources(character_a)
              if s.element == "physical"},
             {"N2 (вне E)"},
         )
         self.assertEqual(
-            {s.name for s in sources(team_mod.HUTAO_PHASE_B)
+            {s.name for s in sources(character_b)
              if s.element == "physical"},
             {"N1 (вне E)", "N2 (вне E)"},
         )
-        blood_b = next(s for s in sources(team_mod.HUTAO_PHASE_B)
+        blood_b = next(s for s in sources(character_b)
                        if s.name == "Кровавый цветок")
         self.assertEqual(
             sum(o.count for o in blood_b.occurrences if OFF in o.state), 2.0)

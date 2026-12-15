@@ -25,12 +25,13 @@ from ....core.entities import Build, Enemy, add_state_tags
 from ....core.stats import S
 from ....data.artifacts import CELESTIAL_GIFT, EMPYREAN, NOBLESSE, SHIMENAWA
 from ....data.artifacts_presets import stats_with_preset
-from ....data.characters.hutao import HUTAO_COMBO_DICT, HUTAO_NAME
+from ....data.characters.hutao import (HUTAO_COMBO_DICT, HUTAO_NAME,
+                                       HUTAO_TEAM_ROTATIONS, resolve_rotation,
+                                       rotation_patch)
 from ....data.characters.nicole import NICOLE_COMBO_DICT, NICOLE_NAME
 from ....data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
-from ....data.characters.zhongli import (ZHONGLI_COMBO_DICT, ZHONGLI_NAME,
-                                        ZHONGLI_TIME)
-from ....data.tags import NOBLE, ON, PARAMITA, THEOSIS
+from ....data.characters.zhongli import ZHONGLI_COMBO_DICT, ZHONGLI_NAME
+from ....data.tags import NOBLE
 from ....data.weapons import (BALLAD_OF_THE_FJORDS, FAV_LANCE, FAV_SWORD,DEATHMATCH,
                              OATHSWORN_EYE)
 
@@ -53,65 +54,44 @@ ZHONGLI_MAIN_STATS = {
     S.HP_PCT: 0.466 * 3,
 }
 
-# Время на поле, округлённое до 0.1 с.
-PHASE_A_TIMES = {HUTAO_NAME: 13.1, XINGQIU_NAME: 4.4,
-                 ZHONGLI_NAME: 1.6, NICOLE_NAME: 2.7}
-PHASE_B_TIMES = {HUTAO_NAME: 11.7, XINGQIU_NAME: 5.8,
-                 ZHONGLI_NAME: 1.6, NICOLE_NAME: 2.7}
-
-ROTATION = (
-    'Син Цю E Q / Чжунли hE / Николь E Q / Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2'
-)
-ROTATION_B = (
-    'Син Цю E Q / Чжунли hE / Николь E Q / Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2'
-)
+TEAM_KEY = "xingqiu_zhongli_nicole"
 
 TEAM_BUFFS = (
     Buff(S.ATK_PCT, 0.25, target=TEAM,
          source="Пиро резонанс: +25% АТК"),
 )
 
-#: Темповые баффы Ху Тао в этом отряде:
-#: NOBLE — Знать; THEOSIS — +300 АТК Николь; PARAMITA — окно E.
-HUTAO_TAGS = (ON, PARAMITA, THEOSIS, NOBLE)
-
-
 def enemy() -> Enemy:
     return Enemy(res={"pyro": 0.10, "hydro": 0.10, "geo": 0.10},
                  def_mult=0.4875, elevation=0.0)
 
 
-def hutao_build() -> Build:
-    return Build(character=HUTAO_COMBO_DICT["c1_q"], constellation=1,
+def hutao_build(phase, time_value: float) -> Build:
+    return Build(character=HUTAO_COMBO_DICT[phase.combo], constellation=1,
                  weapon=BALLAD_OF_THE_FJORDS.at(1),
                  artifacts=(SHIMENAWA,), extra_stats=stats_with_preset(HUTAO_MAIN_STATS),
-                 time=PHASE_A_TIMES[HUTAO_NAME])
+                 time=time_value)
 
 
-def xingqiu_build() -> Build:
+def xingqiu_build(time_value: float) -> Build:
     return Build(character=XINGQIU_COMBO_DICT["burst_combo"], constellation=6,
                  weapon=FAV_SWORD.at(5), artifacts=(NOBLESSE,),
                  extra_stats=stats_with_preset(XINGQIU_MAIN_STATS),
-                 time=PHASE_A_TIMES[XINGQIU_NAME])
+                 time=time_value)
 
 
-def zhongli_build() -> Build:
+def zhongli_build(time_value: float) -> Build:
     return Build(character=ZHONGLI_COMBO_DICT["hold_e"], constellation=0,
                  weapon=DEATHMATCH.at(1), artifacts=(EMPYREAN,),
-                 extra_stats=stats_with_preset(ZHONGLI_MAIN_STATS), time=ZHONGLI_TIME)
+                 extra_stats=stats_with_preset(ZHONGLI_MAIN_STATS),
+                 time=time_value)
 
 
-def nicole_build() -> Build:
+def nicole_build(time_value: float) -> Build:
     return Build(character=NICOLE_COMBO_DICT["burst_support"], constellation=0,
                  weapon=OATHSWORN_EYE.at(5), artifacts=(CELESTIAL_GIFT,),
-                 extra_stats=stats_with_preset(NICOLE_MAIN_STATS), time=PHASE_A_TIMES[NICOLE_NAME])
-
-
-def hutao_phase(combo: str, time_value: float):
-    def patch(b: Build) -> Build:
-        b = replace(b, character=HUTAO_COMBO_DICT[combo], time=time_value)
-        return add_state_tags(b, *HUTAO_TAGS)
-    return patch
+                 extra_stats=stats_with_preset(NICOLE_MAIN_STATS),
+                 time=time_value)
 
 
 def xingqiu_phase(time_value: float):
@@ -121,47 +101,56 @@ def xingqiu_phase(time_value: float):
     return patch
 
 
-def zhongli_phase(b: Build) -> Build:
-    return replace(b, character=ZHONGLI_COMBO_DICT["hold_e"],
-                   time=ZHONGLI_TIME)
+def zhongli_phase(time_value: float):
+    def patch(b: Build) -> Build:
+        return replace(b, character=ZHONGLI_COMBO_DICT["hold_e"],
+                       time=time_value)
+    return patch
 
 
-def nicole_phase(b: Build) -> Build:
-    b = replace(b, character=NICOLE_COMBO_DICT["burst_support"],
-                time=PHASE_A_TIMES[NICOLE_NAME])
-    return add_state_tags(b, NOBLE)
+def nicole_phase(time_value: float):
+    def patch(b: Build) -> Build:
+        b = replace(b, character=NICOLE_COMBO_DICT["burst_support"],
+                    time=time_value)
+        return add_state_tags(b, NOBLE)
+    return patch
 
 
-def make_team(name: str) -> Team:
+def make_team(name: str, rotation: str | None = None) -> Team:
+    selected = rotation or HUTAO_TEAM_ROTATIONS[TEAM_KEY]
+    profile, times = resolve_rotation(
+        selected,
+        (HUTAO_NAME, XINGQIU_NAME, ZHONGLI_NAME, NICOLE_NAME),
+        phases=2,
+    )
+    first = times[0]
     base = Team(
         name=name,
-        builds=[hutao_build(), xingqiu_build(), zhongli_build(), nicole_build()],
+        builds=[
+            hutao_build(profile.phases[0], first[HUTAO_NAME]),
+            xingqiu_build(first[XINGQIU_NAME]),
+            zhongli_build(first[ZHONGLI_NAME]),
+            nicole_build(first[NICOLE_NAME]),
+        ],
         enemy=enemy(),
         buffs=TEAM_BUFFS,
-        rotation=ROTATION,
+        rotation=profile.phases[0].rotation,
         config=Config(),
     )
-    phase_a = Phase(
-        "Ротация 1: Q Ху Тао", 1,
-        builds={
-            HUTAO_NAME: hutao_phase("c1_q", PHASE_A_TIMES[HUTAO_NAME]),
-            XINGQIU_NAME: xingqiu_phase(PHASE_A_TIMES[XINGQIU_NAME]),
-            ZHONGLI_NAME: zhongli_phase,
-            NICOLE_NAME: nicole_phase,
-        },
-        rotation=ROTATION,
+    phases = tuple(
+        Phase(
+            phase.name, 1,
+            builds={
+                HUTAO_NAME: rotation_patch(phase, phase_times[HUTAO_NAME]),
+                XINGQIU_NAME: xingqiu_phase(phase_times[XINGQIU_NAME]),
+                ZHONGLI_NAME: zhongli_phase(phase_times[ZHONGLI_NAME]),
+                NICOLE_NAME: nicole_phase(phase_times[NICOLE_NAME]),
+            },
+            rotation=phase.rotation,
+        )
+        for phase, phase_times in zip(profile.phases, times)
     )
-    phase_b = Phase(
-        "Ротация 2: без Q Ху Тао", 1,
-        builds={
-            HUTAO_NAME: hutao_phase("c1_no_q", PHASE_B_TIMES[HUTAO_NAME]),
-            XINGQIU_NAME: xingqiu_phase(PHASE_B_TIMES[XINGQIU_NAME]),
-            ZHONGLI_NAME: zhongli_phase,
-            NICOLE_NAME: nicole_phase,
-        },
-        rotation=ROTATION_B,
-    )
-    return replace(base, phases=(phase_a, phase_b))
+    return replace(base, phases=phases)
 
 
 def team_name() -> str:
@@ -171,5 +160,5 @@ def team_name() -> str:
 BASE_NAME = team_name()
 
 
-def all_teams() -> Dict[str, Team]:
-    return {BASE_NAME: make_team(BASE_NAME)}
+def all_teams(rotation: str | None = None) -> Dict[str, Team]:
+    return {BASE_NAME: make_team(BASE_NAME, rotation=rotation)}

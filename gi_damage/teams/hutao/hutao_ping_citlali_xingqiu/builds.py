@@ -8,5 +8,6 @@ from ..._shared.builders.hutao_yelan_citlali_xingqiu import make_team as make_ba
 TEAM_NAME = 'C1R0 Ху Тао, C0R0 Мадам Пин, C0R0 Ситлали, C6R0 Син Цю'
 
 
-def all_teams():
-    return {TEAM_NAME: make_ping_variant(make_base("base"), 'Е Лань', TEAM_NAME)}
+def all_teams(rotation: str | None = None):
+    return {TEAM_NAME: make_ping_variant(
+        make_base("base", rotation=rotation), 'Е Лань', TEAM_NAME)}

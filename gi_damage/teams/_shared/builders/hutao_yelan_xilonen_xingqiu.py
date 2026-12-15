@@ -23,7 +23,9 @@ from ....core.entities import Build, Enemy
 from ....core.stats import S
 from ....data.artifacts import GLADIATOR, HERO_SCROLL, NOBLESSE, SHIMENAWA
 from ....data.artifacts_presets import stats_with_preset
-from ....data.characters.hutao import HUTAO_COMBO_DICT, HUTAO_NAME
+from ....data.characters.hutao import (HUTAO_COMBO_DICT, HUTAO_NAME,
+                                       HUTAO_TEAM_ROTATIONS, resolve_rotation,
+                                       rotation_patch)
 from ....data.characters.xilonen import XILONEN_COMBO_DICT, XILONEN_NAME
 from ....data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
 from ....data.characters.yelan import YELAN_COMBO_DICT, YELAN_NAME
@@ -50,18 +52,7 @@ XINGQIU_MAIN_STATS = {
     S.CRIT_VALUE: 0.622,
 }
 
-# Время на поле, округлённое до 0.1 с.
-PHASE_A_TIMES = {HUTAO_NAME: 13.3, YELAN_NAME: 3.6,
-                 XILONEN_NAME: 1.3, XINGQIU_NAME: 3.2}
-PHASE_B_TIMES = {HUTAO_NAME: 11.9, YELAN_NAME: 3.6,
-                 XILONEN_NAME: 1.3, XINGQIU_NAME: 3.4}
-
-ROTATION = (
-    'Е Лань E Q / Шилонен E N2 / Син Цю E Q / Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2'
-)
-ROTATION_B = (
-    'Е Лань E Q / Шилонен E N2 / Син Цю E Q / Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2'
-)
+TEAM_KEY = "yelan_xilonen_xingqiu"
 
 #: Гидрорезонанс: Е Лань + Син Цю.
 TEAM_BUFFS = (
@@ -75,50 +66,48 @@ def enemy() -> Enemy:
                  def_mult=0.4875, elevation=0.0)
 
 
-def hutao_build() -> Build:
-    return Build(character=HUTAO_COMBO_DICT["c1_q"], constellation=1,
+def hutao_build(phase, time_value: float) -> Build:
+    return Build(character=HUTAO_COMBO_DICT[phase.combo], constellation=1,
                  weapon=BALLAD_OF_THE_FJORDS.at(1),
                  artifacts=(SHIMENAWA,),
                  extra_stats=stats_with_preset(HUTAO_MAIN_STATS),
-                 time=PHASE_A_TIMES[HUTAO_NAME])
+                 time=time_value)
 
 
-def yelan_build() -> Build:
+def yelan_build(time_value: float) -> Build:
     return Build(character=YELAN_COMBO_DICT["noble_burst"], constellation=0,
                  weapon=FAV_BOW.at(5), artifacts=(NOBLESSE,),
                  extra_stats=stats_with_preset(YELAN_MAIN_STATS),
-                 time=PHASE_A_TIMES[YELAN_NAME])
+                 time=time_value)
 
 
-def xilonen_build() -> Build:
+def xilonen_build(time_value: float) -> Build:
     return Build(character=XILONEN_COMBO_DICT["skill_n2"], constellation=0,
                  weapon=FAV_SWORD.at(3), artifacts=(HERO_SCROLL,),
                  extra_stats=stats_with_preset(XILONEN_MAIN_STATS),
-                 time=PHASE_A_TIMES[XILONEN_NAME])
+                 time=time_value)
 
 
-def xingqiu_build() -> Build:
+def xingqiu_build(time_value: float) -> Build:
     return Build(character=XINGQIU_COMBO_DICT["burst_combo"], constellation=6,
                  weapon=FAV_SWORD.at(1),
                  artifacts=(GLADIATOR, NOBLESSE.at(2)),
                  extra_stats=stats_with_preset(XINGQIU_MAIN_STATS),
-                 time=PHASE_A_TIMES[XINGQIU_NAME])
+                 time=time_value)
 
 
-def hutao_phase(combo: str, time_value: float):
+def yelan_phase(time_value: float):
     def patch(b: Build) -> Build:
-        return replace(b, character=HUTAO_COMBO_DICT[combo], time=time_value)
+        return replace(b, character=YELAN_COMBO_DICT["noble_burst"],
+                       time=time_value)
     return patch
 
 
-def yelan_phase(b: Build) -> Build:
-    return replace(b, character=YELAN_COMBO_DICT["noble_burst"],
-                   time=PHASE_A_TIMES[YELAN_NAME])
-
-
-def xilonen_phase(b: Build) -> Build:
-    return replace(b, character=XILONEN_COMBO_DICT["skill_n2"],
-                   time=PHASE_A_TIMES[XILONEN_NAME])
+def xilonen_phase(time_value: float):
+    def patch(b: Build) -> Build:
+        return replace(b, character=XILONEN_COMBO_DICT["skill_n2"],
+                       time=time_value)
+    return patch
 
 
 def xingqiu_phase(time_value: float):
@@ -128,36 +117,41 @@ def xingqiu_phase(time_value: float):
     return patch
 
 
-def make_team(name: str) -> Team:
+def make_team(name: str, rotation: str | None = None) -> Team:
+    selected = rotation or HUTAO_TEAM_ROTATIONS[TEAM_KEY]
+    profile, times = resolve_rotation(
+        selected,
+        (HUTAO_NAME, YELAN_NAME, XILONEN_NAME, XINGQIU_NAME),
+        phases=2,
+    )
+    first = times[0]
     base = Team(
         name=name,
-        builds=[hutao_build(), yelan_build(), xilonen_build(), xingqiu_build()],
+        builds=[
+            hutao_build(profile.phases[0], first[HUTAO_NAME]),
+            yelan_build(first[YELAN_NAME]),
+            xilonen_build(first[XILONEN_NAME]),
+            xingqiu_build(first[XINGQIU_NAME]),
+        ],
         enemy=enemy(),
         buffs=TEAM_BUFFS,
-        rotation=ROTATION,
+        rotation=profile.phases[0].rotation,
         config=Config(),
     )
-    phase_a = Phase(
-        "Ротация 1: Q Ху Тао", 1,
-        builds={
-            HUTAO_NAME: hutao_phase("c1_q", PHASE_A_TIMES[HUTAO_NAME]),
-            YELAN_NAME: yelan_phase,
-            XILONEN_NAME: xilonen_phase,
-            XINGQIU_NAME: xingqiu_phase(PHASE_A_TIMES[XINGQIU_NAME]),
-        },
-        rotation=ROTATION,
+    phases = tuple(
+        Phase(
+            phase.name, 1,
+            builds={
+                HUTAO_NAME: rotation_patch(phase, phase_times[HUTAO_NAME]),
+                YELAN_NAME: yelan_phase(phase_times[YELAN_NAME]),
+                XILONEN_NAME: xilonen_phase(phase_times[XILONEN_NAME]),
+                XINGQIU_NAME: xingqiu_phase(phase_times[XINGQIU_NAME]),
+            },
+            rotation=phase.rotation,
+        )
+        for phase, phase_times in zip(profile.phases, times)
     )
-    phase_b = Phase(
-        "Ротация 2: без Q Ху Тао", 1,
-        builds={
-            HUTAO_NAME: hutao_phase("c1_no_q", PHASE_B_TIMES[HUTAO_NAME]),
-            YELAN_NAME: yelan_phase,
-            XILONEN_NAME: xilonen_phase,
-            XINGQIU_NAME: xingqiu_phase(PHASE_B_TIMES[XINGQIU_NAME]),
-        },
-        rotation=ROTATION_B,
-    )
-    return replace(base, phases=(phase_a, phase_b))
+    return replace(base, phases=phases)
 
 
 def team_name() -> str:
@@ -167,5 +161,5 @@ def team_name() -> str:
 BASE_NAME = team_name()
 
 
-def all_teams() -> Dict[str, Team]:
-    return {BASE_NAME: make_team(BASE_NAME)}
+def all_teams(rotation: str | None = None) -> Dict[str, Team]:
+    return {BASE_NAME: make_team(BASE_NAME, rotation=rotation)}

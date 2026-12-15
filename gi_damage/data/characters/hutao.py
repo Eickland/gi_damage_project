@@ -17,20 +17,24 @@
 
 Пассивка «Кровавая сангина»: +33% пиро урона.
 
-Комбо для отряда с Николь/Син Цю/Сахарозой — HUTAO_COMBO_DICT:
-    "c1_q"    — ротация с взрывом;
-    "c1_no_q" — ротация без взрыва.
-Обе рассчитаны на C1 (C0 не моделируется: C1 бесплатен).
+Комбо Ху Тао — HUTAO_COMBO_DICT. Полные текущие ротации отрядов (комбо по
+фазам, баффы Ху Тао, названия фаз, тексты и тайминги) — HUTAO_ROTATIONS и
+HUTAO_ROTATION_TIMES; выбор ротации по умолчанию для семейства отряда —
+HUTAO_TEAM_ROTATIONS. Все ротации рассчитаны на C1 (C0 не моделируется:
+C1 бесплатен).
 Созвездия: C2 — +10% макс. HP к Кровавому цветку; C3 — E +3
 (7.15% HP к АТК, Кровавый цветок 136%); C5 — Q +3 (705.97%).
 Готовые множители обычных/заряженной атак лежат в NA_MV / CHARGED_MV.
 """
 
 from __future__ import annotations
-from dataclasses import replace  # noqa: F401 — для patches= в файлах отрядов
+
+from dataclasses import dataclass, replace
+from typing import Iterable
 
 from ...core.buffs import OTHERS, SELF, Buff
-from ...core.entities import Character, Constellation, with_rotation
+from ...core.entities import (Build, Character, Constellation, add_state_tags,
+                              with_rotation)
 from ...core.reactions import VAPORIZE_PYRO
 from ...core.sources import elemental, occ
 from ...core.stats import S
@@ -224,20 +228,9 @@ HUTAO_KIT = Character(
 )
 
 
-#: Комбо для отряда Ху Тао / Син Цю / Сахароза / Николь.
-#: Обе ротации рассчитаны на C1 (C0 в проекте не моделируется).
-#: Числа вхождений — из журнала gcsim: 11×N1, 11×N2, 1×N3, 10×CA,
-#: 3 Проекции Николь за ротацию; взрыв только в первой ротации.
-#:
-#: ВНИМАНИЕ: здесь указаны только «свои» окна Ху Тао (PARAMITA) и вейпы.
-#: Отрядные баффы для Ху Тао в отряде Ху Тао/Син Цю/Сахароза/Николь
-#: размечены поударно в teams/hutao_nicole_sucrose_xingqiu/builds.py
-#: (HUTAO_PHASE_A / HUTAO_PHASE_B) по sample.gz:
-#:   NOBLE           — Знать 4ч (Син Цю);
-#:   VV_PYRO         — Изумрудная тень 4ч (Сахароза);
-#:   TTDS       — Эпос R5 (Сахароза);
-#:   INST/SUCROSE_PASSIVE — A4/A1 Сахарозы: +20% её МС и +50 МС;
-#:   THEOSIS         — +300 АТК от Николь.
+#: Базовые источники Ху Тао для стандартных комбо.
+#: Числа вхождений — из журнала gcsim; поударные баффы отряда
+#: Ху Тао / Син Цю / Сахароза / Николь описаны отдельными комбо ниже.
 def _hutao_sources(*, with_burst: bool, blood_vape: float,
                    blood_plain: float, liyue: bool = True):
     na_mult = NA_LIYUE_MULT if liyue else 1.0
@@ -280,6 +273,171 @@ def _hutao_sources(*, with_burst: bool, blood_vape: float,
                                  [occ(1, ON, PARAMITA,
                                       amplifying=VAPORIZE_PYRO)]))
     return tuple(sources)
+
+
+#: Баффы Ху Тао размечены по `sample.gz` (gcsim): у каждого вхождения
+#: свой набор тегов, а не один общий на всю фазу.
+#: Коды в таблицах ниже:
+#:   P — PARAMITA, N — NOBLE, T — TTDS, I — INST (A4 Сахарозы),
+#:   S — SUCROSE_PASSIVE (A1 Сахарозы), G — THEOSIS, V — VV_PYRO,
+#:   C — CLEANSING (для имени источника «Очищение»; Пин в отряде нет).
+_NICOLE_SUCROSE_TAG = {
+    "P": PARAMITA,
+    "N": NOBLE,
+    "T": TTDS,
+    "I": INST,
+    "S": SUCROSE_PASSIVE,
+    "G": THEOSIS,
+    "V": VV_PYRO,
+    "C": CLEANSING,
+}
+
+
+def _nicole_sucrose_hits(*groups):
+    """Occurrence из таблицы (count, on_field, vape, коды тегов)."""
+    out = []
+    for count, on_field, vape, codes in groups:
+        tags = [ON if on_field else OFF]
+        tags.extend(_NICOLE_SUCROSE_TAG[c] for c in codes)
+        out.append(occ(count, *tags,
+                       amplifying=VAPORIZE_PYRO if vape else None))
+    return out
+
+
+def _nicole_sucrose_c1_sources(two_stacks, three_stacks):
+    return (
+        elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60),
+                  "pyro", "charged",
+                  _nicole_sucrose_hits(*two_stacks)),
+        elemental("C1: Умбра (3 стака)", "atk", umbra_mv(0.90),
+                  "pyro", "charged",
+                  _nicole_sucrose_hits(*three_stacks)),
+    )
+
+
+def _nicole_sucrose_phase_a() -> Character:
+    """Ротация 1 отряда с Николь: Q Ху Тао + Q Сахарозы.
+
+    Phase A по sample.gz: VV_PYRO нет (Сахароза рассеивает только гидро),
+    A1 не даёт +50 МС Ху Тао (рассеян не пиро); Theosis включается с 3-го
+    удара фазы; после окончания E последний N2 — физический.
+    """
+    sources = (
+        elemental("N1", "atk", NA_MV[1], "pyro", "normal",
+                  _nicole_sucrose_hits(
+                      (4, True, False, "GINPT"),
+                      (1, True, False, "GIP"),
+                      (2, True, False, "INPT"),
+                      (2, True, True, "GINPT"),
+                      (1, True, True, "GIPT"),
+                      (1, True, True, "INPT"),
+                  )),
+        elemental("N2", "atk", NA_MV[2], "pyro", "normal",
+                  _nicole_sucrose_hits(
+                      (4, True, False, "GINPT"),
+                      (1, True, False, "GIPT"),
+                      (2, True, False, "INPT"),
+                      (2, True, True, "GINPT"),
+                      (1, True, True, "INPT"),
+                  )),
+        elemental("N2 (вне E)", "atk", NA_MV[2], "physical", "normal",
+                  _nicole_sucrose_hits((1, True, False, "GI"))),
+        elemental("N3", "atk", NA_MV[3], "pyro", "normal",
+                  _nicole_sucrose_hits((1, True, False, "GIPT"))),
+        elemental("Заряженная атака (Очищение)", "atk", CHARGED_MV,
+                  "pyro", "charged", _nicole_sucrose_hits(
+                      (2, True, True, "CINPT"),
+                      (6, True, True, "CGINPT"),
+                  ), extra_tags=(CLEANSING,)),
+        elemental("Заряженная атака", "atk", CHARGED_MV, "pyro", "charged",
+                  _nicole_sucrose_hits(
+                      (1, True, True, "GINPT"),
+                      (1, True, True, "GIPT"),
+                  )),
+        elemental("Кровавый цветок", "atk", BLOOD_BLOSSOM_MV, "pyro",
+                  "skill", _nicole_sucrose_hits(
+                      (1, True, True, "GINPT"),
+                      (1, True, True, "GIPT"),
+                  )),
+        elemental("Проекция священного таинства (Ху Тао)", "atk",
+                  NICOLE_PROJECTION_MV, "pyro", "burst",
+                  _nicole_sucrose_hits(
+                      (1, True, False, "GINPT"),
+                      (1, True, False, "GIPT"),
+                      (1, True, False, "INPT"),
+                  ), extra_tags=(ARCANE_PROJECTION,)),
+        elemental("Взрыв", "atk", BURST_LOW_HP_MV, "pyro", "burst",
+                  _nicole_sucrose_hits((1, True, True, "GIPT"))),
+    )
+    c1 = _nicole_sucrose_c1_sources(
+        ((2, True, True, "INPT"), (7, True, True, "GINPT")),
+        ((1, True, True, "GIPT"),),
+    )
+    return with_rotation(HUTAO_KIT, sources=sources,
+                         constellation_sources={1: c1})
+
+
+def _nicole_sucrose_phase_b() -> Character:
+    """Ротация 2 отряда с Николь: без Q Ху Тао и без Q Сахарозы.
+
+    Phase B по sample.gz: VV_PYRO после рассеивания пиро; A1 и A4 работают
+    до истечения окна; Theosis включается с 3-го удара фазы; последние
+    N1/N2 — физические, часть Blood Blossom тикает вне поля.
+    """
+    sources = (
+        elemental("N1", "atk", NA_MV[1], "pyro", "normal",
+                  _nicole_sucrose_hits(
+                      (4, True, False, "GINPSTV"),
+                      (2, True, False, "INPSTV"),
+                      (2, True, True, "GINPSTV"),
+                      (1, True, True, "GPTV"),
+                      (1, True, True, "INPSTV"),
+                  )),
+        elemental("N1 (вне E)", "atk", NA_MV[1], "physical", "normal",
+                  _nicole_sucrose_hits((1, True, False, "GTV"))),
+        elemental("N2", "atk", NA_MV[2], "pyro", "normal",
+                  _nicole_sucrose_hits(
+                      (4, True, False, "GINPSTV"),
+                      (1, True, False, "GPTV"),
+                      (2, True, False, "INPSTV"),
+                      (2, True, True, "GINPSTV"),
+                      (1, True, True, "INPSTV"),
+                  )),
+        elemental("N2 (вне E)", "atk", NA_MV[2], "physical", "normal",
+                  _nicole_sucrose_hits((1, True, False, "GTV"))),
+        elemental("N3", "atk", NA_MV[3], "pyro", "normal",
+                  _nicole_sucrose_hits((1, True, False, "GPTV"))),
+        elemental("Заряженная атака (Очищение)", "atk", CHARGED_MV,
+                  "pyro", "charged", _nicole_sucrose_hits(
+                      (2, True, True, "CINPSTV"),
+                      (6, True, True, "CGINPSTV"),
+                  ), extra_tags=(CLEANSING,)),
+        elemental("Заряженная атака", "atk", CHARGED_MV, "pyro", "charged",
+                  _nicole_sucrose_hits(
+                      (1, True, True, "GINPSTV"),
+                      (1, True, True, "GPTV"),
+                  )),
+        elemental("Кровавый цветок", "atk", BLOOD_BLOSSOM_MV, "pyro",
+                  "skill", _nicole_sucrose_hits(
+                      (1, False, True, ""),
+                      (1, False, False, "N"),
+                      (1, True, True, "GINPSTV"),
+                      (1, True, True, "GTV"),
+                  )),
+        elemental("Проекция священного таинства (Ху Тао)", "atk",
+                  NICOLE_PROJECTION_MV, "pyro", "burst",
+                  _nicole_sucrose_hits(
+                      (1, True, False, "GINPSTV"),
+                      (1, True, False, "GPTV"),
+                      (1, True, False, "INPSTV"),
+                  ), extra_tags=(ARCANE_PROJECTION,)),
+    )
+    c1 = _nicole_sucrose_c1_sources(
+        ((2, True, True, "INPSTV"), (7, True, True, "GINPSTV")),
+        ((1, True, True, "GPTV"),),
+    )
+    return with_rotation(HUTAO_KIT, sources=sources,
+                         constellation_sources={1: c1})
 
 
 HUTAO_COMBO_DICT = {
@@ -399,4 +557,326 @@ HUTAO_COMBO_DICT = {
             ),
         },
     ),
+    "nicole_sucrose_q": _nicole_sucrose_phase_a(),
+    "nicole_sucrose_no_q": _nicole_sucrose_phase_b(),
 }
+
+
+@dataclass(frozen=True)
+class HutaoRotationPhase:
+    """Одна фаза ротации Ху Тао."""
+
+    name: str
+    combo: str
+    tags: tuple[str, ...]
+    rotation: str
+
+
+@dataclass(frozen=True)
+class HutaoRotation:
+    """Ротация Ху Тао: фазы, которым соответствуют записи HUTAO_ROTATION_TIMES."""
+
+    phases: tuple[HutaoRotationPhase, ...]
+
+
+#: Все текущие ротации Ху Тао с уже проставленными ей отрядными баффами.
+#: Ключи HUTAO_ROTATIONS и HUTAO_ROTATION_TIMES совпадают.
+HUTAO_ROTATIONS: dict[str, HutaoRotation] = {
+    "xianyun_yelan_ping": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="xianyun_plunge",
+            tags=(ON, PARAMITA, NOBLE),
+            rotation=(
+                "Мадам Пин E Q / Сянь Юнь E Q / Е Лань E Q / "
+                "Ху Тао E: 3×(N1N2 + P + N1 + CA + P)"
+            ),
+        ),
+    )),
+    "yelan_mona_fischl": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c",
+            tags=(),
+            rotation=(
+                "Е Лань E Q N2 / Фишль E/Q / Мона E Q N1 / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+    "xingqiu_zhongli_yelan": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Ротация 1: Q Ху Тао",
+            combo="c1_q",
+            tags=(ON, PARAMITA, NOBLE),
+            rotation=(
+                "Син Цю E Q / Чжунли hE / Е Лань E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2"
+            ),
+        ),
+        HutaoRotationPhase(
+            name="Ротация 2: без Q Ху Тао",
+            combo="c1_no_q",
+            tags=(ON, PARAMITA, NOBLE),
+            rotation=(
+                "Син Цю E Q / Чжунли hE / Е Лань E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2"
+            ),
+        ),
+    )),
+    "yelan_citlali_xingqiu": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Ротация 1: Q Ху Тао",
+            combo="c1_q",
+            tags=(TTDS,),
+            rotation=(
+                "Е Лань E Q / Син Цю E Q / Ситлали E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2"
+            ),
+        ),
+        HutaoRotationPhase(
+            name="Ротация 2: без Q Ху Тао",
+            combo="c1_no_q",
+            tags=(TTDS,),
+            rotation=(
+                "Е Лань E Q / Син Цю E Q / Ситлали E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2"
+            ),
+        ),
+    )),
+    "yelan_xilonen_xingqiu": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Ротация 1: Q Ху Тао",
+            combo="c1_q",
+            tags=(),
+            rotation=(
+                "Е Лань E Q / Шилонен E N2 / Син Цю E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2"
+            ),
+        ),
+        HutaoRotationPhase(
+            name="Ротация 2: без Q Ху Тао",
+            combo="c1_no_q",
+            tags=(),
+            rotation=(
+                "Е Лань E Q / Шилонен E N2 / Син Цю E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2"
+            ),
+        ),
+    )),
+    "xingqiu_zhongli_nicole": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Ротация 1: Q Ху Тао",
+            combo="c1_q",
+            tags=(ON, PARAMITA, THEOSIS, NOBLE),
+            rotation=(
+                "Син Цю E Q / Чжунли hE / Николь E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2"
+            ),
+        ),
+        HutaoRotationPhase(
+            name="Ротация 2: без Q Ху Тао",
+            combo="c1_no_q",
+            tags=(ON, PARAMITA, THEOSIS, NOBLE),
+            rotation=(
+                "Син Цю E Q / Чжунли hE / Николь E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2"
+            ),
+        ),
+    )),
+    "qingping_xingqiu": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Ротация 1: Q Ху Тао",
+            combo="c1_q",
+            tags=(ON, PARAMITA, NOBLE, TTDS),
+            rotation=(
+                "Мадам Пин E Q / Син Цю E Q / Цин Пин E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2"
+            ),
+        ),
+        HutaoRotationPhase(
+            name="Ротация 2: без Q Ху Тао",
+            combo="c1_no_q",
+            tags=(ON, PARAMITA, NOBLE, TTDS),
+            rotation=(
+                "Мадам Пин E Q / Син Цю E Q / Цин Пин E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2"
+            ),
+        ),
+    )),
+    "qingping_yelan": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Ротация 1: Q Ху Тао",
+            combo="c1_q",
+            tags=(ON, PARAMITA, NOBLE, TTDS),
+            rotation=(
+                "Мадам Пин E Q / Е Лань E Q / Цин Пин E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2"
+            ),
+        ),
+        HutaoRotationPhase(
+            name="Ротация 2: без Q Ху Тао",
+            combo="c1_no_q",
+            tags=(ON, PARAMITA, NOBLE, TTDS),
+            rotation=(
+                "Мадам Пин E Q / Е Лань E Q / Цин Пин E Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2"
+            ),
+        ),
+    )),
+    "nicole_sucrose_xingqiu": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Ротация 1: Q Ху Тао + Q Сахарозы",
+            combo="nicole_sucrose_q",
+            tags=(),
+            rotation=(
+                "Син Цю E dash N1 Q N1 / Николь E Q N1 / "
+                "Сахароза E dash Q / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA (Q) N1N2 / "
+                "Син Цю N4"
+            ),
+        ),
+        HutaoRotationPhase(
+            name="Ротация 2: без Q Ху Тао и без Q Сахарозы",
+            combo="nicole_sucrose_no_q",
+            tags=(),
+            rotation=(
+                "Син Цю E dash N1 Q N1 / Николь E Q N1 / "
+                "Сахароза E dash / "
+                "Ху Тао E (N1N2 CA dash)×9 N1N2N3 CA N1N2 / "
+                "Син Цю N4"
+            ),
+        ),
+    )),
+}
+
+
+#: Тайминги фаз: для каждой фазы — время всех персонажей этой ротации.
+HUTAO_ROTATION_TIMES: dict[str, tuple[dict[str, float], ...]] = {
+    "xianyun_yelan_ping": (
+        {"Ху Тао": 10.6, "Сянь Юнь": 3.0, "Е Лань": 2.9,
+         "Мадам Пин": 2.5},
+    ),
+    "yelan_mona_fischl": (
+        {"Ху Тао": 12.0, "Е Лань": 2.9, "Мона": 2.87, "Фишль": 1.2},
+    ),
+    "xingqiu_zhongli_yelan": (
+        {"Ху Тао": 13.1, "Син Цю": 4.4, "Чжунли": 1.6,
+         "Е Лань": 3.6},
+        {"Ху Тао": 11.7, "Син Цю": 5.8, "Чжунли": 1.6,
+         "Е Лань": 3.6},
+    ),
+    "yelan_citlali_xingqiu": (
+        {"Ху Тао": 13.3, "Е Лань": 3.6, "Ситлали": 2.8,
+         "Син Цю": 3.2},
+        {"Ху Тао": 11.9, "Е Лань": 3.6, "Ситлали": 2.8,
+         "Син Цю": 3.4},
+    ),
+    "yelan_xilonen_xingqiu": (
+        {"Ху Тао": 13.3, "Е Лань": 3.6, "Шилонен": 1.3,
+         "Син Цю": 3.2},
+        {"Ху Тао": 11.9, "Е Лань": 3.6, "Шилонен": 1.3,
+         "Син Цю": 3.4},
+    ),
+    "xingqiu_zhongli_nicole": (
+        {"Ху Тао": 13.1, "Син Цю": 4.4, "Чжунли": 1.6,
+         "Николь": 2.7},
+        {"Ху Тао": 11.7, "Син Цю": 5.8, "Чжунли": 1.6,
+         "Николь": 2.7},
+    ),
+    "qingping_xingqiu": (
+        {"Ху Тао": 13.1, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+         "Син Цю": 4.0},
+        {"Ху Тао": 11.7, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+         "Син Цю": 4.0},
+    ),
+    "qingping_yelan": (
+        {"Ху Тао": 13.1, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+         "Е Лань": 3.6},
+        {"Ху Тао": 11.7, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+         "Е Лань": 3.6},
+    ),
+    "nicole_sucrose_xingqiu": (
+        {"Ху Тао": 13.13, "Син Цю": 4.35, "Сахароза": 1.01,
+         "Николь": 2.67},
+        {"Ху Тао": 11.67, "Син Цю": 5.82, "Сахароза": 1.01,
+         "Николь": 2.67},
+    ),
+}
+
+
+#: Семейство отряда -> выбранная ротация по умолчанию. Меняйте значение
+#: на другой совместимый ключ из HUTAO_ROTATIONS, чтобы переключить отряд.
+#: Профиль должен содержать то же число фаз и всех персонажей отряда;
+#: Ping-варианты наследуют выбор семейства.
+HUTAO_TEAM_ROTATIONS: dict[str, str] = {
+    "xianyun_yelan_ping": "xianyun_yelan_ping",
+    "yelan_mona_fischl": "yelan_mona_fischl",
+    "xingqiu_zhongli_yelan": "xingqiu_zhongli_yelan",
+    "yelan_citlali_xingqiu": "yelan_citlali_xingqiu",
+    "yelan_xilonen_xingqiu": "yelan_xilonen_xingqiu",
+    "xingqiu_zhongli_nicole": "xingqiu_zhongli_nicole",
+    "qingping_xingqiu": "qingping_xingqiu",
+    "qingping_yelan": "qingping_yelan",
+    "nicole_sucrose_xingqiu": "nicole_sucrose_xingqiu",
+}
+
+
+def resolve_rotation(
+    name: str,
+    members: Iterable[str] | None = None,
+    phases: int | None = None,
+) -> tuple[HutaoRotation, tuple[dict[str, float], ...]]:
+    """Достать ротацию и её тайминги, проверив совместимость с отрядом."""
+    rotation = HUTAO_ROTATIONS[name]
+    times = HUTAO_ROTATION_TIMES[name]
+    if len(rotation.phases) != len(times):
+        raise ValueError(
+            f"{name}: фаз в ротации {len(rotation.phases)}, "
+            f"а наборов времени {len(times)}"
+        )
+    if phases is not None and len(rotation.phases) != phases:
+        raise ValueError(
+            f"{name}: нужно фаз {phases}, а в ротации {len(rotation.phases)}"
+        )
+    if members is not None:
+        required = set(members)
+        for index, phase_times in enumerate(times, 1):
+            missing = required - set(phase_times)
+            if missing:
+                raise ValueError(
+                    f"{name}: в фазе {index} нет времени для "
+                    f"{', '.join(sorted(missing))}"
+                )
+    return rotation, times
+
+
+def available_rotations(
+    members: Iterable[str] | None = None,
+    phases: int | None = None,
+) -> tuple[str, ...]:
+    """Ключи ротаций, подходящих отряду по составу и числу фаз."""
+    required = set(members) if members is not None else None
+    result = []
+    for name, rotation in HUTAO_ROTATIONS.items():
+        times = HUTAO_ROTATION_TIMES[name]
+        if len(rotation.phases) != len(times):
+            continue
+        if phases is not None and len(rotation.phases) != phases:
+            continue
+        if required is not None and not all(
+            required <= set(phase_times) for phase_times in times
+        ):
+            continue
+        result.append(name)
+    return tuple(result)
+
+
+def rotation_patch(phase: HutaoRotationPhase, time_value: float):
+    """Патч сборки Ху Тао для фазы ротации."""
+    def apply(build: Build) -> Build:
+        build = replace(build, character=HUTAO_COMBO_DICT[phase.combo],
+                        time=time_value)
+        return add_state_tags(build, *phase.tags)
+
+    return apply

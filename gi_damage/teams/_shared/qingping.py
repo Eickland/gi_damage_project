@@ -3,17 +3,17 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import Callable, Mapping, Sequence
 
 from ...core.buffs import TEAM, Buff
 from ...core.cycle import Phase
 from ...core.engine import Config, Team
-from ...core.entities import Build, Enemy, add_state_tags
+from ...core.entities import Build, Enemy
 from ...core.stats import S
 from ...data.artifacts import (EMPYREAN, GLADIATOR, MILLELITH, NOBLESSE,
                               SHIMENAWA, CELESTIAL_GIFT)
 from ...data.artifacts_presets import stats_with_preset
-from ...data.characters.hutao import HUTAO_COMBO_DICT, HUTAO_NAME
+from ...data.characters.hutao import (HUTAO_COMBO_DICT, HUTAO_NAME,
+                                      resolve_rotation, rotation_patch)
 from ...data.characters.nicole import NICOLE_COMBO_DICT, NICOLE_NAME
 from ...data.characters.ping import PING_COMBO_DICT, PING_NAME
 from ...data.characters.qingping import QING_COMBO_DICT, QING_NAME
@@ -21,7 +21,6 @@ from ...data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
 from ...data.characters.yelan import YELAN_COMBO_DICT, YELAN_NAME
 from ...data.characters.zhongli import (ZHONGLI_COMBO_DICT, ZHONGLI_NAME,
                                         ZHONGLI_TIME)
-from ...data.tags import NOBLE, ON, PARAMITA, TTDS
 from ...data.weapons import (BALLAD_OF_THE_FJORDS, DEATHMATCH, FAV_BOW,
                             FAV_LANCE, FAV_SWORD, OATHSWORN_EYE,
                             TTDS_CATALYSATOR)
@@ -48,36 +47,21 @@ XINGQIU_MAIN_STATS = {
 NICOLE_MAIN_STATS = {S.ATK_PCT: 0.466 * 3}
 ZHONGLI_MAIN_STATS = {S.HP_PCT: 0.466 * 3}
 
-PING_TIME = 2.5
-QING_TIME = 1.6
 
-HUTAO_TAGS = (ON, PARAMITA, NOBLE, TTDS)
-
-
-def hutao(time_a: float, time_b: float) -> tuple[Build, Build]:
-    base = Build(
-        character=HUTAO_COMBO_DICT["c1_q"], constellation=1,
-        weapon=BALLAD_OF_THE_FJORDS.at(1), artifacts=(SHIMENAWA,),
-        extra_stats=stats_with_preset(HUTAO_MAIN_STATS), time=time_a)
-    second = replace(base, character=HUTAO_COMBO_DICT["c1_no_q"],
-                     time=time_b)
-    return base, second
-
-
-def ping() -> Build:
+def ping(time_value: float) -> Build:
     return Build(character=PING_COMBO_DICT["eq_liyue2"], constellation=0,
                  weapon=DEATHMATCH.at(1), artifacts=(EMPYREAN,),
                  extra_stats=stats_with_preset(PING_MAIN_STATS),
-                 time=PING_TIME)
+                 time=time_value)
 
 
-def qing(millelith: bool = False) -> Build:
+def qing(millelith: bool, time_value: float) -> Build:
     weapon = TTDS_CATALYSATOR.at(5)
     artifacts = (MILLELITH,) if millelith else (NOBLESSE,)
     return Build(character=QING_COMBO_DICT["eq"], constellation=6,
                  weapon=weapon, artifacts=artifacts,
                  extra_stats=stats_with_preset(QING_MAIN_STATS),
-                 time=QING_TIME)
+                 time=time_value)
 
 
 def yelan() -> Build:
@@ -108,28 +92,31 @@ def xingqiu() -> Build:
                  extra_stats=stats_with_preset(XINGQIU_MAIN_STATS))
 
 
-def _patch(combo, time_value: float, tags: Sequence[str] = ()):
+def _patch(combo, time_value: float):
     def apply(b: Build) -> Build:
-        b = replace(b, character=combo, time=time_value)
-        return add_state_tags(b, *tags) if tags else b
+        return replace(b, character=combo, time=time_value)
     return apply
 
 
 def make_qingping_team(name: str, fourth: Build,
                        fourth_combo_a, fourth_combo_b,
-                       times_a: Mapping[str, float],
-                       times_b: Mapping[str, float],
                        rotation: str,
-                       rotation_b: str | None = None,
                        hydro_resonance: bool = False,
                        qing_millelith: bool = False) -> Team:
-    hu_a, hu_b = hutao(times_a[HUTAO_NAME], times_b[HUTAO_NAME])
-    p = ping()
-    q = qing(qing_millelith)
+    profile, times = resolve_rotation(
+        rotation,
+        (HUTAO_NAME, PING_NAME, QING_NAME, fourth.name),
+        phases=2,
+    )
+    first = times[0]
+    hu_a = Build(
+        character=HUTAO_COMBO_DICT[profile.phases[0].combo], constellation=1,
+        weapon=BALLAD_OF_THE_FJORDS.at(1), artifacts=(SHIMENAWA,),
+        extra_stats=stats_with_preset(HUTAO_MAIN_STATS), time=first[HUTAO_NAME])
+    p = ping(first[PING_NAME])
+    q = qing(qing_millelith, first[QING_NAME])
     f_a = replace(fourth, character=fourth_combo_a,
-                  time=times_a[fourth.name])
-    f_b = replace(fourth, character=fourth_combo_b,
-                  time=times_b[fourth.name])
+                  time=first[fourth.name])
     builds = [hu_a, p, q, f_a]
 
     buffs = ()
@@ -137,32 +124,27 @@ def make_qingping_team(name: str, fourth: Build,
         buffs = (Buff(S.HP_PCT, 0.25, target=TEAM,
                       source="Гидро резонанс: +25% макс. HP"),)
 
-    tags = HUTAO_TAGS
-    phase_a = Phase(
-        "Ротация 1: Q Ху Тао", 1,
-        builds={
-            HUTAO_NAME: _patch(HUTAO_COMBO_DICT["c1_q"],
-                               times_a[HUTAO_NAME], tags),
-            PING_NAME: _patch(PING_COMBO_DICT["eq_liyue2"], PING_TIME),
-            QING_NAME: _patch(QING_COMBO_DICT["eq"], QING_TIME),
-            fourth.name: _patch(fourth_combo_a, times_a[fourth.name]),
-        },
-        rotation=rotation,
-    )
-    phase_b = Phase(
-        "Ротация 2: без Q Ху Тао", 1,
-        builds={
-            HUTAO_NAME: _patch(HUTAO_COMBO_DICT["c1_no_q"],
-                               times_b[HUTAO_NAME], tags),
-            PING_NAME: _patch(PING_COMBO_DICT["eq_liyue2"], PING_TIME),
-            QING_NAME: _patch(QING_COMBO_DICT["eq"], QING_TIME),
-            fourth.name: _patch(fourth_combo_b, times_b[fourth.name]),
-        },
-        rotation=rotation_b or rotation,
+    phases = tuple(
+        Phase(
+            phase.name, 1,
+            builds={
+                HUTAO_NAME: rotation_patch(phase, phase_times[HUTAO_NAME]),
+                PING_NAME: _patch(PING_COMBO_DICT["eq_liyue2"],
+                                  phase_times[PING_NAME]),
+                QING_NAME: _patch(QING_COMBO_DICT["eq"],
+                                  phase_times[QING_NAME]),
+                fourth.name: _patch(
+                    fourth_combo_a if index == 0 else fourth_combo_b,
+                    phase_times[fourth.name],
+                ),
+            },
+            rotation=phase.rotation,
+        )
+        for index, (phase, phase_times) in enumerate(zip(profile.phases, times))
     )
     return Team(name=name, builds=builds,
                 enemy=Enemy(res={"pyro": 0.1, "hydro": 0.1, "cryo": 0.1,
                                   "geo": 0.1},
                             def_mult=0.4875, elevation=0.0),
-                buffs=buffs, rotation=rotation, config=Config(),
-                phases=(phase_a, phase_b))
+                buffs=buffs, rotation=profile.phases[0].rotation,
+                config=Config(), phases=phases)
