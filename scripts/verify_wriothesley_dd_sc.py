@@ -17,9 +17,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.data.characters.wriothesley import WRIO_COMBO_DICT
 from gi_damage.data.characters.yae import YAE_COMBO_DICT
+from gi_damage.teams import catalog
 from gi_damage.teams._sandrone_dd_sc_factory import UNIQUE_SUPPORT_SETS
-from gi_damage.teams._wriothesley_dd_sc_factory import yae_combo_for_time
-from scripts.generate_wriothesley_dd_sc import TEAMS, existing_support_sets, slug
+from gi_damage.teams._wriothesley_dd_sc_factory import (
+    FAMILY,
+    yae_combo_for_time,
+)
+from gi_damage.teams._shared.existing import existing_support_sets
+
+TEAMS = tuple(
+    entry.supports for entry in catalog.generated_entries()
+    if entry.family == FAMILY.key
+)
+slug = FAMILY.slug
 
 FORBIDDEN = {"Алеша", "Ци Ци", "Диона", "Водяница"}
 
@@ -41,7 +51,7 @@ def _four_piece(build) -> set[str]:
 
 
 def main() -> int:
-    existing = existing_support_sets()
+    existing = existing_support_sets("Ризли")
     combo_tags = _combo_tags()
     errors: list[str] = []
     rows: list[tuple[str, float]] = []

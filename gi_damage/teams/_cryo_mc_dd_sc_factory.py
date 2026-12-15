@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+from ._family import TeamFamily
 from ._shared.artifact_priority import unique_element_score
 
 import math
@@ -526,3 +527,31 @@ def module_for(supports: Sequence[str]) -> dict:
 
 def make_module(supports: Sequence[str]) -> dict:
     return module_for(supports)
+
+
+# --- семейство для scripts.generate_teams --------------------------------- #
+FAMILY_CRYO = ("Одетта", "Анастасия", "Ци Ци", "Диона")
+FAMILY_ELECTRO = ("Митя", "Даника", "Яэ Мико", "Алеша")
+FAMILY_POOL = FAMILY_CRYO + FAMILY_ELECTRO + ("Водяница", "Сахароза")
+
+
+def _family_allowed(supports: frozenset[str]) -> bool:
+    return (
+        bool(supports & REQUIRED_SC_SUPPORTS)
+        and bool(supports & ELECTRO_SUPPORTS)
+        and not (
+            "Сахароза" in supports
+            and not (supports & frozenset(FAMILY_CRYO))
+        )
+    )
+
+
+FAMILY = TeamFamily(
+    key="cryo_mc_dd_sc",
+    title="Крио ГГ (ДД, SC)",
+    prefix="cryo_mc_dd_",
+    pool=FAMILY_POOL,
+    support_order=SUPPORT_ORDER,
+    support_slug=SUPPORT_SLUG,
+    allowed=_family_allowed,
+)

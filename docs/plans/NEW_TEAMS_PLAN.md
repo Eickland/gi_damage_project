@@ -1,6 +1,6 @@
 # Анастасия (ДД) — звёздный проводник: 46 сгенерированных отрядов
 
-Сгенерировано фабрикой `gi_damage/teams/_anastasia_dd_sc_factory.py`; тонкие модули создаёт `scripts/generate_anastasia_dd_sc.py`.
+Сгенерировано фабрикой `gi_damage/teams/_anastasia_dd_sc_factory.py`; тонкие модули создаёт `scripts/generate_teams.py` по каталогу.
 
 Общее ДД-комбо: **hE N3 Q N5 N5 N3sE N3sE N3sE (15 с)**. Временные окна: полные на hE/N3/Q и первом N5; второй N5 — cats/seven; три N3sE — cats/seven, seven, seven.
 
@@ -74,4 +74,3 @@
 | 46 | `anastasia_dd_diona_yae_vodya` | Анастасия + Диона + Яэ Мико + Водяница | 180,865 | Диона: Знать; Яэ Мико: Сердце горна; Водяница: Милеллит |
 
 DPS — дефолт фабрики.
-

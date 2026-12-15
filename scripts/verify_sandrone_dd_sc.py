@@ -21,16 +21,22 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.data.characters.yae import YAE_COMBO_DICT
+from gi_damage.teams import catalog
 from gi_damage.teams._sandrone_dd_sc_factory import (
+    FAMILY,
     UNIQUE_SUPPORT_SETS,
     yae_combo_for_time,
 )
-from scripts.generate_sandrone_dd_sc import (
-    TEAMS,
+from gi_damage.teams._shared.existing import (
     existing_character_sets,
     existing_support_sets,
-    slug,
 )
+
+TEAMS = tuple(
+    entry.supports for entry in catalog.generated_entries()
+    if entry.family == FAMILY.key
+)
+slug = FAMILY.slug
 
 
 def _character_tags(build) -> set[str]:
@@ -46,7 +52,7 @@ def _four_piece(build) -> set[str]:
 
 
 def main() -> int:
-    existing = existing_support_sets()
+    existing = existing_support_sets("Сандроне")
     existing_chars = existing_character_sets()
     errors: list[str] = []
     rows: list[tuple[str, float]] = []

@@ -13,15 +13,23 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.data.characters.yae import YAE_COMBO_DICT
+from gi_damage.teams import catalog
 from gi_damage.teams._sandrone_dd_sc_factory import UNIQUE_SUPPORT_SETS
 from gi_damage.teams._cryo_mc_dd_sc_factory import (
     ELECTRO_SUPPORTS,
+    FAMILY,
     REQUIRED_SC_SUPPORTS,
     SUPPORT_COOLDOWN,
     SUPPORT_TIME,
     yae_combo_for_time,
 )
-from scripts.generate_cryo_mc_dd_sc import TEAMS, existing_support_sets, slug
+from gi_damage.teams._shared.existing import existing_support_sets
+
+TEAMS = tuple(
+    entry.supports for entry in catalog.generated_entries()
+    if entry.family == FAMILY.key
+)
+slug = FAMILY.slug
 
 CRYO = {"Одетта", "Анастасия", "Ци Ци", "Диона"}
 
@@ -31,7 +39,7 @@ def _four_piece(build) -> set[str]:
 
 
 def main() -> int:
-    existing = existing_support_sets()
+    existing = existing_support_sets("Крио ГГ")
     errors: list[str] = []
     rows: list[tuple[str, float]] = []
 

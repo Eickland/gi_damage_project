@@ -16,11 +16,12 @@
     размечено окно ``NOBLE``), иначе окно Знати не с чем совместить.
 
 Фабрика возвращает готовые атрибуты ``builds.py``; тонкие модули
-создаёт ``scripts/generate_sandrone_dd_sc.py``.
+создаёт ``scripts/generate_teams.py``.
 """
 
 from __future__ import annotations
 
+from ._family import TeamFamily
 from ._shared.artifact_priority import unique_element_score
 
 from dataclasses import dataclass, replace
@@ -777,3 +778,30 @@ def module_for(supports: Sequence[str]) -> dict:
 
 def make_module(supports: Sequence[str]) -> dict:
     return module_for(supports)
+
+
+# --- семейство для scripts.generate_teams --------------------------------- #
+FAMILY_CRYO = ("Одетта", "Ци Ци", "Диона", "Анастасия")
+FAMILY_ELECTRO = ("Алеша", "Митя", "Даника")
+FAMILY_POOL = (
+    FAMILY_CRYO + FAMILY_ELECTRO + ("Яэ Мико", "Водяница", "Сахароза")
+)
+
+
+def _family_allowed(supports: frozenset[str]) -> bool:
+    return (
+        bool(supports & frozenset(FAMILY_CRYO))
+        and bool(supports & (frozenset(FAMILY_ELECTRO) | {"Яэ Мико"}))
+        and not ("Водяница" in supports and "Сахароза" in supports)
+    )
+
+
+FAMILY = TeamFamily(
+    key="sandrone_dd_sc",
+    title="Сандроне (ДД, SC)",
+    prefix="sandrone_dd_",
+    pool=FAMILY_POOL,
+    support_order=SUPPORT_ORDER,
+    support_slug=SUPPORT_SLUG,
+    allowed=_family_allowed,
+)

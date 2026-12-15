@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+from ._family import TeamFamily
 from ._shared.artifact_priority import unique_element_score
 
 from dataclasses import replace
@@ -416,3 +417,27 @@ def module_for(supports: Sequence[str]) -> dict:
 
 def make_module(supports: Sequence[str]) -> dict:
     return module_for(supports)
+
+
+# --- семейство для scripts.generate_teams --------------------------------- #
+FAMILY_CRYO = ("Одетта", "Анастасия", "Ци Ци", "Диона")
+FAMILY_ELECTRO = ("Митя", "Даника", "Яэ Мико", "Алеша", "Валера")
+FAMILY_POOL = FAMILY_CRYO + FAMILY_ELECTRO
+
+
+def _family_allowed(supports: frozenset[str]) -> bool:
+    return (
+        bool(supports & frozenset(FAMILY_CRYO))
+        and bool(supports & frozenset(FAMILY_ELECTRO))
+    )
+
+
+FAMILY = TeamFamily(
+    key="cyno_dd_sc",
+    title="Сайно (ДД, SC)",
+    prefix="cyno_dd_",
+    pool=FAMILY_POOL,
+    support_order=SUPPORT_ORDER,
+    support_slug=SUPPORT_SLUG,
+    allowed=_family_allowed,
+)

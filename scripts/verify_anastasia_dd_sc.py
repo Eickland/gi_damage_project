@@ -22,11 +22,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.data.characters.anastasia import ANASTASIA_COMBO_DICT
 from gi_damage.data.characters.yae import YAE_COMBO_DICT
+from gi_damage.teams import catalog
 from gi_damage.teams._anastasia_dd_sc_factory import (
+    FAMILY,
     UNIQUE_SUPPORT_SETS,
     yae_combo_for_time,
 )
-from scripts.generate_anastasia_dd_sc import TEAMS, existing_teams, slug
+from gi_damage.teams._shared.existing import existing_character_sets
+
+TEAMS = tuple(
+    entry.supports for entry in catalog.generated_entries()
+    if entry.family == FAMILY.key
+)
+slug = FAMILY.slug
 
 
 def _combo_tags() -> set[str]:
@@ -46,9 +54,7 @@ def _four_piece(build) -> set[str]:
 
 
 def main() -> int:
-    generated = {slug(s) for s in TEAMS}
-    existing = existing_teams(generated)
-    existing_sets = {chars for _, chars in existing}
+    existing_sets = existing_character_sets()
     combo_tags = _combo_tags()
     errors: list[str] = []
     rows: list[tuple[str, float]] = []

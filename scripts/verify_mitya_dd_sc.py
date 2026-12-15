@@ -14,9 +14,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.data.characters.mitya import MITYA_COMBO_DICT
 from gi_damage.data.characters.yae import YAE_COMBO_DICT
+from gi_damage.teams import catalog
 from gi_damage.teams._sandrone_dd_sc_factory import UNIQUE_SUPPORT_SETS
-from gi_damage.teams._mitya_dd_sc_factory import yae_combo_for_team
-from scripts.generate_mitya_dd_sc import TEAMS, existing_support_sets, slug
+from gi_damage.teams._mitya_dd_sc_factory import FAMILY, yae_combo_for_team
+from gi_damage.teams._shared.existing import existing_support_sets
+
+TEAMS = tuple(
+    entry.supports for entry in catalog.generated_entries()
+    if entry.family == FAMILY.key
+)
+slug = FAMILY.slug
 
 
 def _combo_tags(name: str) -> set[str]:
@@ -36,7 +43,7 @@ def _four_piece(build) -> set[str]:
 
 
 def main() -> int:
-    existing = existing_support_sets()
+    existing = existing_support_sets("Митя")
     errors: list[str] = []
     rows: list[tuple[str, float]] = []
 

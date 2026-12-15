@@ -12,7 +12,7 @@
 модуля ``builds.py``: ``make_team``, ``all_teams``, ``team_name``,
 ``anastasia_build``, ``<support>_build``, ``VARIANTS`` и т. п. Тонкие
 модули в ``gi_damage/teams/<slug>/builds.py`` создаются генератором
-``scripts/generate_anastasia_dd_sc.py``.
+``scripts/generate_teams.py``.
 
 Почему фабрика, а не 30 копий: у всех отрядов одна и та же ротация
 Анастасии и одни и те же правила для саппортов. Отличаются только состав,
@@ -25,6 +25,7 @@ hE N3 Q N5 N5 N3sE N3sE N3sE (15 с). В нём есть все окна сап�
 
 from __future__ import annotations
 
+from ._family import TeamFamily
 from ._shared.artifact_priority import unique_element_score
 
 from dataclasses import dataclass
@@ -733,3 +734,39 @@ def enemy() -> Enemy:
 def make_module(supports: Sequence[str]) -> dict:
     """Публичное имя фабрики (используется сгенерированными модулями)."""
     return module_for(supports)
+
+
+# --- семейство для scripts.generate_teams --------------------------------- #
+FAMILY_CRYO = ("Одетта", "Ци Ци", "Диона")
+FAMILY_ELECTRO = ("Алеша", "Митя", "Даника", "Яэ Мико")
+FAMILY_POOL = FAMILY_CRYO + FAMILY_ELECTRO + ("Водяница", "Сахароза")
+
+
+def _family_allowed(supports: frozenset[str]) -> bool:
+    return (
+        bool(supports & frozenset(FAMILY_CRYO))
+        and bool(supports & frozenset(FAMILY_ELECTRO))
+        and not ("Водяница" in supports and "Сахароза" in supports)
+    )
+
+
+def _family_canonical(supports) -> tuple[str, ...]:
+    selected = set(supports)
+    return tuple(
+        [s for s in FAMILY_CRYO if s in selected]
+        + (["Сахароза"] if "Сахароза" in selected else [])
+        + [s for s in FAMILY_ELECTRO if s in selected]
+        + (["Водяница"] if "Водяница" in selected else [])
+    )
+
+
+FAMILY = TeamFamily(
+    key="anastasia_dd_sc",
+    title="Анастасия (ДД, SC)",
+    prefix="anastasia_dd_",
+    pool=FAMILY_POOL,
+    support_order=SUPPORT_ORDER,
+    support_slug=SUPPORT_SLUG,
+    allowed=_family_allowed,
+    canonical=_family_canonical,
+)

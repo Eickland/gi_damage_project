@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.teams import catalog
+from scripts.generate_teams import check_generated, load_family
 
 ROOT = Path(__file__).resolve().parents[1]
 TEAMS_DIR = ROOT / "gi_damage" / "teams"
@@ -52,6 +53,22 @@ class TeamCatalogTest(unittest.TestCase):
             builder = getattr(module, entry.function)
             teams = builder()
             self.assertTrue(teams, entry.slug)
+
+    def test_generated_entries_and_wrappers_match_factories(self) -> None:
+        errors = check_generated()
+        self.assertFalse(
+            errors,
+            "Каталог и сгенерированные обёртки разошлись:\n"
+            + "\n".join(errors),
+        )
+
+    def test_generated_family_variants_are_nonempty_and_unique(self) -> None:
+        for key in {entry.family for entry in catalog.generated_entries()}:
+            family, _module = load_family(key)
+            variants = family.variants()
+            self.assertTrue(variants, key)
+            slugs = [family.slug(variant) for variant in variants]
+            self.assertEqual(len(slugs), len(set(slugs)), key)
 
     def test_team_modules_do_not_import_other_teams(self) -> None:
         violations: list[str] = []
