@@ -150,7 +150,7 @@ ARTIFACTS: Dict[str, Sequence[Tuple]] = {
     "Е Лань": ((A.NOBLESSE,),
                (A.MILLELITH.at(2), A.VOURUKASHA.at(2)),
                (A.NOBLESSE.at(2), A.MILLELITH.at(2))),
-    "Син Цю": ((A.NOBLESSE,),
+    "Син Цю": ((A.NOBLESSE,),(A.EMPYREAN,),
                (A.GLADIATOR.at(2), A.HEART_OF_FORGE.at(2)),
                (A.NOBLESSE.at(2), A.GLADIATOR.at(2))),
     "Чжунли": ((A.MILLELITH,),

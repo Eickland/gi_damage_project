@@ -87,6 +87,10 @@ class PingTest(unittest.TestCase):
         self.assertAlmostEqual(stats.dmg_bonus(), 0.30)
         self.assertAlmostEqual(stats.get("dmg_bonus.skill"), 0.25)
         self.assertAlmostEqual(stats.get("dmg_bonus.burst"), 0.25)
+        ally_stats = team.stat_resolver().stats("Ли Юэ", frozenset())
+        self.assertAlmostEqual(ally_stats.dmg_bonus(), 0.30)
+        other_stats = team.stat_resolver().stats("Другой", frozenset())
+        self.assertAlmostEqual(other_stats.dmg_bonus(), 0.0)
 
         only_one = Team("тест", [
             Build(character=wearer, artifacts=(EMPYREAN,)),

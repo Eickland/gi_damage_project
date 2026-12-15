@@ -60,8 +60,8 @@ def yelan_hp_bonus(ctx) -> float:
 
 
 def yelan_a4_on(ctx) -> float:
-    """A4: 30%, с C2 — 70% активному персонажу."""
-    return 0.70 if ctx.owner_constellation() >= 2 else 0.30
+    """A4: 30%, с C2 — 60% активному персонажу."""
+    return 0.60 if ctx.owner_constellation() >= 2 else 0.30
 
 
 def yelan_a4_off(ctx) -> float:

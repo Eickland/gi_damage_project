@@ -369,8 +369,9 @@ STELLAR_SET = ArtifactSet(
 )
 
 def _empyrean_team_bonus(ctx) -> float:
-    """30% урона всей команде при резонансе Ли Юэ (2+ просветлённых)."""
-    return 0.30 if ctx.has(ENLIGHTENED_RESONANCE) else 0.0
+    """30% урона только просветлённым при резонансе Ли Юэ (2+ просветлённых)."""
+    return (0.30 if ctx.has(ENLIGHTENED_RESONANCE) and ctx.has(ENLIGHTENED)
+            else 0.0)
 
 
 EMPYREAN = ArtifactSet(
@@ -384,11 +385,13 @@ EMPYREAN = ArtifactSet(
                  source="Эмпирейское бытие 4ч: +25% урона взрыва"),
             Buff(S.DMG_BONUS, _empyrean_team_bonus, target=TEAM,
                  source="Эмпирейское бытие 4ч: +30% урона элементам "
-                        "при резонансе Ли Юэ (2+ просветлённых)"),
+                        "только просветлённым при резонансе Ли Юэ "
+                        "(2+ просветлённых)"),
         ),
     },
     note="4ч: +25% урона навыка и взрыва носителю; +30% урона всеми "
-         "элементами команде при резонансе Ли Юэ (2+ просветлённых).",
+         "элементами только просветлённым при резонансе Ли Юэ "
+         "(2+ просветлённых).",
 )
 
 ALL = {a.name: a for a in (INSTRUCTOR, VIRIDESCENT, MILLELITH, HEART_OF_FORGE,

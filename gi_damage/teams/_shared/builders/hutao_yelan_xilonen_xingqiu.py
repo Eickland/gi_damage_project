@@ -74,9 +74,9 @@ def hutao_build(phase, time_value: float) -> Build:
                  time=time_value)
 
 
-def yelan_build(time_value: float) -> Build:
+def yelan_build(time_value: float, artifacts=(EMPYREAN,)) -> Build:
     return Build(character=YELAN_COMBO_DICT["noble_burst"], constellation=0,
-                 weapon=FAV_BOW.at(5), artifacts=(NOBLESSE,),
+                 weapon=FAV_BOW.at(5), artifacts=artifacts,
                  extra_stats=stats_with_preset(YELAN_MAIN_STATS),
                  time=time_value)
 
@@ -88,7 +88,7 @@ def xilonen_build(time_value: float) -> Build:
                  time=time_value)
 
 
-def xingqiu_build(time_value: float, artifacts=(EMPYREAN,)) -> Build:
+def xingqiu_build(time_value: float, artifacts=(NOBLESSE,)) -> Build:
     return Build(character=XINGQIU_COMBO_DICT["burst_combo"], constellation=6,
                  weapon=FAV_SWORD.at(1),
                  artifacts=artifacts,
@@ -118,7 +118,8 @@ def xingqiu_phase(time_value: float):
 
 
 def make_team(name: str, rotation: str | None = None,
-              xingqiu_artifacts=(EMPYREAN,)) -> Team:
+              xingqiu_artifacts=(NOBLESSE,),
+              yelan_artifacts=(EMPYREAN,)) -> Team:
     selected = rotation or HUTAO_TEAM_ROTATIONS[TEAM_KEY]
     profile, times = resolve_rotation(
         selected,
@@ -129,7 +130,7 @@ def make_team(name: str, rotation: str | None = None,
         name=name,
         builds=[
             hutao_build(profile.phases[0], first[HUTAO_NAME]),
-            yelan_build(first[YELAN_NAME]),
+            yelan_build(first[YELAN_NAME], yelan_artifacts),
             xilonen_build(first[XILONEN_NAME]),
             xingqiu_build(first[XINGQIU_NAME], xingqiu_artifacts),
         ],

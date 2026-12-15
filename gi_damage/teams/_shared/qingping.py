@@ -32,8 +32,8 @@ HUTAO_MAIN_STATS = {
 }
 PING_MAIN_STATS = {S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466,
                    S.CRIT_VALUE: 0.622}
-QING_MAIN_STATS = {S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466,
-                   S.CRIT_VALUE: 0.622}
+QING_MAIN_STATS = {"dmg_bonus.cryo": 0.466,
+                   S.CRIT_VALUE: 0.622} #Часы на ВЭ для надежной ульты по откату
 YELAN_MAIN_STATS = {
     S.HP_PCT: 0.466,
     "dmg_bonus.hydro": 0.466,
@@ -88,7 +88,7 @@ def nicole() -> Build:
 def xingqiu() -> Build:
     return Build(character=XINGQIU_COMBO_DICT["burst_combo"], constellation=6,
                  weapon=FAV_SWORD.at(1),
-                 artifacts=(MILLELITH,),
+                 artifacts=(NOBLESSE,),
                  extra_stats=stats_with_preset(XINGQIU_MAIN_STATS))
 
 

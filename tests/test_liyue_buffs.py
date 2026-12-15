@@ -112,20 +112,22 @@ class ZhongliBuffsTest(unittest.TestCase):
 
 
 class PingVariantsTest(unittest.TestCase):
-    def test_zhongli_set_only_in_teams_without_ping(self) -> None:
-        for folder in ("hutao_xingqiu_zhongli_nicole",
-                       "hutao_xingqiu_zhongli_yelan"):
+    def test_zhongli_millelith_when_yelan_has_empyrean(self) -> None:
+        for folder in ("hutao_xingqiu_zhongli_nicole",):
             module = importlib.import_module(builds_module(folder))
             result = next(iter(module.all_teams().values())).compute()
             self.assertIn("Эмпирейское бытие",
                           result.setup["Чжунли"].artifacts)
 
-        for folder in ("hutao_ping_zhongli_yelan",
+        for folder in ("hutao_xingqiu_zhongli_yelan",
+                       "hutao_ping_zhongli_yelan",
                        "hutao_xingqiu_zhongli_ping"):
             module = importlib.import_module(builds_module(folder))
             result = next(iter(module.all_teams().values())).compute()
             self.assertNotIn("Эмпирейское бытие",
                              result.setup["Чжунли"].artifacts)
+            self.assertIn("Милеллит",
+                          result.setup["Чжунли"].artifacts)
 
     def test_all_eight_variants(self) -> None:
         for folder in PING_TEAMS:

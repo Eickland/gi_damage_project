@@ -15,4 +15,4 @@ def all_teams(rotation: str | None = None):
     return {NAME: make_qingping_team(
         NAME, xingqiu(), XINGQIU_COMBO_DICT["burst_combo"],
         XINGQIU_COMBO_DICT["burst_combo"], selected,
-        hydro_resonance=True)}
+        hydro_resonance=True,qing_millelith=True)}

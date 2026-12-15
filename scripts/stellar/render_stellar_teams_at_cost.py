@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Все отряды одной карточкой на заданном уровне инвестиций.
 
-    python -m scripts.render_teams_at_cost --cost 5
-    python -m scripts.render_teams_at_cost --cost 5 --html-only
-    python -m scripts.render_teams_at_cost --cost 5 --only vesna
+    python -m scripts.stellar.render_stellar_teams_at_cost --cost 5
+    python -m scripts.stellar.render_stellar_teams_at_cost --cost 5 --html-only
+    python -m scripts.stellar.render_stellar_teams_at_cost --cost 5 --only vesna
 
 Модель стоимости:
   * 4★-персонажи и явно бесплатные персонажи — 0 кост, всегда C6:
@@ -43,7 +43,7 @@ from gi_damage.visual.standard_invest import (
     anastasia_dd_tweak,
 )
 from gi_damage.teams.catalog import builds_module, report_groups
-from scripts.render_new_teams_pdf import pick_teams, render, to_pdf
+from scripts.stellar.render_stellar_teams_pdf import pick_teams, render, to_pdf
 from scripts.paths import STAR_TEAMS_DIR
 
 #: 0 кост, всегда C6.

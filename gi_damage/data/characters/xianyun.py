@@ -71,6 +71,12 @@ XIANYUN_KIT = Character(
         Buff("crit_value.plunge", 0.20, target=TEAM,
              requires=(PLUNGE,),
              source="Galefeather Pursuit: +10% КШ падающих атак (CV)"),
+        Buff("crit_dmg.plunge", 0.28, target=TEAM,
+             requires=(PLUNGE,),
+             source="Galefeather Pursuit: +28% КУ падающих атак"),
+        Buff("crit_value.plunge", 0.28, target=TEAM,
+             requires=(PLUNGE,),
+             source="Galefeather Pursuit: +28% КУ падающих атак (CV)"),
         Buff(f"{S.FLAT_DMG}.plunge", _a2_flat, target=TEAM,
              requires=(PLUNGE,),
              source="Consider, the Adeptus in Her Realm: +200%/400% АТК "
@@ -78,7 +84,13 @@ XIANYUN_KIT = Character(
     ),
     sources=(),
     constellations={
-        1: Constellation(number=1, name="C1"),
+        1: Constellation(number=1, name="C1",
+        buffs=(Buff("crit_dmg.plunge", 0.04, target=TEAM,
+             requires=(PLUNGE,),
+             source="C1: Galefeather Pursuit: +4% КУ падающих атак"),
+        Buff("crit_value.plunge", 0.04, target=TEAM,
+             requires=(PLUNGE,),
+             source="C1: Galefeather Pursuit: +4% КУ падающих атак (CV)"),)),
         2: Constellation(
             number=2, name="C2",
             buffs=(Buff(S.ATK_PCT, 0.20, target=SELF,
