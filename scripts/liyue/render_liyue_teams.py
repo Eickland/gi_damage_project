@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Рендер обычных карточек всех отрядов с персонажами Ли Юэ.
+"""Рендер обычных карточек отрядов с просветлёнными персонажами Ли Юэ.
 
 Скрипт сам находит отряды в ``gi_damage/teams/*/builds.py``, оставляет те,
-где есть хотя бы один персонаж фракции ``Ли Юэ``, считает их и кладёт
-HTML-страницу в отдельную папку.
+где есть хотя бы один просветлённый персонаж фракции ``Ли Юэ``, считает их
+и кладёт HTML-страницу в отдельную папку.
 
     python -m scripts.liyue.render_liyue_teams
     python -m scripts.liyue.render_liyue_teams --out liyue_html/teams.html
@@ -48,7 +48,8 @@ def discover_liyue_teams() -> List[Tuple[Team, List[str]]]:
         for team in all_teams().values():
             liyue = [b.name for b in team.builds
                      if b.character.faction == LIYUE]
-            if liyue:
+            if any(b.character.faction == LIYUE and b.character.enlightened
+                   for b in team.builds):
                 found.append((team, liyue))
     # Сначала отряды с большим числом персонажей Ли Юэ, затем по имени.
     found.sort(key=lambda item: (-len(item[1]), item[0].name))

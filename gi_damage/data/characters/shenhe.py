@@ -30,11 +30,6 @@ Q_TICK_MV_C5 = 0.704
 SHENHE_TIME = 2.8
 
 
-def _liyue_count(ctx) -> int:
-    return sum(1 for name in ctx.elements()
-               if ctx.faction(name) == LIYUE)
-
-
 def _quill(ctx) -> float:
     mv = QUILL_MV_C3 if ctx.owner_constellation() >= 3 else QUILL_MV
     return mv * ctx.own("atk")
@@ -57,7 +52,8 @@ def _c5_tick(src):
 
 
 def _enlightened_atk(ctx) -> float:
-    return 0.30 if _liyue_count(ctx) >= 2 else 0.0
+    """+30% АТК Шэнь Хэ при резонансе Ли Юэ (2+ просветлённых)."""
+    return 0.30 if ctx.has(ENLIGHTENED_RESONANCE) else 0.0
 
 
 SHENHE_KIT = Character(
@@ -65,6 +61,7 @@ SHENHE_KIT = Character(
     element="cryo",
     weapon_type="polearm",
     faction=LIYUE,
+    enlightened=True,
     default_field=OFF,
     crit_mode="balance",
     support_stats=(S.ATK_PCT, S.BASE_ATK),
@@ -113,7 +110,7 @@ SHENHE_KIT = Character(
                      requires=(ON, SHENHE_Q),
                      source="C2: +15% КУ крио активному в поле Q"),
                 Buff(S.DMG_BONUS,
-                     lambda ctx: 0.60 if _liyue_count(ctx) >= 2 else 0.0,
+                     lambda ctx: 0.60 if ctx.has(ENLIGHTENED_RESONANCE) else 0.0,
                      target=TEAM,
                      source="Обряд единения: +60% урона после E"),
             ),

@@ -48,7 +48,7 @@ class GanyuTest(unittest.TestCase):
     def test_constellations(self) -> None:
         c2 = Build(character=GANYU_KIT, constellation=2)
         ally = Character(name="Цин Пин", element="cryo", faction=LIYUE,
-                         stats={})
+                         enlightened=True, stats={})
         c2team = Team("c2", [c2, Build(character=ally)])
         self.assertAlmostEqual(
             c2team.stat_resolver().stats(GANYU_NAME, frozenset()).get(
@@ -88,7 +88,7 @@ class GanyuTest(unittest.TestCase):
         self.assertAlmostEqual(c0stats.dmg_bonus("cryo", BLOOM), 0.0)
 
         ally = Character(name="Ху Тао", element="pyro", faction=LIYUE,
-                         stats={})
+                         enlightened=True, stats={})
         duo = Team("два", [Build(character=GANYU_KIT),
                            Build(character=ally)])
         stats2 = duo.stat_resolver().stats(GANYU_NAME, frozenset())

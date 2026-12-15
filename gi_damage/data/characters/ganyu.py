@@ -29,9 +29,7 @@ GANYU_C2_EXTRA_TIME = 0.7
 
 
 def _great_unity(ctx) -> float:
-    count = sum(1 for name in ctx.elements()
-                if ctx.faction(name) == LIYUE)
-    return 0.40 if count >= 2 else 0.0
+    return 0.40 if ctx.has(ENLIGHTENED_RESONANCE) else 0.0
 
 
 def _c1(ctx) -> float:
@@ -49,9 +47,7 @@ def _c6(ctx) -> float:
 def _c2_atk(ctx) -> float:
     if ctx.owner_constellation() < 2:
         return 0.0
-    count = sum(1 for name in ctx.elements()
-                if ctx.faction(name) == LIYUE)
-    return 0.50 if count >= 2 else 0.0
+    return 0.50 if ctx.has(ENLIGHTENED_RESONANCE) else 0.0
 
 
 def _c3_q(src):
@@ -67,6 +63,7 @@ GANYU_KIT = Character(
     element="cryo",
     weapon_type="bow",
     faction=LIYUE,
+    enlightened=True,
     default_field=OFF,
     crit_mode="balance",
     support_stats=(S.ATK_PCT,),

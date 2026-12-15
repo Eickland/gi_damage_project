@@ -5,9 +5,9 @@
     python -m scripts.liyue.render_liyue_combat_cards --only hutao
     python -m scripts.liyue.render_liyue_combat_cards --team hutao_yelan_xilonen_xingqiu
 
-По умолчанию собирает все отряды, где есть персонаж Ли Юэ, и сохраняет
-``liyue_combat_cards.json`` в корень проекта — его читает gi_web как
-страницу kind="squad".
+По умолчанию собирает все отряды, где есть просветлённый персонаж Ли Юэ,
+и сохраняет ``liyue_combat_cards.json`` в корень проекта — его читает
+gi_web как страницу kind="squad".
 """
 
 from __future__ import annotations

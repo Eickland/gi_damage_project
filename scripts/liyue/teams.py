@@ -11,7 +11,11 @@ from gi_damage.data.factions import LIYUE
 
 
 def discover_liyue_folders() -> List[str]:
-    """Папки gi_damage/teams, где есть хотя бы один персонаж Ли Юэ."""
+    """Папки gi_damage/teams с хотя бы одним просветлённым персонажем Ли Юэ.
+
+    Син Цю и Ци Ци тоже из Ли Юэ, но не просветлены, поэтому отряды,
+    где они единственные представители фракции, сюда не попадают.
+    """
     found: List[str] = []
     for module_info in pkgutil.iter_modules(TEAMS.__path__):
         try:
@@ -22,7 +26,7 @@ def discover_liyue_folders() -> List[str]:
         all_teams = getattr(module, "all_teams", None)
         if all_teams is None:
             continue
-        if any(b.character.faction == LIYUE
+        if any(b.character.faction == LIYUE and b.character.enlightened
                for team in all_teams().values() for b in team.builds):
             found.append(module_info.name)
     return sorted(found)

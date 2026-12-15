@@ -159,6 +159,8 @@ CLEANSING_OFF = "cleansing_off"
 BREAKTHROUGH = "breakthrough"
 #: «Просветлённый» персонаж Ли Юэ (Enlightenment: Baneward).
 ENLIGHTENED = "enlightened"
+#: Резонанс Ли Юэ: в отряде 2+ просветлённых персонажа.
+ENLIGHTENED_RESONANCE = "enlightened_resonance"
 #: Дополнительный стак Очищения от Baneward.
 BANEWARD = "baneward"
 BANEWARD_OFF = "baneward_off"
@@ -187,6 +189,6 @@ __all__ = ["ON", "OFF", "INST", "DREAM", "FROSTGLOW",
            "FACTION_NODKRAI","FACTION_WITCHCRAFT","MOONSIGN","MOON_OMEN","WITCHCRAFT_COVEN",
            "FACTION_LIYUE","PARAMITA","ARCANE_PROJECTION","FACTION_NATLAN",
            "CLEANSING","CLEANSING_OFF","BREAKTHROUGH","ENLIGHTENED",
-           "BANEWARD","BANEWARD_OFF","PLUNGE",
+           "ENLIGHTENED_RESONANCE","BANEWARD","BANEWARD_OFF","PLUNGE",
            "FROSTFLAKE","BLOOM","AIMED","C6","SHENHE_Q","SHENHE_QUILL",
            "ESCOFFIER_C2"]

@@ -8,6 +8,7 @@ from dataclasses import replace  # noqa: F401 — для patches= в файла�
 from ...core.buffs import OTHERS, SELF, TEAM, Buff, temp
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.stats import S
+from ..factions import LIYUE
 from ..tags import *
 from ...core.sources import elemental, occ, stellar_swirl
 
@@ -15,6 +16,8 @@ QIQI_KIT = Character(
     name="Ци Ци",
     element="cryo",
     weapon_type="sword",
+    faction=LIYUE,
+    enlightened=False,
     default_field=OFF,
     polar_always=1.8,   # стаки Polestar отряду
     crit_mode="balance",

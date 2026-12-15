@@ -17,7 +17,7 @@ from gi_damage.data.characters.sucrose import (SUCROSE_KIT, HEXEREI_TEAM_DMG,
                                                HEXEREI_WITCH_DMG)
 from gi_damage.data.characters.xingqiu import (RAIN_SWORD_NAME,
                                                XINGQIU_COMBO_DICT)
-from gi_damage.data.tags import OFF
+from gi_damage.data.tags import (OFF, SUCROSE_PASSIVE, THEOSIS, VV_PYRO)
 from gi_damage.teams.hutao_nicole_sucrose_xingqiu import builds as team_mod
 
 
@@ -112,9 +112,46 @@ class TeamTest(unittest.TestCase):
         team = team_mod.make_team("тест")
         result = team.compute()
         self.assertAlmostEqual(result.rotation_time, 42.33, places=2)
-        self.assertEqual(result.factions, {"Ли Юэ": 1, "Ведьмовство": 2})
+        self.assertEqual(result.factions, {"Ли Юэ": 2, "Ведьмовство": 2})
         self.assertIn("Ведьмовство — Шабаш (2)", result.resonances)
         self.assertGreater(result.dpr, 0.0)
+
+    def test_hutao_buff_windows_follow_sample(self) -> None:
+        def sources(character):
+            return Build(character=character, constellation=1).all_sources()
+
+        def states(character):
+            return [o.state for s in sources(character)
+                    if not s.name.startswith("C1:")
+                    for o in s.occurrences]
+
+        a = states(team_mod.HUTAO_PHASE_A)
+        b = states(team_mod.HUTAO_PHASE_B)
+        # В фазе A Сахароза рассеивает только гидро: VV_PYRO и A1
+        # (SUCROSE_PASSIVE) у Ху Тао не работают. В фазе B — работают.
+        self.assertFalse(any(VV_PYRO in st for st in a))
+        self.assertFalse(any(SUCROSE_PASSIVE in st for st in a))
+        self.assertTrue(any(VV_PYRO in st for st in b))
+        self.assertTrue(any(SUCROSE_PASSIVE in st for st in b))
+        # Theosis включается не с первого удара фазы.
+        for hits in (a, b):
+            self.assertTrue(any(THEOSIS in st for st in hits))
+            self.assertTrue(any(THEOSIS not in st for st in hits))
+        # Удары после окончания E в sample физические.
+        self.assertEqual(
+            {s.name for s in sources(team_mod.HUTAO_PHASE_A)
+             if s.element == "physical"},
+            {"N2 (вне E)"},
+        )
+        self.assertEqual(
+            {s.name for s in sources(team_mod.HUTAO_PHASE_B)
+             if s.element == "physical"},
+            {"N1 (вне E)", "N2 (вне E)"},
+        )
+        blood_b = next(s for s in sources(team_mod.HUTAO_PHASE_B)
+                       if s.name == "Кровавый цветок")
+        self.assertEqual(
+            sum(o.count for o in blood_b.occurrences if OFF in o.state), 2.0)
 
 
 if __name__ == "__main__":

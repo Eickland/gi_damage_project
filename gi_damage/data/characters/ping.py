@@ -83,8 +83,7 @@ def _panorama_bonus(ctx) -> float:
 
 
 def _baneward_active(ctx) -> bool:
-    return sum(1 for name in ctx.elements()
-               if ctx.faction(name) == LIYUE) >= 2
+    return ctx.has(ENLIGHTENED_RESONANCE)
 
 
 def _baneward_atk(ctx) -> float:
@@ -120,6 +119,7 @@ PING_KIT = Character(
     element="hydro",
     weapon_type="polearm",
     faction=LIYUE,
+    enlightened=True,
     default_field=OFF,
     crit_mode="balance",
     support_stats=(S.ATK_PCT, S.BASE_ATK),
@@ -142,16 +142,17 @@ PING_KIT = Character(
              source="Сохранённая панорама: +1.6% элементального урона "
                     "за 100 АТК, максимум 40%"),
         Buff(S.ATK_PCT, _baneward_atk, target=TEAM,
-             requires=(ENLIGHTENED,),
+             requires=(ENLIGHTENED_RESONANCE, ENLIGHTENED),
              source="Enlightenment: Baneward: +30% АТК Пин и "
                     "Просветлённым"),
         Buff(S.FLAT_DMG,
              lambda ctx: _baneward_cleansing(ctx, True),
-             target=TEAM, requires=(ENLIGHTENED, BANEWARD),
+             target=TEAM, requires=(ENLIGHTENED_RESONANCE, ENLIGHTENED, BANEWARD),
              source="Baneward: дополнительный стак Очищения"),
         Buff(S.FLAT_DMG,
              lambda ctx: _baneward_cleansing(ctx, False),
-             target=TEAM, requires=(ENLIGHTENED, BANEWARD_OFF),
+             target=TEAM,
+             requires=(ENLIGHTENED_RESONANCE, ENLIGHTENED, BANEWARD_OFF),
              source="Baneward: дополнительный стак Очищения (E/Q)"),
     ),
     sources=(),

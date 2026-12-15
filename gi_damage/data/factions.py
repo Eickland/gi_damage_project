@@ -31,6 +31,12 @@
 остальных, используйте `Faction.member_tag` (он добавляется только самому
 персонажу этой фракции).
 
+Фракция и просветление (`Character.enlightened`) — разные признаки. Резонанс
+может считать не членов фракции, а просветлённых персонажей
+(`FactionResonance.counts_enlightened`). Так устроен резонанс Ли Юэ: Син Цю
+и Ци Ци из Ли Юэ, но не просветлены и в резонанс не входят. Тег состояния
+`ENLIGHTENED` при этом получает только просветлённый персонаж.
+
 Фракция без записи в `FACTIONS` допустима: персонажи в ней считаются, но
 никаких резонансных тегов не получают. Это удобно для заготовок.
 """
@@ -40,9 +46,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, FrozenSet, Mapping, Tuple
 
-from .tags import (ENLIGHTENED, FACTION_LIYUE, FACTION_NATLAN,
-                   FACTION_NODKRAI, FACTION_WITCHCRAFT, MOONSIGN,
-                   MOON_OMEN, WITCHCRAFT_COVEN)
+from .tags import (ENLIGHTENED, ENLIGHTENED_RESONANCE, FACTION_LIYUE,
+                   FACTION_NATLAN, FACTION_NODKRAI, FACTION_WITCHCRAFT,
+                   MOONSIGN, MOON_OMEN, WITCHCRAFT_COVEN)
 
 # --------------------------------------------------------------------------- #
 #  Имена фракций                                                               #
@@ -66,6 +72,9 @@ class FactionResonance:
     #: Теги, которые добавляются в состояние всех персонажей отряда.
     tags: Tuple[str, ...] = ()
     description: str = ""
+    #: Считать порог по числу просветлённых персонажей (Character.enlightened),
+    #: а не по числу членов фракции. Так работает резонанс Ли Юэ.
+    counts_enlightened: bool = False
 
     def __post_init__(self) -> None:
         if self.min_members < 1:
@@ -94,12 +103,20 @@ class Faction:
     def __post_init__(self) -> None:
         object.__setattr__(self, "resonances", tuple(self.resonances))
 
-    def active_resonances(self, count: int) -> Tuple[FactionResonance, ...]:
-        return tuple(r for r in self.resonances if r.active_at(count))
+    def active_resonances(self, count: int,
+                          enlightened_count: int = 0) -> Tuple[FactionResonance, ...]:
+        """Активные резонансы: обычные — по `count`, просветлённые — по
+        `enlightened_count`."""
+        out = []
+        for resonance in self.resonances:
+            n = enlightened_count if resonance.counts_enlightened else count
+            if resonance.active_at(n):
+                out.append(resonance)
+        return tuple(out)
 
-    def tags_at(self, count: int) -> FrozenSet[str]:
+    def tags_at(self, count: int, enlightened_count: int = 0) -> FrozenSet[str]:
         tags = set()
-        for resonance in self.active_resonances(count):
+        for resonance in self.active_resonances(count, enlightened_count):
             tags.update(resonance.tags)
         return frozenset(tags)
 
@@ -150,12 +167,23 @@ WITCHCRAFT_FACTION = Faction(
     note="Сахароза, Николь. Особые сеты и эффекты пока не добавлены.",
 )
 
-#: Ли Юэ. Фракция-регион: резонансов пока нет, есть только метка члена.
+#: Ли Юэ. Резонанс «Просветление» считается не по числу членов фракции,
+#: а по числу просветлённых персонажей (Character.enlightened): Син Цю и
+#: Ци Ци тоже из Ли Юэ, но не просветлены и в резонанс не входят.
 LIYUE_FACTION = Faction(
     name=LIYUE,
     member_tag=FACTION_LIYUE,
-    resonances=(),
-    note="Ху Тао, Син Цю. Особые резонансы/сеты фракции пока не добавлены.",
+    resonances=(
+        FactionResonance(
+            title="Просветление",
+            min_members=2,
+            tags=(ENLIGHTENED_RESONANCE,),
+            description="2+ просветлённых персонажа: работает резонанс Ли Юэ.",
+            counts_enlightened=True,
+        ),
+    ),
+    note="Ху Тао, Гань Юй, Е Лань, Чжунли, Шэнь Хэ, Сянь Юнь, Мадам Пин, "
+         "Цин Пин (просветлены), Син Цю и Ци Ци (не просветлены).",
 )
 
 #: Натлан. Пока только метка члена фракции; резонансов нет.
@@ -237,34 +265,34 @@ class FactionState:
         return tuple(resonance.label for resonance in self.top_resonances())
 
 
-def resolve_factions(members: Mapping[str, str]) -> FactionState:
+def resolve_factions(members: Mapping[str, str],
+                     enlightened: Mapping[str, bool] | None = None) -> FactionState:
     """Посчитать фракции отряда.
 
     `members` — отображение «имя персонажа в отряде -> фракция» (пустая
-    строка, если фракции нет). Возвращает теги для движка и активные
-    резонансы для отчётов.
+    строка, если фракции нет). `enlightened` — «имя -> просветлён ли»;
+    без него никто не считается просветлённым. Возвращает теги для движка
+    и активные резонансы для отчётов.
     """
+    enlightened = enlightened or {}
     counts: Dict[str, int] = {}
     for faction in members.values():
         if faction:
             counts[faction] = counts.get(faction, 0) + 1
+    enlightened_count = sum(
+        1 for name in members if enlightened.get(name, False))
 
     team_tags = set()
     member_tags: Dict[str, FrozenSet[str]] = {}
     active = []
 
-    # Метки фракций — каждому персонажу отдельно.
+    # Метки фракций и просветления — каждому персонажу отдельно.
     for name, faction_name in members.items():
-        if not faction_name:
-            continue
-        faction = FACTIONS.get(faction_name)
-        if faction is None:
-            # Незарегистрированная фракция: считаем, но резонансов нет.
-            continue
         tags = set()
-        if faction.member_tag:
+        faction = FACTIONS.get(faction_name) if faction_name else None
+        if faction is not None and faction.member_tag:
             tags.add(faction.member_tag)
-        if faction.name == LIYUE:
+        if enlightened.get(name, False):
             tags.add(ENLIGHTENED)
         if tags:
             member_tags[name] = frozenset(tags)
@@ -274,9 +302,12 @@ def resolve_factions(members: Mapping[str, str]) -> FactionState:
         faction = FACTIONS.get(faction_name)
         if faction is None:
             continue
-        for resonance in faction.active_resonances(count):
-            team_tags.update(resonance.tags)
-            active.append(ActiveResonance(faction, resonance, count))
+        for resonance in faction.resonances:
+            effective = (enlightened_count if resonance.counts_enlightened
+                         else count)
+            if resonance.active_at(effective):
+                team_tags.update(resonance.tags)
+                active.append(ActiveResonance(faction, resonance, effective))
 
     # Порядок резонансов — по имени фракции и порогу, чтобы отчёты были
     # стабильными.

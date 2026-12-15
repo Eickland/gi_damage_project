@@ -20,8 +20,10 @@ from gi_damage.data.characters.nefer import NEFER_COMBO_DICT
 from gi_damage.data.characters.nicole import NICOLE_COMBO_DICT
 from gi_damage.data.characters.sucrose import SUCROSE_COMBO_DICT
 from gi_damage.data.characters.zibai import ZIBAI_COMBO_DICT
-from gi_damage.data.factions import (NODKRAI, WITCHCRAFT, resolve_factions)
-from gi_damage.data.tags import (FACTION_NODKRAI, MOON_OMEN, MOONSIGN, ON,
+from gi_damage.data.factions import (LIYUE, NODKRAI, WITCHCRAFT,
+                                     resolve_factions)
+from gi_damage.data.tags import (ENLIGHTENED, ENLIGHTENED_RESONANCE,
+                                 FACTION_NODKRAI, MOON_OMEN, MOONSIGN, ON,
                                  WITCHCRAFT_COVEN)
 from gi_damage.data.team_buffs import lunar_outsider_buff
 from gi_damage.data.weapons import BLACKMARROW
@@ -68,6 +70,25 @@ class FactionRegistryTest(unittest.TestCase):
         self.assertEqual(st.counts, {"Неизвестная фракция": 1})
         self.assertEqual(st.team_tags, frozenset())
         self.assertEqual(st.labels(), ())
+
+    def test_liyue_resonance_counts_enlightened_not_faction(self) -> None:
+        members = {"Ху Тао": LIYUE, "Е Лань": LIYUE,
+                   "Син Цю": LIYUE, "Ци Ци": LIYUE}
+        one = resolve_factions(members, {"Ху Тао": True})
+        self.assertEqual(one.counts, {LIYUE: 4})
+        self.assertNotIn(ENLIGHTENED_RESONANCE, one.team_tags)
+        self.assertNotIn(ENLIGHTENED, one.member_tags["Син Цю"])
+        self.assertNotIn(ENLIGHTENED, one.member_tags["Ци Ци"])
+        self.assertEqual(one.labels(), ())
+
+        two = resolve_factions(
+            members,
+            {"Ху Тао": True, "Е Лань": True,
+             "Син Цю": False, "Ци Ци": False},
+        )
+        self.assertEqual(two.counts, {LIYUE: 4})
+        self.assertIn(ENLIGHTENED_RESONANCE, two.team_tags)
+        self.assertEqual(two.labels(), ("Ли Юэ — Просветление (2)",))
 
 
 class FactionGatingTest(unittest.TestCase):
@@ -132,6 +153,11 @@ class FactionGatingTest(unittest.TestCase):
 
 
 class CharacterFactionTest(unittest.TestCase):
+    def test_qiqi_is_liyue_but_not_enlightened(self) -> None:
+        from gi_damage.data.characters.qiqi import QIQI_KIT
+        self.assertEqual(QIQI_KIT.faction, LIYUE)
+        self.assertFalse(QIQI_KIT.enlightened)
+
     def test_nodkrai_members(self) -> None:
         for combo, key in (
             (COLUMBINA_COMBO_DICT, "lc_support"),

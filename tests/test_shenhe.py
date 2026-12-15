@@ -33,7 +33,7 @@ class ShenheTest(unittest.TestCase):
 
     def test_quill_and_atk(self) -> None:
         ally = Character(name="Гань Юй", element="cryo", faction=LIYUE,
-                         stats={})
+                         enlightened=True, stats={})
         team = Team("тест", [Build(character=SHENHE_KIT),
                              Build(character=ally)])
         st = team.stat_resolver().stats(

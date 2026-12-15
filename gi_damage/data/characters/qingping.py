@@ -13,7 +13,7 @@
 C1 — 4 дополнительных удара.
 
 Пассивка: средние стаки +4% урона / КШ / ВЭ на камень.
-С Ли Юэ: до 6 стаков, 75% раздаётся другим Просветлённым.
+С двумя просветлёнными: до 6 стаков, 75% раздаётся другим Просветлённым.
 C6: значения баффов ×1.5.
 """
 
@@ -47,15 +47,15 @@ BURST_MV_C5 = 4.0379
 QING_TIME = 2.5
 
 
-def _liyue_count(ctx) -> int:
-    return sum(1 for name in ctx.elements()
-               if ctx.faction(name) == LIYUE)
+def _liyue_resonance(ctx) -> bool:
+    """Резонанс Ли Юэ: 2+ просветлённых персонажа."""
+    return ctx.has(ENLIGHTENED_RESONANCE)
 
 
 def _avg_self(ctx) -> float:
-    """Средний бафф каждого стата: C0/C1, с Ли Юэ или без, C6 ×1.5."""
+    """Средний бафф каждого стата: C0/C1, с резонансом Ли Юэ или без, C6 ×1.5."""
     c = ctx.owner_constellation()
-    if _liyue_count(ctx) >= 2:
+    if _liyue_resonance(ctx):
         value = 0.209 if c >= 1 else 0.188
     else:
         value = 0.150 if c >= 1 else 0.143
@@ -63,7 +63,7 @@ def _avg_self(ctx) -> float:
 
 
 def _avg_share(ctx) -> float:
-    if _liyue_count(ctx) < 2:
+    if not _liyue_resonance(ctx):
         return 0.0
     return _avg_self(ctx) * 0.75
 
@@ -93,6 +93,7 @@ QING_KIT = Character(
     element="cryo",
     weapon_type="catalyst",
     faction=LIYUE,
+    enlightened=True,
     default_field=OFF,
     crit_mode="balance",
     support_stats=(S.ATK_PCT, S.CRIT_RATE),

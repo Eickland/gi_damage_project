@@ -72,10 +72,11 @@ class PingTest(unittest.TestCase):
             team.stat_resolver().stats(PING_NAME, frozenset()).dmg_bonus(),
             0.40)
 
-    def test_empyrean_requires_two_liyue(self) -> None:
+    def test_empyrean_requires_two_enlightened(self) -> None:
         wearer = Character(name="Носитель", element="geo", faction=LIYUE,
-                           stats={})
-        ally = Character(name="Ли Юэ", element="pyro", faction=LIYUE, stats={})
+                           enlightened=True, stats={})
+        ally = Character(name="Ли Юэ", element="pyro", faction=LIYUE,
+                         enlightened=True, stats={})
         other = Character(name="Другой", element="cryo", stats={})
         team = Team("тест", [
             Build(character=wearer, artifacts=(EMPYREAN,)),
@@ -97,7 +98,7 @@ class PingTest(unittest.TestCase):
 
     def test_baneward_tag_and_extra_stacks(self) -> None:
         hu_tao = Character(name="Ху Тао", element="pyro", faction=LIYUE,
-                           stats={})
+                           enlightened=True, stats={})
         one = Team("один", [_ping(0)])
         two = Team("два", [_ping(0), Build(character=hu_tao)])
         one_val = one.stat_resolver().stats(

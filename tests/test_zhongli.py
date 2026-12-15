@@ -60,8 +60,9 @@ class ZhongliTest(unittest.TestCase):
         team = next(iter(team_mod.all_teams().values()))
         result = team.compute()
         self.assertAlmostEqual(result.rotation_time, 43.6, places=1)
-        self.assertEqual(result.factions, {"Ли Юэ": 2, "Ведьмовство": 1})
-        self.assertEqual(result.resonances, ())
+        self.assertEqual(result.factions, {"Ли Юэ": 3, "Ведьмовство": 1})
+        self.assertEqual(result.resonances,
+                         ("Ли Юэ — Просветление (2)",))
         self.assertGreater(result.dpr, 0.0)
 
 

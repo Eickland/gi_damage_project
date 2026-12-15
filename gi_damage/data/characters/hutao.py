@@ -78,12 +78,12 @@ C6_CRIT_DMG = 1.50                  # +150% CRIT DMG
 
 
 def _liyue_resonance(ctx) -> bool:
-    return sum(1 for name in ctx.elements()
-               if ctx.faction(name) == LIYUE) >= 2
+    """Резонанс Ли Юэ: в отряде 2+ просветлённых персонажа."""
+    return ctx.has(ENLIGHTENED_RESONANCE)
 
 
 def _scatterbloom_crit(ctx) -> float:
-    """+40% CRIT DMG только при резонансе Ли Юэ."""
+    """+40% CRIT DMG только при резонансе Ли Юэ (2+ просветлённых)."""
     return 0.40 if _liyue_resonance(ctx) else 0.0
 
 
@@ -122,6 +122,7 @@ HUTAO_KIT = Character(
     element="pyro",
     weapon_type="polearm",
     faction=LIYUE,
+    enlightened=True,
     default_field=ON,
     crit_mode="balance",
     stats={
@@ -213,14 +214,14 @@ HUTAO_KIT = Character(
 #: 3 Проекции Николь за ротацию; взрыв только в первой ротации.
 #:
 #: ВНИМАНИЕ: здесь указаны только «свои» окна Ху Тао (PARAMITA) и вейпы.
-#: Отрядные баффы добавляет файл отряда:
+#: Отрядные баффы для Ху Тао в отряде Ху Тао/Син Цю/Сахароза/Николь
+#: размечены поударно в teams/hutao_nicole_sucrose_xingqiu/builds.py
+#: (HUTAO_PHASE_A / HUTAO_PHASE_B) по sample.gz:
 #:   NOBLE           — Знать 4ч (Син Цю);
-#:   VV_HYDRO/PYRO   — Изумрудная тень 4ч (Сахароза);
+#:   VV_PYRO         — Изумрудная тень 4ч (Сахароза);
 #:   TTDS_FULL       — Эпос R5 (Сахароза);
 #:   INST/SUCROSE_PASSIVE — A4/A1 Сахарозы: +20% её МС и +50 МС;
 #:   THEOSIS         — +300 АТК от Николь.
-#: См. HUTAO_TAGS и hutao_phase() в
-#: teams/hutao_nicole_sucrose_xingqiu/builds.py.
 def _hutao_sources(*, with_burst: bool, blood_vape: float,
                    blood_plain: float, liyue: bool = True):
     na_mult = NA_LIYUE_MULT if liyue else 1.0
@@ -276,7 +277,7 @@ HUTAO_COMBO_DICT = {
         sources=_hutao_sources(with_burst=False, blood_vape=3.0,
                                blood_plain=1.0),
     ),
-    # Без 2+ персонажей Ли Юэ Enlightenment не работает.
+    # Без 2+ просветлённых персонажей резонанс Ли Юэ не работает.
     "c1_q_no_liyue": with_rotation(
         HUTAO_KIT,
         sources=_hutao_sources(with_burst=True, blood_vape=2.0,

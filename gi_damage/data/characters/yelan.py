@@ -78,6 +78,7 @@ YELAN_KIT = Character(
     element="hydro",
     weapon_type="bow",
     faction=LIYUE,
+    enlightened=True,
     default_field=OFF,
     crit_mode="balance",
     support_stats=(S.HP_PCT, S.FLAT_HP),

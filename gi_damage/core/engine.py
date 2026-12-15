@@ -313,7 +313,10 @@ class Team:
     def faction_state(self):
         """Фракции отряда и их резонансные теги (см. data/factions.py)."""
         from ..data.factions import resolve_factions
-        return resolve_factions({b.name: b.character.faction for b in self.builds})
+        return resolve_factions(
+            {b.name: b.character.faction for b in self.builds},
+            enlightened={b.name: b.character.enlightened for b in self.builds},
+        )
 
     def stat_resolver(self) -> "StatResolver":
         """Разрешитель статов с учётом фракций/резонансов отряда."""

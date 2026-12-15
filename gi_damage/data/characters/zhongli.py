@@ -45,8 +45,7 @@ ZHONGLI_TIME = 1.6                # hE, с
 
 def empyrean_res_shred(ctx) -> float:
     """0.25% RES за 1000 HP, максимум 10%; только при резонансе Ли Юэ."""
-    if sum(1 for name in ctx.elements()
-           if ctx.faction(name) == LIYUE) < 2:
+    if not ctx.has(ENLIGHTENED_RESONANCE):
         return 0.0
     return min(EMPYREAN_RES_MAX, 0.0025 * ctx.own("hp") / 1000.0)
 
@@ -59,6 +58,7 @@ ZHONGLI_KIT = Character(
     element="geo",
     weapon_type="polearm",
     faction=LIYUE,
+    enlightened=True,
     default_field=OFF,
     crit_mode="balance",
     stats={

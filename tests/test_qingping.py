@@ -36,7 +36,7 @@ class QingPingTest(unittest.TestCase):
 
     def test_avg_buffs_and_c1(self) -> None:
         ally = Character(name="Ху Тао", element="pyro", faction=LIYUE,
-                         stats={})
+                         enlightened=True, stats={})
         team = Team("тест", [Build(character=QING_KIT),
                              Build(character=ally)])
         stats = team.stat_resolver().stats(QING_NAME, frozenset())
@@ -55,7 +55,7 @@ class QingPingTest(unittest.TestCase):
 
     def test_enlightened_and_c6(self) -> None:
         ally = Character(name="Ху Тао", element="pyro", faction=LIYUE,
-                         stats={})
+                         enlightened=True, stats={})
         state = Team("тест", [Build(character=QING_KIT)]).faction_state()
         self.assertIn(ENLIGHTENED, state.member_tags[QING_NAME])
         c6 = Build(character=QING_KIT, constellation=6)

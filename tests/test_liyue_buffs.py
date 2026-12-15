@@ -42,7 +42,8 @@ class HuTaoBuffsTest(unittest.TestCase):
                                CHARGED_MV * CA_LIYUE_MULT)
 
     def test_crit_rate_for_enlightened(self) -> None:
-        ally = Character(name="Е Лань", element="hydro", faction=LIYUE, stats={})
+        ally = Character(name="Е Лань", element="hydro", faction=LIYUE,
+                         enlightened=True, stats={})
         team = Team("Ху Тао", [Build(character=HUTAO_KIT),
                                Build(character=ally)])
         stats = team.stat_resolver().stats("Е Лань", frozenset())
@@ -94,7 +95,8 @@ class YelanBuffsTest(unittest.TestCase):
 
 class ZhongliBuffsTest(unittest.TestCase):
     def test_empyrean_and_constellations(self) -> None:
-        ally = Character(name="Ли Юэ", element="pyro", faction=LIYUE, stats={})
+        ally = Character(name="Ли Юэ", element="pyro", faction=LIYUE,
+                         enlightened=True, stats={})
         build = Build(character=ZHONGLI_COMBO_DICT["hold_e"],
                       constellation=6)
         team = Team("Чжунли", [build, Build(character=ally)])

@@ -25,12 +25,14 @@ from gi_damage.data.characters.xingqiu import (C0_COST as XINGQIU_C0_COST,
                                                XINGQIU_KIT, XINGQIU_NAME,
                                                RARITY as XINGQIU_RARITY)
 from gi_damage.data.factions import LIYUE, resolve_factions
-from gi_damage.data.tags import FACTION_LIYUE, OFF, ON, PARAMITA
+from gi_damage.data.tags import (ENLIGHTENED, ENLIGHTENED_RESONANCE,
+                                 FACTION_LIYUE, OFF, ON, PARAMITA)
 
 
 class HuTaoTest(unittest.TestCase):
     def test_base_and_faction(self) -> None:
         self.assertEqual(HUTAO_KIT.faction, LIYUE)
+        self.assertTrue(HUTAO_KIT.enlightened)
         self.assertEqual(HUTAO_KIT.element, "pyro")
         self.assertEqual(HUTAO_KIT.weapon_type, "polearm")
         self.assertEqual(HUTAO_RARITY, 5)
@@ -71,7 +73,8 @@ class HuTaoTest(unittest.TestCase):
 
 class XingqiuTest(unittest.TestCase):
     def test_base_and_faction(self) -> None:
-        self.assertEqual(XINGQIU_KIT.faction, "")
+        self.assertEqual(XINGQIU_KIT.faction, LIYUE)
+        self.assertFalse(XINGQIU_KIT.enlightened)
         self.assertEqual(XINGQIU_KIT.element, "hydro")
         self.assertEqual(XINGQIU_KIT.weapon_type, "sword")
         self.assertEqual(XINGQIU_RARITY, 4)
@@ -121,12 +124,27 @@ class XingqiuTest(unittest.TestCase):
 
 
 class LiyueFactionTest(unittest.TestCase):
-    def test_xingqiu_does_not_count_for_liyue(self) -> None:
-        state = resolve_factions({"Ху Тао": LIYUE, "Син Цю": ""})
-        self.assertEqual(state.counts, {LIYUE: 1})
+    def test_xingqiu_is_liyue_but_not_enlightened(self) -> None:
+        state = resolve_factions(
+            {"Ху Тао": LIYUE, "Син Цю": LIYUE},
+            {"Ху Тао": True, "Син Цю": False},
+        )
+        self.assertEqual(state.counts, {LIYUE: 2})
         self.assertEqual(state.team_tags, frozenset())
         self.assertEqual(state.labels(), ())
-        self.assertNotIn("Син Цю", state.member_tags)
+        self.assertIn(ENLIGHTENED, state.member_tags["Ху Тао"])
+        self.assertIn(FACTION_LIYUE, state.member_tags["Ху Тао"])
+        self.assertEqual(state.member_tags["Син Цю"],
+                         frozenset({FACTION_LIYUE}))
+
+    def test_two_enlightened_enable_liyue_resonance(self) -> None:
+        state = resolve_factions(
+            {"Ху Тао": LIYUE, "Е Лань": LIYUE},
+            {"Ху Тао": True, "Е Лань": True},
+        )
+        self.assertEqual(state.counts, {LIYUE: 2})
+        self.assertIn(ENLIGHTENED_RESONANCE, state.team_tags)
+        self.assertEqual(state.labels(), ("Ли Юэ — Просветление (2)",))
 
 
 if __name__ == "__main__":

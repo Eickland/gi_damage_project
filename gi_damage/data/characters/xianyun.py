@@ -51,6 +51,7 @@ XIANYUN_KIT = Character(
     element="anemo",
     weapon_type="catalyst",
     faction=LIYUE,
+    enlightened=True,
     default_field=OFF,
     crit_mode="balance",
     support_stats=(S.ATK_PCT, S.BASE_ATK),
