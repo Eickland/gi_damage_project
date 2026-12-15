@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.data.tags import (BANEWARD_OFF, CLEANSING_OFF,
                                  VODYA_LEAD_ELEM)
-from gi_damage.teams.ganyu_qingping_ping_vodya import builds as mod
+from gi_damage.teams.ganyu.ganyu_qingping_ping_vodya import builds as mod
 
 
 def _tag_count(build, tag: str) -> float:

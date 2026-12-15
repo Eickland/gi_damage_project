@@ -16,7 +16,7 @@ from gi_damage.data.characters.citlali import (CITLALI_COMBO_DICT,
                                                CITLALI_KIT, CITLALI_NAME,
                                                FROST_HURRICANE_EM)
 from gi_damage.data.factions import NATLAN
-from gi_damage.teams.hutao_yelan_citlali_xingqiu import builds as team_mod
+from gi_damage.teams.hutao.hutao_yelan_citlali_xingqiu import builds as team_mod
 
 
 class CitlaliTest(unittest.TestCase):

@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gi_damage.data.characters.fischl import (FISCHL_COMBO_DICT, FISCHL_KIT,
                                                FISCHL_NAME)
 from gi_damage.data.characters.mona import MONA_COMBO_DICT, MONA_NAME
-from gi_damage.teams.hutao_yelan_mona_fischl import builds as team_mod
+from gi_damage.teams.hutao.hutao_yelan_mona_fischl import builds as team_mod
 
 
 class FischlTest(unittest.TestCase):

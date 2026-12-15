@@ -10,8 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.core.engine import StatResolver
 from gi_damage.core.stats import S, Stats
-from gi_damage.teams.mitya_diona_sucrose_valera import builds as mitya_team
-from gi_damage.teams.mizuki_faruzan_cmc_odette import builds as faruzan_team
+from gi_damage.teams.mitya.mitya_diona_sucrose_valera import builds as mitya_team
+from gi_damage.teams.mizuki.mizuki_faruzan_cmc_odette import builds as faruzan_team
 from gi_damage.visual.combat_card import (max_buff_state, substat_counts,
                                           team_states, _crit_pair)
 

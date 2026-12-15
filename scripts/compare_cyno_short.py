@@ -12,6 +12,7 @@ import inspect
 from contextlib import contextmanager
 
 from gi_damage.data.characters.cyno import CYNO_COMBO_DICT, CYNO_SC_SHORT_TIME
+from gi_damage.teams.catalog import builds_module
 
 TEAMS = (
     "cyno_anastasia_danika_odette",
@@ -45,7 +46,7 @@ def short_cyno(mod):
 
 def main() -> int:
     for team_mod in TEAMS:
-        mod = importlib.import_module(f"gi_damage.teams.{team_mod}.builds")
+        mod = importlib.import_module(builds_module(team_mod))
         name = next(iter(mod.all_teams()))
         params = inspect.signature(mod.make_team).parameters
         print(f"\n=== {name} ===")

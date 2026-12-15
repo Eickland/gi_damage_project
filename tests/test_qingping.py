@@ -16,6 +16,7 @@ from gi_damage.data.characters.qingping import (QING_COMBO_DICT, QING_KIT,
                                                 QING_NAME)
 from gi_damage.data.factions import LIYUE
 from gi_damage.data.tags import ENLIGHTENED
+from gi_damage.teams.catalog import builds_module
 
 TEAMS = (
     "hutao_ping_qingping_yelan",
@@ -67,7 +68,7 @@ class QingPingTest(unittest.TestCase):
 class QingPingTeamsTest(unittest.TestCase):
     def test_four_teams(self) -> None:
         for folder in TEAMS:
-            module = importlib.import_module(f"gi_damage.teams.{folder}.builds")
+            module = importlib.import_module(builds_module(folder))
             team = next(iter(module.all_teams().values()))
             result = team.compute()
             self.assertIn(QING_NAME, result.characters)

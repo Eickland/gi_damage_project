@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gi_damage.teams.hutao_yelan_xilonen_xingqiu import builds as team_mod
+from gi_damage.teams.hutao.hutao_yelan_xilonen_xingqiu import builds as team_mod
 from gi_damage.visual.cards import CSS, _character_column
 from gi_damage.visual.icons import IconStore
 

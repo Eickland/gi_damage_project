@@ -18,7 +18,7 @@ from gi_damage.data.characters.sucrose import (SUCROSE_KIT, HEXEREI_TEAM_DMG,
 from gi_damage.data.characters.xingqiu import (RAIN_SWORD_NAME,
                                                XINGQIU_COMBO_DICT)
 from gi_damage.data.tags import (OFF, SUCROSE_PASSIVE, THEOSIS, VV_PYRO)
-from gi_damage.teams.hutao_nicole_sucrose_xingqiu import builds as team_mod
+from gi_damage.teams.hutao.hutao_nicole_sucrose_xingqiu import builds as team_mod
 
 
 class XingqiuC6Test(unittest.TestCase):

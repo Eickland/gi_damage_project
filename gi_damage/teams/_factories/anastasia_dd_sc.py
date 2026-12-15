@@ -11,7 +11,7 @@
 Фабрика принимает тройку саппортов и возвращает готовый набор атрибутов
 модуля ``builds.py``: ``make_team``, ``all_teams``, ``team_name``,
 ``anastasia_build``, ``<support>_build``, ``VARIANTS`` и т. п. Тонкие
-модули в ``gi_damage/teams/<slug>/builds.py`` создаются генератором
+модули в ``gi_damage/teams/<dd>/<slug>/builds.py`` создаются генератором
 ``scripts/generate_teams.py``.
 
 Почему фабрика, а не 30 копий: у всех отрядов одна и та же ротация

@@ -37,6 +37,7 @@ from gi_damage.visual.rosters import ROSTER_CSS
 from gi_damage.visual.search import SEARCH_CSS
 from gi_damage.visual.search import render_plan
 from gi_damage.visual.standard_invest import standard_plan
+from gi_damage.teams.catalog import builds_module
 from scripts.stellar.render_stellar_rosters import EXTRA_CSS, SharedIconStore, team_list
 from scripts.paths import STAR_TEAMS_DIR
 
@@ -55,7 +56,7 @@ def store_index(store: SharedIconStore, uri: str) -> int:
 
 def compute_team(d: str, budget: int, text: bool) -> dict:
     """План отряда d → {name, dps, top, cost, card}; card — HTML с иконками внутри."""
-    mod = importlib.import_module(f"gi_damage.teams.{d}.builds")
+    mod = importlib.import_module(builds_module(d))
     plan, base = standard_plan(mod, budget=budget)
     r0 = base.compute()
     if text:

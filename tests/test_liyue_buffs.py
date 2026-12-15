@@ -20,6 +20,7 @@ from gi_damage.data.characters.yelan import YELAN_COMBO_DICT, YELAN_KIT, YELAN_N
 from gi_damage.data.characters.zhongli import ZHONGLI_COMBO_DICT, ZHONGLI_NAME
 from gi_damage.data.factions import LIYUE
 from gi_damage.data.tags import OFF, ON
+from gi_damage.teams.catalog import builds_module
 
 PING_TEAMS = (
     "hutao_ping_zhongli_yelan",
@@ -114,21 +115,21 @@ class PingVariantsTest(unittest.TestCase):
     def test_zhongli_set_only_in_teams_without_ping(self) -> None:
         for folder in ("hutao_xingqiu_zhongli_nicole",
                        "hutao_xingqiu_zhongli_yelan"):
-            module = importlib.import_module(f"gi_damage.teams.{folder}.builds")
+            module = importlib.import_module(builds_module(folder))
             result = next(iter(module.all_teams().values())).compute()
             self.assertIn("Эмпирейское бытие",
                           result.setup["Чжунли"].artifacts)
 
         for folder in ("hutao_ping_zhongli_yelan",
                        "hutao_xingqiu_zhongli_ping"):
-            module = importlib.import_module(f"gi_damage.teams.{folder}.builds")
+            module = importlib.import_module(builds_module(folder))
             result = next(iter(module.all_teams().values())).compute()
             self.assertNotIn("Эмпирейское бытие",
                              result.setup["Чжунли"].artifacts)
 
     def test_all_eight_variants(self) -> None:
         for folder in PING_TEAMS:
-            module = importlib.import_module(f"gi_damage.teams.{folder}.builds")
+            module = importlib.import_module(builds_module(folder))
             teams = module.all_teams()
             self.assertEqual(len(teams), 1)
             result = next(iter(teams.values())).compute()

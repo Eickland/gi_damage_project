@@ -1,7 +1,7 @@
 """Стандартные ростеры отряда: созвездия, оружие и артефакты КАЖДОГО персонажа.
 
     from gi_damage.visual.standard_rosters import run_standard
-    from gi_damage.teams.<отряд> import builds
+    from gi_damage.teams.<dd>.<отряд> import builds
     run_standard(builds, sys.argv[1:])          # → <папка отряда>/rosters.html
 
 База — первая команда из builds.all_teams(). Для каждого персонажа и каждой

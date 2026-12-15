@@ -50,7 +50,7 @@ def main() -> int:
     for supports in TEAMS:
         folder = slug(supports)
         try:
-            mod = importlib.import_module(f"gi_damage.teams.{folder}.builds")
+            mod = importlib.import_module(catalog.builds_module(folder))
             teams = mod.all_teams()
             if len(teams) != 1:
                 errors.append(f"{folder}: all_teams() вернул {len(teams)} команд")

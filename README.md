@@ -84,13 +84,14 @@ docs/         планы, исследования, скриншоты и поя
 [gi_damage/teams/README.md](gi_damage/teams/README.md).
 Фабричные обёртки создаются из каталога командой
 `python -m scripts.generate_teams`; `--check` сверяет их с каталогом.
+Отряды разложены по папкам ДД: `gi_damage/teams/<dd>/<slug>/`.
 
 ---
 
 ## 3. Быстрый старт
 
 ```python
-from gi_damage.teams.mizuki_sucrose_cmc_odette.builds import all_teams
+from gi_damage.teams.mizuki.mizuki_sucrose_cmc_odette.builds import all_teams
 from gi_damage.core.report import team_summary, source_breakdown
 
 for name, team in all_teams().items():

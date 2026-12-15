@@ -9,7 +9,8 @@
 Единственный источник существования отрядов — ``gi_damage/teams/catalog.py``.
 Генератор не подбирает составы: он берёт записи с ``generated=True``,
 проверяет их по метаданным семейства из фабрики и создаёт/обновляет
-``__init__.py``, ``builds.py`` и ``rosters.py`` в папке отряда.
+``__init__.py``, ``builds.py`` и ``rosters.py`` в папке
+``gi_damage/teams/<dd>/<slug>/``.
 """
 
 from __future__ import annotations
@@ -57,7 +58,7 @@ def _builds_source(entry: catalog.TeamEntry, family: TeamFamily) -> str:
 
 from __future__ import annotations
 
-from ..{factory} import make_module
+from ...{factory} import make_module
 
 globals().update(make_module(({names})))
 '''
@@ -75,9 +76,9 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
-from gi_damage.teams.{entry.slug} import builds
+from {entry.package} import builds
 from gi_damage.visual.standard_rosters import run_standard
 
 
@@ -92,6 +93,10 @@ if __name__ == "__main__":
 
 def _init_source(entry: catalog.TeamEntry, family: TeamFamily) -> str:
     return f'"""{_title(entry, family)}."""\n'
+
+
+def team_dir(entry: catalog.TeamEntry) -> Path:
+    return TEAMS_DIR / entry.dd_folder / entry.slug
 
 
 def expected_files(entry: catalog.TeamEntry, family: TeamFamily) -> dict[str, str]:
@@ -162,7 +167,7 @@ def check_generated(
     errors = validate_catalog(cache)
     selected = tuple(entries) if entries is not None else catalog.generated_entries()
     for entry in catalog.all_entries():
-        path = TEAMS_DIR / entry.slug / "builds.py"
+        path = team_dir(entry) / "builds.py"
         if (not entry.generated and path.is_file()
                 and MARKER in path.read_text(encoding="utf-8")):
             errors.append(
@@ -179,7 +184,7 @@ def check_generated(
             errors.append(f"{entry.slug}: {exc}")
             continue
         family, _module = cache[entry.family]
-        folder = TEAMS_DIR / entry.slug
+        folder = team_dir(entry)
         for filename, expected in expected_files(entry, family).items():
             path = folder / filename
             if not path.is_file():
@@ -204,7 +209,7 @@ def write_generated(
         if entry.family not in cache:
             cache[entry.family] = load_family(entry.family)
         family, _module = cache[entry.family]
-        folder = TEAMS_DIR / entry.slug
+        folder = team_dir(entry)
         folder.mkdir(parents=True, exist_ok=True)
         for filename, content in expected_files(entry, family).items():
             path = folder / filename

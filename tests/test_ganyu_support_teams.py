@@ -9,6 +9,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from gi_damage.teams.catalog import builds_module
+
 TEAMS = (
     "ganyu_zhongli_ping_vodya",
     "ganyu_zhongli_ping_qingping",
@@ -19,8 +21,7 @@ TEAMS = (
 class GanyuSupportTeamsTest(unittest.TestCase):
     def test_teams(self) -> None:
         for folder in TEAMS:
-            mod = importlib.import_module(
-                f"gi_damage.teams.{folder}.builds")
+            mod = importlib.import_module(builds_module(folder))
             team = next(iter(mod.all_teams().values()))
             result = team.compute()
             self.assertEqual(len(result.characters), 4)

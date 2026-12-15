@@ -27,7 +27,7 @@ from gi_damage.data.tags import (ENLIGHTENED, ENLIGHTENED_RESONANCE,
                                  WITCHCRAFT_COVEN)
 from gi_damage.data.team_buffs import lunar_outsider_buff
 from gi_damage.data.weapons import BLACKMARROW
-from gi_damage.teams.zibai_linnea_columbina_illuga import builds as zibai_team
+from gi_damage.teams.zibai.zibai_linnea_columbina_illuga import builds as zibai_team
 
 
 def _build(name: str, faction: str = "", **kwargs) -> Build:

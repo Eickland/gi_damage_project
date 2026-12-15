@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.data.tags import SHENHE_Q, SHENHE_QUILL
-from gi_damage.teams.ganyu_shenhe_ping_vodya import builds as mod
+from gi_damage.teams.ganyu.ganyu_shenhe_ping_vodya import builds as mod
 
 
 def _count(build, tag):

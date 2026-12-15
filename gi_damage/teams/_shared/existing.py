@@ -21,8 +21,7 @@ def _non_factory_teams() -> Iterator[Team]:
         if entry.generated or entry.family:
             continue
         try:
-            builds = importlib.import_module(
-                f"gi_damage.teams.{entry.slug}.builds")
+            builds = importlib.import_module(entry.builds_module)
         except Exception:
             continue
         yield from builds.all_teams().values()

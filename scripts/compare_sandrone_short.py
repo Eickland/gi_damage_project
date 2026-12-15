@@ -11,6 +11,7 @@ import importlib
 from contextlib import contextmanager
 
 from gi_damage.data.characters.sandrone import SANDRONE_COMBO_DICT, SANDRONE_ONE_CA_TIME
+from gi_damage.teams.catalog import builds_module
 
 TEAMS = (
     "sandrone_anastasia_danika_odette",
@@ -41,7 +42,7 @@ def short_sandrone(mod):
 
 def main() -> int:
     for team_mod in TEAMS:
-        mod = importlib.import_module(f"gi_damage.teams.{team_mod}.builds")
+        mod = importlib.import_module(builds_module(team_mod))
         print(f"\n=== {mod.BASE_NAME} ===")
         print(f"{'Сандроне':>9} | {'обычное ДПС':>12} | {'без 1 CA ДПС':>12} | {'разница':>8} | ротация")
         for c in CONSTELLATIONS:

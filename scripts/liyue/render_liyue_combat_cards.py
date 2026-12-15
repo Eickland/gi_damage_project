@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from gi_damage.visual.combat_card import build_cards, save_cards
 from gi_damage.visual.icons import IconStore
+from gi_damage.teams.catalog import builds_module
 from scripts.liyue.teams import discover_liyue_folders
 from scripts.paths import LIYUE_DIR
 
@@ -28,7 +29,7 @@ DEFAULT_OUT = LIYUE_DIR / "liyue_combat_cards.json"
 
 
 def load_team(folder: str):
-    module = importlib.import_module(f"gi_damage.teams.{folder}.builds")
+    module = importlib.import_module(builds_module(folder))
     teams = module.all_teams() if hasattr(module, "all_teams") else {}
     if not teams:
         raise RuntimeError(f"{folder}: all_teams() вернул пусто")
@@ -41,7 +42,8 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--team", action="append", dest="teams",
-                        help="папка в gi_damage/teams (можно несколько раз)")
+                        help="слаг отряда в gi_damage/teams/<dd>/ "
+                             "(можно несколько раз)")
     parser.add_argument("--only", default=None,
                         help="только отряды, в имени папки которых есть подстрока")
     parser.add_argument("--list", action="store_true",

@@ -17,7 +17,7 @@ from gi_damage.data.characters.zhongli import (DOMINANCE_OF_EARTH_HP,
                                                ZHONGLI_KIT, ZHONGLI_NAME)
 from gi_damage.data.factions import LIYUE
 from gi_damage.data.tags import NOBLE
-from gi_damage.teams.hutao_xingqiu_zhongli_nicole import builds as team_mod
+from gi_damage.teams.hutao.hutao_xingqiu_zhongli_nicole import builds as team_mod
 
 
 class ZhongliTest(unittest.TestCase):

@@ -8,7 +8,7 @@
 На странице есть общий фильтр: включение/исключение персонажей кликом по
 имени, состояние хранится в URL (`?inc=…&exc=…`).
 
-Текстовый вывод (python -m gi_damage.teams.<отряд>.rosters) работает как раньше.
+Текстовый вывод (python -m gi_damage.teams.<dd>.<отряд>.rosters) работает как раньше.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.visual import IconStore, save_cards, save_png
+from gi_damage.teams.catalog import builds_module
 from scripts.paths import STAR_TEAMS_DIR
 
 
@@ -28,13 +29,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--team", default="mizuki_sucrose_cmc_odette",
-                    help="папка в gi_damage/teams с модулем builds.py")
+                    help="слаг отряда в gi_damage/teams/<dd>/")
     ap.add_argument("--out", default=STAR_TEAMS_DIR / "cards.html")
     ap.add_argument("--columns", type=int, default=2)
     ap.add_argument("--png", action="store_true", help="также сохранить PNG")
     args = ap.parse_args()
 
-    builds = importlib.import_module(f"gi_damage.teams.{args.team}.builds")
+    builds = importlib.import_module(builds_module(args.team))
     results = [t.compute() for t in builds.all_teams().values()]
 
     store = IconStore()

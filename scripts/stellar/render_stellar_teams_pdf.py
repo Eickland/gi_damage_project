@@ -38,7 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.data.baseline import baseline_team
-from gi_damage.teams.catalog import report_groups
+from gi_damage.teams.catalog import builds_module, report_groups
 from gi_damage.visual import IconStore
 from gi_damage.visual.cards import CSS, SCROLL_JS, fmt, render_card
 from gi_damage.visual.filters import FILTER_CSS, FILTER_HTML, FILTER_JS
@@ -141,7 +141,7 @@ def collect(pick: int | None = None, baseline: bool = False):
         for entry in entries:
             folder, func = entry.slug, entry.function
             try:
-                module = importlib.import_module(f"gi_damage.teams.{folder}.builds")
+                module = importlib.import_module(builds_module(folder))
                 teams = pick_teams(getattr(module, func)(), pick)
                 results = []
                 for team in teams.values():

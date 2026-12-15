@@ -20,6 +20,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from ..core.engine import Team
 from ..data.artifacts_presets import ARTIFACT_PRESETS, PRESET_ORDER
+from ..teams import catalog
 from . import standard_rosters as SR
 from .combat_card import build_team_card, detect_substat_preset
 from .icons import IconStore
@@ -39,7 +40,7 @@ def _module(team_id: str):
         module = _module_cache.get(team_id)
         if module is not None:
             return module
-    module = importlib.import_module(f"gi_damage.teams.{team_id}.builds")
+    module = importlib.import_module(catalog.builds_module(team_id))
     with _lock:
         _module_cache[team_id] = module
     return module

@@ -13,7 +13,7 @@ from gi_damage.core.entities import Build
 from gi_damage.data.characters.escoffier import (ESCOFFIER_COMBO_DICT,
                                                   ESCOFFIER_KIT,
                                                   ESCOFFIER_NAME)
-from gi_damage.teams.ganyu_escoffier_ping_vodya import builds as team_mod
+from gi_damage.teams.ganyu.ganyu_escoffier_ping_vodya import builds as team_mod
 
 
 class EscoffierTest(unittest.TestCase):

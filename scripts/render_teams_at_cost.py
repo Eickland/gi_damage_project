@@ -42,7 +42,7 @@ from gi_damage.visual.standard_invest import (
     _maker,
     anastasia_dd_tweak,
 )
-from gi_damage.teams.catalog import report_groups
+from gi_damage.teams.catalog import builds_module, report_groups
 from scripts.render_new_teams_pdf import pick_teams, render, to_pdf
 from scripts.paths import STAR_TEAMS_DIR
 
@@ -176,7 +176,7 @@ def main() -> int:
             if args.only and args.only not in folder:
                 continue
             try:
-                mod = importlib.import_module(f"gi_damage.teams.{folder}.builds")
+                mod = importlib.import_module(builds_module(folder))
                 teams = pick_teams(getattr(mod, func)(), 0)
                 team = next(iter(teams.values()))
                 result, base_cost, spent = _best_at_cost(team, mod, args.cost, args.beam)

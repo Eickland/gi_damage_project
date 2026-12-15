@@ -36,7 +36,7 @@ from gi_damage.visual.filters import FILTER_CSS, FILTER_HTML, FILTER_JS
 from gi_damage.visual.icons import IconStore
 from gi_damage.visual.rosters import ROSTER_CSS, RosterBook, render_roster, render_swaps
 from gi_damage.visual.standard_rosters import add_standard_sections
-from gi_damage.teams.catalog import report_groups
+from gi_damage.teams.catalog import builds_module, report_groups, rosters_module
 from scripts.stellar.render_stellar_teams_pdf import SharedIconStore
 from scripts.paths import STAR_TEAMS_DIR
 
@@ -88,9 +88,9 @@ def team_list(only: str | None):
 
 def build_team(d: str):
     """(база TeamResult, RosterBook) для отряда d."""
-    builds = importlib.import_module(f"gi_damage.teams.{d}.builds")
+    builds = importlib.import_module(builds_module(d))
     try:
-        rosters = importlib.import_module(f"gi_damage.teams.{d}.rosters")
+        rosters = importlib.import_module(rosters_module(d))
     except ImportError:
         rosters = None
     base = next(iter(builds.all_teams().values()))

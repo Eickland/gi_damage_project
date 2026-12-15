@@ -24,6 +24,7 @@ if str(ROOT) not in sys.path:
 
 from gi_damage.core.engine import Team
 from gi_damage.data.factions import LIYUE
+from gi_damage.teams.catalog import builds_module
 from gi_damage.visual import IconStore
 from gi_damage.visual.cards import render_page
 from scripts.paths import LIYUE_DIR
@@ -38,8 +39,7 @@ def discover_liyue_teams() -> List[Tuple[Team, List[str]]]:
     found: List[Tuple[Team, List[str]]] = []
     for folder in discover_liyue_folders():
         try:
-            module = importlib.import_module(
-                f"gi_damage.teams.{folder}.builds")
+            module = importlib.import_module(builds_module(folder))
         except ModuleNotFoundError:
             continue
         all_teams = getattr(module, "all_teams", None)

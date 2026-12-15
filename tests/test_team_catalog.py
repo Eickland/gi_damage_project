@@ -1,4 +1,4 @@
-"""Проверки структуры: единый каталог и отсутствие связей «отряд → отряд»."""
+"""Проверки структуры: каталог, папки по ДД и отсутствие связей «отряд → отряд»."""
 
 from __future__ import annotations
 
@@ -16,8 +16,10 @@ from scripts.generate_teams import check_generated, load_family
 ROOT = Path(__file__).resolve().parents[1]
 TEAMS_DIR = ROOT / "gi_damage" / "teams"
 TEAM_DIRS = {
-    path.name: path for path in TEAMS_DIR.iterdir()
-    if path.is_dir() and (path / "builds.py").is_file()
+    path.parent.name: path.parent
+    for dd_dir in TEAMS_DIR.iterdir()
+    if dd_dir.is_dir() and not dd_dir.name.startswith("_")
+    for path in dd_dir.glob("*/builds.py")
 }
 
 
@@ -27,6 +29,18 @@ class TeamCatalogTest(unittest.TestCase):
         slugs = [entry.slug for entry in entries]
         self.assertEqual(len(slugs), len(set(slugs)), "дубли в каталоге")
         self.assertEqual(set(slugs), set(TEAM_DIRS))
+        dd_folders = {
+            path.name for path in TEAMS_DIR.iterdir()
+            if path.is_dir() and not path.name.startswith("_")
+        }
+        self.assertEqual(dd_folders, set(catalog.DD_FOLDERS.values()))
+        self.assertEqual(
+            len(catalog.DD_FOLDERS), len(set(catalog.DD_FOLDERS.values())),
+            "разные ДД не должны вести в одну папку",
+        )
+        for folder in dd_folders:
+            self.assertTrue(
+                (TEAMS_DIR / folder / "__init__.py").is_file(), folder)
         for group in catalog.CATALOG:
             self.assertTrue(group.title)
             self.assertTrue(group.entries)
@@ -48,11 +62,21 @@ class TeamCatalogTest(unittest.TestCase):
 
     def test_every_entry_resolves(self) -> None:
         for entry in catalog.all_entries():
-            module = importlib.import_module(
-                f"gi_damage.teams.{entry.slug}.builds")
+            self.assertTrue(
+                (TEAMS_DIR / entry.dd_folder / entry.slug / "builds.py").is_file(),
+                entry.slug,
+            )
+            module = importlib.import_module(entry.builds_module)
             builder = getattr(module, entry.function)
             teams = builder()
             self.assertTrue(teams, entry.slug)
+            for team in teams.values():
+                self.assertEqual(
+                    team.dd_name(),
+                    entry.dd,
+                    f"{entry.slug}: ДД {team.dd_name()!r} не совпадает с "
+                    f"каталогом {entry.dd!r}",
+                )
 
     def test_generated_entries_and_wrappers_match_factories(self) -> None:
         errors = check_generated()
@@ -71,36 +95,53 @@ class TeamCatalogTest(unittest.TestCase):
             self.assertEqual(len(slugs), len(set(slugs)), key)
 
     def test_team_modules_do_not_import_other_teams(self) -> None:
+        packages = {entry.package: entry.slug for entry in catalog.all_entries()}
         violations: list[str] = []
         for path in TEAMS_DIR.rglob("*.py"):
-            package = list(path.relative_to(ROOT).parent.parts)
-            owner = package[2] if (
-                len(package) > 2 and package[2] in TEAM_DIRS) else None
+            if "__pycache__" in path.parts:
+                continue
+            relative_parts = path.relative_to(TEAMS_DIR).parts
+            owner = (
+                relative_parts[1]
+                if len(relative_parts) >= 3
+                and relative_parts[0] in catalog.DD_FOLDERS.values()
+                and relative_parts[1] in TEAM_DIRS
+                else None
+            )
+            module_parts = tuple(
+                path.relative_to(ROOT).with_suffix("").parts)
+            package = (
+                module_parts
+                if path.name == "__init__.py"
+                else module_parts[:-1]
+            )
             tree = ast.parse(path.read_text(encoding="utf-8"))
             for node in ast.walk(tree):
-                targets: set[str] = set()
                 if isinstance(node, ast.ImportFrom):
                     if node.level:
+                        if node.level > len(package):
+                            continue
                         base = package[:len(package) - (node.level - 1)]
-                        parts = base + (node.module or "").split(".")
-                        if (len(parts) >= 3
-                                and parts[:2] == ["gi_damage", "teams"]):
-                            targets.add(parts[2])
+                        target_parts = base + tuple(
+                            (node.module or "").split("."))
                     elif node.module:
-                        parts = node.module.split(".")
-                        if parts[:2] == ["gi_damage", "teams"] and len(parts) >= 3:
-                            targets.add(parts[2])
+                        target_parts = tuple(node.module.split("."))
+                    else:
+                        continue
+                    targets = [".".join(target_parts)]
                 elif isinstance(node, ast.Import):
-                    for alias in node.names:
-                        parts = alias.name.split(".")
-                        if (len(parts) >= 3
-                                and parts[:2] == ["gi_damage", "teams"]):
-                            targets.add(parts[2])
+                    targets = [alias.name for alias in node.names]
+                else:
+                    continue
                 for target in targets:
-                    if target in TEAM_DIRS and target != owner:
-                        violations.append(
-                            f"{path.relative_to(ROOT)}:{node.lineno}: "
-                            f"импорт команды {target}")
+                    for team_package, slug in packages.items():
+                        if (target == team_package
+                                or target.startswith(team_package + ".")):
+                            if slug != owner:
+                                violations.append(
+                                    f"{path.relative_to(ROOT)}:{node.lineno}: "
+                                    f"импорт команды {slug}")
+                            break
         self.assertFalse(
             violations,
             "Отряды не должны импортировать другие отряды:\n"

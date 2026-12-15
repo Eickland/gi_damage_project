@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gi_damage.teams.hutao_xingqiu_zhongli_yelan import builds as team_mod
+from gi_damage.teams.hutao.hutao_xingqiu_zhongli_yelan import builds as team_mod
 
 
 class TeamTest(unittest.TestCase):

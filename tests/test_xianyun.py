@@ -14,7 +14,7 @@ from gi_damage.data.characters.hutao import HUTAO_COMBO_DICT, HUTAO_NAME
 from gi_damage.data.characters.xianyun import (XIANYUN_COMBO_DICT,
                                                XIANYUN_KIT, XIANYUN_NAME)
 from gi_damage.data.tags import PLUNGE
-from gi_damage.teams.hutao_xianyun_yelan_ping import builds as team_mod
+from gi_damage.teams.hutao.hutao_xianyun_yelan_ping import builds as team_mod
 
 
 class XianyunTest(unittest.TestCase):
