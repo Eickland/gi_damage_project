@@ -1,6 +1,6 @@
 # Сандроне (ДД) — звёздный проводник: 65 сгенерированных отрядов
 
-Сгенерировано фабрикой `gi_damage/teams/_sandrone_dd_sc_factory.py`; тонкие модули создаёт `scripts/generate_teams.py` по каталогу.
+Сгенерировано фабрикой `gi_damage/teams/_factories/sandrone_dd_sc.py`; тонкие модули создаёт `scripts/generate_teams.py` по каталогу.
 
 Составы новые: `scripts/verify_sandrone_dd_sc.py` проверяет наборы персонажей против старых отрядов. Правило 10 выполняется.
 

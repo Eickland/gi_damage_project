@@ -12,19 +12,19 @@
 
 from __future__ import annotations
 
-from ._family import TeamFamily
-from ._shared.artifact_priority import unique_element_score
+from .family import TeamFamily
+from .._shared.artifact_priority import unique_element_score
 
 from dataclasses import replace
 from itertools import product
 from typing import Dict, Mapping, Sequence, Tuple
 
-from ..core.buffs import TEAM, Buff
-from ..core.engine import Config, Team
-from ..core.entities import Build, Enemy
-from ..core.stats import S
-from ..core.utilits import merge_dicts
-from ..data.artifacts import (
+from ...core.buffs import TEAM, Buff
+from ...core.engine import Config, Team
+from ...core.entities import Build, Enemy
+from ...core.stats import S
+from ...core.utilits import merge_dicts
+from ...data.artifacts import (
     AUBADE,
     DISENCHANTMENT,
     GILDED,
@@ -35,15 +35,15 @@ from ..data.artifacts import (
     STELLAR_SET,
     VIRIDESCENT,
 )
-from ..data.artifacts_presets import STANDART_SUBSTAT_PRESET
-from ..data.tags import NOBLE, SUCROSE_PASSIVE
-from ..data.characters.danika import (
+from ...data.artifacts_presets import STANDART_SUBSTAT_PRESET
+from ...data.tags import NOBLE, SUCROSE_PASSIVE
+from ...data.characters.danika import (
     C2_ACTIVE_STACKS,
     C2_OTHER_STACKS,
     add_tags,
 )
-from ..data.characters.wriothesley import WRIO_4N5CA_N3_TIME, WRIO_COMBO_DICT
-from ..data.weapons import (
+from ...data.characters.wriothesley import WRIO_4N5CA_N3_TIME, WRIO_COMBO_DICT
+from ...data.weapons import (
     ATONEMENT,
     BREEZEBORNE_BOW,
     ECHOES,
@@ -53,7 +53,7 @@ from ..data.weapons import (
     WANDERER_SONG_CRYO,
     WANDERING_STAR,
 )
-from ._sandrone_dd_sc_factory import (
+from .sandrone_dd_sc import (
     SupportSpec,
     UNIQUE_SUPPORT_SETS,
     _anastasia_build,

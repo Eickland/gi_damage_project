@@ -9,19 +9,19 @@
 
 from __future__ import annotations
 
-from ._family import TeamFamily
-from ._shared.artifact_priority import unique_element_score
+from .family import TeamFamily
+from .._shared.artifact_priority import unique_element_score
 
 from dataclasses import replace
 from itertools import product
 from typing import Dict, Mapping, Sequence, Tuple
 
-from ..core.buffs import TEAM, Buff
-from ..core.engine import Config, Team
-from ..core.entities import Build, Enemy
-from ..core.stats import S
-from ..core.utilits import merge_dicts
-from ..data.artifacts import (
+from ...core.buffs import TEAM, Buff
+from ...core.engine import Config, Team
+from ...core.entities import Build, Enemy
+from ...core.stats import S
+from ...core.utilits import merge_dicts
+from ...data.artifacts import (
     AUBADE,
     DISENCHANTMENT,
     GILDED,
@@ -30,16 +30,16 @@ from ..data.artifacts import (
     NOBLESSE,
     STELLAR_SET,
 )
-from ..data.artifacts_presets import STANDART_SUBSTAT_PRESET
-from ..data.tags import NOBLE
-from ..data.characters.danika import (
+from ...data.artifacts_presets import STANDART_SUBSTAT_PRESET
+from ...data.tags import NOBLE
+from ...data.characters.danika import (
     C2_ACTIVE_STACKS,
     C2_OTHER_STACKS,
     DANIKA_COMBO_DICT,
     DANIKA_DD_TIME,
     add_tags,
 )
-from ..data.weapons import (
+from ...data.weapons import (
     ATONEMENT,
     BREEZEBORNE_BOW,
     ECHOES,
@@ -50,7 +50,7 @@ from ..data.weapons import (
     SILVER_LIGHT,
     TTDS_CATALYSATOR,
 )
-from ._sandrone_dd_sc_factory import (
+from .sandrone_dd_sc import (
     SupportSpec,
     UNIQUE_SUPPORT_SETS,
     _alyosha_build,
@@ -65,7 +65,7 @@ from ._sandrone_dd_sc_factory import (
     _yae_build,
     yae_combo_for_time,
 )
-from ._cyno_dd_sc_factory import _valera_build
+from .cyno_dd_sc import _valera_build
 
 MAIN_ATK = {S.ATK_PCT: 0.466 * 2, S.CRIT_VALUE: 0.622}
 

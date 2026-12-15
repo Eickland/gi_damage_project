@@ -1,6 +1,6 @@
 # Ризли (ДД) — звёздный проводник: 12 сгенерированных отрядов
 
-Сгенерировано фабрикой `gi_damage/teams/_wriothesley_dd_sc_factory.py`; тонкие модули создаёт `scripts/generate_teams.py` по каталогу.
+Сгенерировано фабрикой `gi_damage/teams/_factories/wriothesley_dd_sc.py`; тонкие модули создаёт `scripts/generate_teams.py` по каталогу.
 
 Комбо Ризли — `sc_4n5ca_n3`, Ризли — C1R5 с Звёздным сетом. Ограничения Ризли: **без Алеши, Ци Ци, Дионы и Водяницы**.
 

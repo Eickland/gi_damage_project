@@ -16,8 +16,8 @@ from gi_damage.data.characters.cyno import CYNO_COMBO_DICT
 from gi_damage.data.characters.odette import ODETTE_COMBO_DICT
 from gi_damage.data.characters.yae import YAE_COMBO_DICT
 from gi_damage.teams import catalog
-from gi_damage.teams._sandrone_dd_sc_factory import UNIQUE_SUPPORT_SETS
-from gi_damage.teams._cyno_dd_sc_factory import FAMILY, yae_combo_for_time
+from gi_damage.teams._factories.sandrone_dd_sc import UNIQUE_SUPPORT_SETS
+from gi_damage.teams._factories.cyno_dd_sc import FAMILY, yae_combo_for_time
 from gi_damage.teams._shared.existing import existing_support_sets
 
 TEAMS = tuple(

@@ -18,8 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gi_damage.data.characters.wriothesley import WRIO_COMBO_DICT
 from gi_damage.data.characters.yae import YAE_COMBO_DICT
 from gi_damage.teams import catalog
-from gi_damage.teams._sandrone_dd_sc_factory import UNIQUE_SUPPORT_SETS
-from gi_damage.teams._wriothesley_dd_sc_factory import (
+from gi_damage.teams._factories.sandrone_dd_sc import UNIQUE_SUPPORT_SETS
+from gi_damage.teams._factories.wriothesley_dd_sc import (
     FAMILY,
     yae_combo_for_time,
 )

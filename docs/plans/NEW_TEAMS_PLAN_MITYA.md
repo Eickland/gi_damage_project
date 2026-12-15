@@ -1,6 +1,6 @@
 # Митя-ДД: 7 сгенерированных отрядов
 
-Сгенерировано фабрикой `gi_damage/teams/_mitya_dd_sc_factory.py`; тонкие модули создаёт `scripts/generate_teams.py` по каталогу.
+Сгенерировано фабрикой `gi_damage/teams/_factories/mitya_dd_sc.py`; тонкие модули создаёт `scripts/generate_teams.py` по каталогу.
 
 Пул: Одетта, Анастасия, Даника, Яэ, Валера, Сахароза. Митя — C0R5 Spindlelute, 2+2 на МС.
 

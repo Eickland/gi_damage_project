@@ -25,19 +25,19 @@ hE N3 Q N5 N5 N3sE N3sE N3sE (15 с). В нём есть все окна сап�
 
 from __future__ import annotations
 
-from ._family import TeamFamily
-from ._shared.artifact_priority import unique_element_score
+from .family import TeamFamily
+from .._shared.artifact_priority import unique_element_score
 
 from dataclasses import dataclass
 from itertools import product
 from typing import Callable, Dict, Iterable, Mapping, Sequence, Tuple
 
-from ..core.buffs import TEAM, Buff
-from ..core.engine import Config, Team
-from ..core.entities import Build, Enemy
-from ..core.stats import S
-from ..core.utilits import merge_dicts
-from ..data.artifacts import (
+from ...core.buffs import TEAM, Buff
+from ...core.engine import Config, Team
+from ...core.entities import Build, Enemy
+from ...core.stats import S
+from ...core.utilits import merge_dicts
+from ...data.artifacts import (
     AUBADE,
     DISENCHANTMENT,
     GILDED,
@@ -49,33 +49,33 @@ from ..data.artifacts import (
     VIRIDESCENT,
     VOURUKASHA,
 )
-from ..data.artifacts_presets import (
+from ...data.artifacts_presets import (
     STANDART_SUBSTAT_FULL_ATK_PRESET,
     STANDART_SUBSTAT_PRESET,
     STANDART_SUBSTAT_FULL_HP_PRESET,
 )
-from ..data.characters.alyosha import ALYOSHA_COMBO_DICT
-from ..data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME_15
-from ..data.characters.danika import (
+from ...data.characters.alyosha import ALYOSHA_COMBO_DICT
+from ...data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME_15
+from ...data.characters.danika import (
     C2_ACTIVE_STACKS,
     C2_OTHER_STACKS,
     DANIKA_C2,
     DANIKA_COMBO_DICT,
     tag_stellar_conduct_hits,
 )
-from ..data.characters.diona import DIONA_COMBO_DICT
-from ..data.characters.mitya import MITYA_COMBO_DICT
-from ..data.characters.odette import (
+from ...data.characters.diona import DIONA_COMBO_DICT
+from ...data.characters.mitya import MITYA_COMBO_DICT
+from ...data.characters.odette import (
     ODETTE_BURST_SOURCES,
     ODETTE_BURST_TIME,
     ODETTE_COMBO_DICT,
     odette_burst_buffs,
 )
-from ..data.characters.qiqi import QIQI_COMBO_DICT
-from ..data.characters.sucrose import SUCROSE_COMBO_DICT
-from ..data.characters.vodyanitsa import VODYA_COMBO_DICT
-from ..data.characters.yae import YAE_COMBO_DICT
-from ..data.weapons import (
+from ...data.characters.qiqi import QIQI_COMBO_DICT
+from ...data.characters.sucrose import SUCROSE_COMBO_DICT
+from ...data.characters.vodyanitsa import VODYA_COMBO_DICT
+from ...data.characters.yae import YAE_COMBO_DICT
+from ...data.weapons import (
     ARTEMISIA,
     ATONEMENT,
     ECHOES,

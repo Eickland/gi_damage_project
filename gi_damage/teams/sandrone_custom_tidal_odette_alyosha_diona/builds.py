@@ -12,7 +12,7 @@ from dataclasses import replace
 
 from ...data import artifacts as A
 from ...data import weapons as W
-from .._sandrone_dd_sc_factory import make_module
+from .._factories.sandrone_dd_sc import make_module
 
 SUPPORTS = ("Одетта", "Алеша", "Диона")
 

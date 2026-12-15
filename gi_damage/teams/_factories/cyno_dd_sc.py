@@ -1,119 +1,139 @@
-"""Фабрика отрядов «Митя-ДД».
+"""Фабрика отрядов «Сайно — звёздный проводник».
 
-Митя — электро-ДД в режиме перегрузки. Пул саппортов:
-Одетта, Анастасия, Даника, Яэ, Валера, Сахароза.
+Сайно — электро-ДД, комбо ``sc_combo``. В отряде нужен крио-саппорт
+и второй электро-саппорт. Пул саппортов:
+Одетта, Анастасия, Ци Ци, Диона, Митя, Даника, Яэ, Алеша, Валера.
 
-Нужен крио-саппорт и электро-саппорт. С Сахарозой используется
-``dd_overload_sucrose`` и отдельная ротация с двумя выходами Сахарозы;
-без неё — ``dd_overload``.
+Особенности:
+  * в комбо Сайно нет TTDS — Митя играет со «Скитающейся звездой»;
+  * Одетта использует ``odette_ssc_combo_cyno``;
+  * Сердце горна обязательно, саппорт-сеты не повторяются.
 """
 
 from __future__ import annotations
 
-from ._family import TeamFamily
-from ._shared.artifact_priority import unique_element_score
+from .family import TeamFamily
+from .._shared.artifact_priority import unique_element_score
 
 from dataclasses import replace
 from itertools import product
-from typing import Dict, Sequence, Tuple
+from typing import Dict, Mapping, Sequence, Tuple
 
-from ..core.buffs import TEAM, Buff
-from ..core.engine import Config, Team
-from ..core.entities import Build, Enemy
-from ..core.stats import S
-from ..core.utilits import merge_dicts
-from ..data.artifacts import (
+from ...core.buffs import TEAM, Buff
+from ...core.engine import Config, Team
+from ...core.entities import Build, Enemy
+from ...core.stats import S
+from ...core.utilits import merge_dicts
+from ...data.artifacts import (
     AUBADE,
     DISENCHANTMENT,
     GILDED,
     HEART_OF_FORGE,
-    INSTRUCTOR,
     MILLELITH,
     NOBLESSE,
     STELLAR_SET,
-    VIRIDESCENT,
 )
-from ..data.artifacts_presets import STANDART_SUBSTAT_PRESET_EM_SCALE
-from ..data.tags import NOBLE, SUCROSE_PASSIVE
-from ..data.characters.danika import (
+from ...data.artifacts_presets import HIGH_SUBSTAT_PRESET, STANDART_SUBSTAT_PRESET
+from ...data.tags import NOBLE
+from ...data.characters.cyno import (
+    CYNO_COMBO_DICT,
+    CYNO_SC_TIME,
+    cyno_main_stats,
+)
+from ...data.characters.danika import (
     C2_ACTIVE_STACKS,
     C2_OTHER_STACKS,
     add_tags,
 )
-from ..data.characters.mitya import DD_TIME, MITYA_COMBO_DICT
-from ..data.weapons import (
+from ...data.characters.odette import ODETTE_COMBO_DICT
+from ...data.characters.valera import VALERA_COMBO_DICT
+from ...data.weapons import (
     ATONEMENT,
     BREEZEBORNE_BOW,
+    DEATHMATCH,
     ECHOES,
     FAV_BOW,
+    FAV_LANCE,
+    FAV_SWORD,
     FINALE,
-    SACFRAG,
     SILVER_LIGHT,
-    SPINDLELUTE,
+    WANDERING_STAR,
 )
-from ._sandrone_dd_sc_factory import (
+from .sandrone_dd_sc import (
     SupportSpec,
     UNIQUE_SUPPORT_SETS,
+    _alyosha_build,
     _anastasia_build,
     _art,
     _danika_build,
+    _diona_build,
     _four_piece_names,
+    _mitya_build,
     _odette_build,
-    _sucrose_build,
+    _qiqi_build,
     _tag_c2,
     _yae_build,
     yae_combo_for_time,
 )
-from ._cyno_dd_sc_factory import _valera_build
-
-MAIN_EM = {S.BASE_EM: 187.0 * 2, S.CRIT_VALUE: 0.622}
 
 SUPPORT_TIME = {
     "Одетта": 2.4,
     "Анастасия": 3.5,
+    "Ци Ци": 1.5,
+    "Диона": 2.3,
+    "Митя": 1.5,
     "Даника": 3.25,
     "Яэ Мико": 2.4,
+    "Алеша": 1.9,
     "Валера": 3.5,
-    "Сахароза": 2.4,
 }
 
 SUPPORT_ACTION = {
     "Одетта": "Одетта EE",
     "Анастасия": "Анастасия EQ",
+    "Ци Ци": "Ци Ци E",
+    "Диона": "Диона EQ",
+    "Митя": "Митя E",
     "Даника": "Даника EQ",
     "Яэ Мико": "Яэ EEE",
-    "Валера": "Валера Q E CA",
-    "Сахароза": "Сахароза EdQ",
+    "Алеша": "Алеша EQ",
+    "Валера": "Валера EQ CA",
 }
 
 SUPPORT_SLUG = {
     "Одетта": "odette",
     "Анастасия": "anastasia",
+    "Ци Ци": "qiqi",
+    "Диона": "diona",
+    "Митя": "mitya",
     "Даника": "danika",
     "Яэ Мико": "yae",
+    "Алеша": "alyosha",
     "Валера": "valera",
-    "Сахароза": "sucrose",
 }
 
-SUPPORT_ORDER = ("Одетта", "Анастасия", "Даника", "Яэ Мико", "Валера", "Сахароза")
-
-#: Исключение: у этой ротации 17.4 с, но состав оставляем как есть.
-SHORT_ROTATION_EXCEPTION = frozenset({"Одетта", "Яэ Мико", "Сахароза"})
-
-#: Отдельные длительности Мити: у Одетты/Яэ/Сахарозы ротация 18.0 с —
-#: ровно под откат способностей Мити.
-MITYA_TIME_OVERRIDES = {
-    frozenset({"Одетта", "Яэ Мико", "Сахароза"}): 10.8,
-}
+SUPPORT_ORDER = (
+    "Одетта", "Анастасия", "Ци Ци", "Диона",
+    "Митя", "Даника", "Яэ Мико", "Алеша", "Валера",
+)
 
 
-def yae_combo_for_team(supports: Sequence[str], seconds: float) -> str:
-    """Для Мити — отдельные long/short-комбо; <18 с — wrio-комбо."""
-    if seconds < 18.0:
-        return "yae_sc_wrio_combo"
-    if seconds < 21.0:
-        return "yae_sc_short_combo_mitya"
-    return "yae_sc_long_combo_mitya"
+def _valera_build(
+    constellation: int = 6,
+    weapon=FINALE.at(5),
+    artifacts: Sequence = (NOBLESSE,),
+    extra_buffs: Sequence[Buff] = (),
+) -> Build:
+    return Build(
+        character=VALERA_COMBO_DICT["support_eq_ca"],
+        constellation=constellation,
+        weapon=weapon,
+        artifacts=tuple(artifacts),
+        extra_stats=merge_dicts({S.ATK_PCT: 0.466 * 3}, STANDART_SUBSTAT_PRESET),
+        extra_buffs=tuple(extra_buffs),
+        time=SUPPORT_TIME["Валера"],
+    )
+
 
 SUPPORT_SPECS: Dict[str, SupportSpec] = {
     "Одетта": SupportSpec(
@@ -126,6 +146,26 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         (_art(HEART_OF_FORGE), _art(MILLELITH)),
         _anastasia_build,
     ),
+    "Ци Ци": SupportSpec(
+        "Ци Ци", "qiqi", 0, FAV_SWORD,
+        (_art(HEART_OF_FORGE), _art(MILLELITH)),
+        _qiqi_build,
+    ),
+    "Диона": SupportSpec(
+        "Диона", "diona", 6, FAV_BOW.at(5),
+        (_art(HEART_OF_FORGE), _art(MILLELITH), _art(NOBLESSE)),
+        _diona_build,
+    ),
+    "Митя": SupportSpec(
+        "Митя", "mitya", 0, WANDERING_STAR.at(1),
+        (
+            _art(HEART_OF_FORGE),
+            _art(MILLELITH),
+            _art(AUBADE.at(2), GILDED.at(2)),
+            _art(DISENCHANTMENT),
+        ),
+        _mitya_build,
+    ),
     "Даника": SupportSpec(
         "Даника", "danika", 0, ATONEMENT,
         (_art(HEART_OF_FORGE), _art(MILLELITH), _art(NOBLESSE)),
@@ -136,15 +176,15 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         (_art(DISENCHANTMENT), _art(HEART_OF_FORGE), _art(MILLELITH)),
         _yae_build,
     ),
+    "Алеша": SupportSpec(
+        "Алеша", "alyosha", 6, FAV_LANCE,
+        (_art(HEART_OF_FORGE), _art(NOBLESSE)),
+        _alyosha_build,
+    ),
     "Валера": SupportSpec(
         "Валера", "valera", 6, FINALE.at(5),
         (_art(HEART_OF_FORGE), _art(MILLELITH), _art(NOBLESSE)),
         _valera_build,
-    ),
-    "Сахароза": SupportSpec(
-        "Сахароза", "sucrose", 6, SACFRAG.at(5),
-        (_art(VIRIDESCENT), _art(INSTRUCTOR)),
-        _sucrose_build,
     ),
 }
 
@@ -168,6 +208,8 @@ def _assign_artifacts(supports: Sequence[str]) -> Dict[str, Tuple]:
         heart_holder = specs[heart_idx].name
         if heart_holder in {"Даника", "Одетта", "Яэ Мико", "Анастасия"}:
             heart_priority = 3
+        elif heart_holder == "Митя":
+            heart_priority = 2
         else:
             heart_priority = 1
 
@@ -176,6 +218,12 @@ def _assign_artifacts(supports: Sequence[str]) -> Dict[str, Tuple]:
             1 if odette_idx is None
             else int(STELLAR_SET.name in _four_piece_names(combo[odette_idx]))
         )
+        mitya_idx = index.get("Митя")
+        mitya_support = (
+            1 if mitya_idx is None
+            else int(any(name in UNIQUE_SUPPORT_SETS
+                         for name in _four_piece_names(combo[mitya_idx])))
+        )
         danika_idx = index.get("Даника")
         danika_heart = (
             1 if danika_idx is None
@@ -183,10 +231,14 @@ def _assign_artifacts(supports: Sequence[str]) -> Dict[str, Tuple]:
         )
 
         score = (
-            odette_stellar, support_count, int(heart_priority == 3),
-            unique_element_score(heart_holder, ("Митя", *supports))
+            odette_stellar,
+            support_count,
+            int(heart_priority == 3),
+            unique_element_score(heart_holder, ("Сайно", *supports))
             if heart_priority < 3 else 0,
-            heart_priority, danika_heart,
+            heart_priority,
+            mitya_support,
+            danika_heart,
         )
         if best is None or score > best[0]:
             best = (score, combo)
@@ -195,42 +247,14 @@ def _assign_artifacts(supports: Sequence[str]) -> Dict[str, Tuple]:
     return {spec.name: arts for spec, arts in zip(specs, best[1])}
 
 
-def _mitya_build(
-    constellation: int = 0,
-    weapon=SPINDLELUTE,
-    artifacts: Sequence = (AUBADE.at(2), GILDED.at(2)),
-    extra_buffs: Sequence[Buff] = (),
-    with_sucrose: bool = False,
-    time: float = DD_TIME,
-) -> Build:
-    return Build(
-        character=MITYA_COMBO_DICT[
-            "dd_overload_sucrose" if with_sucrose else "dd_overload"
-        ],
-        constellation=constellation,
-        weapon=weapon,
-        artifacts=tuple(artifacts),
-        extra_stats=merge_dicts(MAIN_EM, STANDART_SUBSTAT_PRESET_EM_SCALE),
-        extra_buffs=tuple(extra_buffs),
-        time=time,
-    )
+def _rotation_order(supports: Sequence[str]) -> list[str]:
+    return list(supports)
 
 
-def _mitya_sucrose_rotation(supports: Sequence[str]) -> str:
-    others = [s for s in supports if s != "Сахароза"]
-    parts = [SUPPORT_ACTION[s] for s in others]
-    parts += [
-        "Сахароза EdQ",
-        "Митя hE CA Q",
-        "Сахароза Ed",
-        "Митя CA CA",
-    ]
-    return " / ".join(parts)
-
-
-def _rotation(supports: Sequence[str]) -> str:
+def rotation_for(supports: Sequence[str]) -> str:
     return " / ".join(
-        [SUPPORT_ACTION[s] for s in supports] + ["Митя hE CA Q CA CA"]
+        [SUPPORT_ACTION[s] for s in supports]
+        + ["Сайно QE (N2 CA N4 E)×3"]
     )
 
 
@@ -242,11 +266,26 @@ def enemy() -> Enemy:
     )
 
 
-def _post(build: Build, noble: bool, sucrose: bool) -> Build:
+def _cyno_build(
+    constellation: int = 1,
+    weapon=DEATHMATCH.at(1),
+    artifacts: Sequence = (DISENCHANTMENT,),
+    extra_buffs: Sequence[Buff] = (),
+) -> Build:
+    return Build(
+        character=CYNO_COMBO_DICT["sc_combo"],
+        constellation=constellation,
+        weapon=weapon,
+        artifacts=tuple(artifacts),
+        extra_stats=merge_dicts(cyno_main_stats(weapon), HIGH_SUBSTAT_PRESET),
+        extra_buffs=tuple(extra_buffs),
+        time=CYNO_SC_TIME,
+    )
+
+
+def _post(build: Build, noble: bool) -> Build:
     if noble:
         build = add_tags(build, NOBLE)
-    if sucrose:
-        build = add_tags(build, SUCROSE_PASSIVE)
     return build
 
 
@@ -257,24 +296,19 @@ def module_for(supports: Sequence[str]) -> dict:
     unknown = [s for s in supports if s not in SUPPORT_SPECS]
     if unknown:
         raise ValueError(f"Неизвестные саппорты: {unknown!r}")
-    if "Митя" in supports:
-        raise ValueError("Митя — ДД, а не саппорт")
+    if "Сайно" in supports:
+        raise ValueError("Сайно — ДД, а не саппорт")
 
     specs = [SUPPORT_SPECS[s] for s in supports]
     artifacts = _assign_artifacts(supports)
-    has_sucrose = "Сахароза" in supports
     has_noble = any(
         NOBLESSE.name in _four_piece_names(arts) for arts in artifacts.values()
     )
-
-    mitya_time = MITYA_TIME_OVERRIDES.get(frozenset(supports), DD_TIME)
-    total_time = mitya_time + sum(SUPPORT_TIME[s] for s in supports)
-    yae_combo = (
-        yae_combo_for_team(supports, total_time) if "Яэ Мико" in supports else None
-    )
+    total_time = CYNO_SC_TIME + sum(SUPPORT_TIME[s] for s in supports)
+    yae_combo = yae_combo_for_time(total_time) if "Яэ Мико" in supports else None
 
     electro_count = 1 + sum(
-        1 for s in supports if s in {"Даника", "Яэ Мико", "Валера"}
+        1 for s in supports if s in {"Митя", "Даника", "Яэ Мико", "Алеша", "Валера"}
     )
     resonance = 0.15 if electro_count >= 2 else 0.30
     team_buffs = (
@@ -290,12 +324,15 @@ def module_for(supports: Sequence[str]) -> dict:
     )
 
     weapons = {s.name: s.default_weapon for s in specs}
-    cryo_supports = {"Одетта", "Анастасия"}
+    cryo_supports = {"Одетта", "Анастасия", "Ци Ци", "Диона"}
     if "Анастасия" in supports and sum(
         1 for s in supports if s in cryo_supports
     ) == 1:
         # Анастасия — единственный крио в отряде.
         weapons["Анастасия"] = FAV_BOW.at(5)
+    if "Митя" in supports:
+        # В sc_combo Сайно нет тегов TTDS, поэтому Митя без Эпоса.
+        weapons["Митя"] = WANDERING_STAR.at(1)
 
     def _support_build(spec: SupportSpec, constellation: int, weapon,
                        artifact_sets, extra_buffs: Sequence[Buff] = ()) -> Build:
@@ -304,26 +341,26 @@ def module_for(supports: Sequence[str]) -> dict:
                              combo=yae_combo)
         else:
             out = spec.builder(constellation, weapon, artifact_sets, extra_buffs)
-        if spec.name == "Сахароза":
-            out = replace(out, time=SUPPORT_TIME["Сахароза"])
-        out = _post(out, noble=has_noble, sucrose=has_sucrose)
+        if spec.name == "Одетта":
+            out = replace(out, character=ODETTE_COMBO_DICT["odette_ssc_combo_cyno"])
+        if spec.name == "Митя":
+            out = replace(out, time=SUPPORT_TIME["Митя"])
+        out = _post(out, noble=has_noble)
         return _tag_c2(out, C2_OTHER_STACKS)
 
     def team_name() -> str:
-        parts = ["C0R5 Митя"]
+        parts = ["C1R1 Сайно"]
         for spec in specs:
             w = weapons[spec.name]
             parts.append(f"C{spec.default_constellation}R{w.refinement} {spec.name}")
         return ", ".join(parts)
 
     base_name = team_name()
-    rotation_text = (
-        _mitya_sucrose_rotation(supports) if has_sucrose else _rotation(supports)
-    )
+    rotation_text = rotation_for(supports)
 
     def make_team(name: str = "") -> Team:
         team_label = name or base_name
-        builds = [_mitya_build(with_sucrose=has_sucrose, time=mitya_time)]
+        builds = [_cyno_build()]
         for spec in specs:
             builds.append(_support_build(
                 spec,
@@ -338,24 +375,13 @@ def module_for(supports: Sequence[str]) -> dict:
             buffs=team_buffs,
             rotation=rotation_text,
             config=Config(),
-            dd="Митя",
+            dd="Сайно",
         )
 
     def all_teams() -> Dict[str, Team]:
         return {base_name: make_team(base_name)}
 
-    def mitya_build(
-        constellation: int = 0,
-        weapon=SPINDLELUTE,
-        artifacts: Sequence = (AUBADE.at(2), GILDED.at(2)),
-        extra_buffs: Sequence[Buff] = (),
-    ) -> Build:
-        return _mitya_build(
-            constellation, weapon, artifacts, extra_buffs,
-            with_sucrose=has_sucrose, time=mitya_time,
-        )
-
-    times = {"Митя": mitya_time,
+    times = {"Сайно": CYNO_SC_TIME,
              **{s: SUPPORT_TIME[s] for s in supports}}
 
     generated = {
@@ -370,7 +396,7 @@ def module_for(supports: Sequence[str]) -> dict:
         "make_team": make_team,
         "all_teams": all_teams,
         "enemy": enemy,
-        "mitya_build": mitya_build,
+        "cyno_build": _cyno_build,
     }
     for spec in specs:
         def _build(
@@ -394,27 +420,22 @@ def make_module(supports: Sequence[str]) -> dict:
 
 
 # --- семейство для scripts.generate_teams --------------------------------- #
-FAMILY_CRYO = ("Одетта", "Анастасия")
-FAMILY_ELECTRO = ("Даника", "Яэ Мико", "Валера")
-FAMILY_POOL = FAMILY_CRYO + FAMILY_ELECTRO + ("Сахароза",)
+FAMILY_CRYO = ("Одетта", "Анастасия", "Ци Ци", "Диона")
+FAMILY_ELECTRO = ("Митя", "Даника", "Яэ Мико", "Алеша", "Валера")
+FAMILY_POOL = FAMILY_CRYO + FAMILY_ELECTRO
 
 
 def _family_allowed(supports: frozenset[str]) -> bool:
     return (
         bool(supports & frozenset(FAMILY_CRYO))
         and bool(supports & frozenset(FAMILY_ELECTRO))
-        and not (
-            "Яэ Мико" in supports
-            and supports != SHORT_ROTATION_EXCEPTION
-            and DD_TIME + sum(SUPPORT_TIME[x] for x in supports) < 18
-        )
     )
 
 
 FAMILY = TeamFamily(
-    key="mitya_dd_sc",
-    title="Митя-ДД",
-    prefix="mitya_dd_",
+    key="cyno_dd_sc",
+    title="Сайно (ДД, SC)",
+    prefix="cyno_dd_",
     pool=FAMILY_POOL,
     support_order=SUPPORT_ORDER,
     support_slug=SUPPORT_SLUG,

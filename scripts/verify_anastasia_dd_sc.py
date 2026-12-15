@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gi_damage.data.characters.anastasia import ANASTASIA_COMBO_DICT
 from gi_damage.data.characters.yae import YAE_COMBO_DICT
 from gi_damage.teams import catalog
-from gi_damage.teams._anastasia_dd_sc_factory import (
+from gi_damage.teams._factories.anastasia_dd_sc import (
     FAMILY,
     UNIQUE_SUPPORT_SETS,
     yae_combo_for_time,
