@@ -87,6 +87,11 @@ def _scatterbloom_crit(ctx) -> float:
     return 0.40 if _liyue_resonance(ctx) else 0.0
 
 
+def umbra_mv(value: float):
+    """Множитель урона Умбры: действует только при резонансе Ли Юэ."""
+    return lambda ctx: value if _liyue_resonance(ctx) else 0.0
+
+
 def hutao_e_atk_bonus(ctx) -> float:
     """Прибавка АТК от E: 6.26% макс. HP (C3: 7.15%), не более 400% базовой АТК."""
     per_hp = E_ATK_PER_HP_C3 if ctx.owner_constellation() >= 3 else E_ATK_PER_HP
@@ -159,12 +164,23 @@ HUTAO_KIT = Character(
     constellations={
         1: Constellation(
             number=1, name="C1",
+            # Бонус 33% и урон стаков Умбры работают только при резонансе Ли Юэ.
+            buffs=(
+                Buff("dmg_bonus.normal", 0.33, target=SELF,
+                     requires=(PARAMITA, ENLIGHTENED_RESONANCE),
+                     source="C1: Умбра — +33% урона обычных атак"),
+                Buff("dmg_bonus.charged", 0.33, target=SELF,
+                     requires=(PARAMITA, ENLIGHTENED_RESONANCE),
+                     source="C1: Умбра — +33% урона заряженных атак"),
+            ),
             sources=(
                 # 9 заряженных после N1N2 — по 2 стака; последняя после N1N2N3 — 3.
-                elemental("C1: Умбра (2 стака)", "atk", 0.60, "pyro", "charged",
+                elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60),
+                          "pyro", "charged",
                           [occ(9, ON, PARAMITA,
                                amplifying=VAPORIZE_PYRO)]),
-                elemental("C1: Умбра (3 стака)", "atk", 0.90, "pyro", "charged",
+                elemental("C1: Умбра (3 стака)", "atk", umbra_mv(0.90),
+                          "pyro", "charged",
                           [occ(1, ON, PARAMITA,
                                amplifying=VAPORIZE_PYRO)]),
             ),
@@ -318,8 +334,8 @@ HUTAO_COMBO_DICT = {
                       [occ(2.5, ON, PARAMITA, amplifying=VAPORIZE_PYRO)]),
         ),
         constellation_sources={
-            1: (elemental("C1: Умбра (2 стака)", "atk", 0.60, "pyro",
-                          "charged",
+            1: (elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60),
+                          "pyro", "charged",
                           [occ(3, ON, PARAMITA,
                                amplifying=VAPORIZE_PYRO)]),),
         },
@@ -345,8 +361,8 @@ HUTAO_COMBO_DICT = {
                        occ(1.33, ON, PARAMITA)]),
         ),
         constellation_sources={
-            1: (elemental("C1: Умбра (2 стака)", "atk", 0.60, "pyro",
-                          "charged",
+            1: (elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60),
+                          "pyro", "charged",
                           [occ(11, ON, PARAMITA,
                                amplifying=VAPORIZE_PYRO)]),),
         },
@@ -371,13 +387,13 @@ HUTAO_COMBO_DICT = {
         constellation_sources={
             1: (
                 # 3 раза N2W N2C: 4 стака -> 4×30% + 380% = 500% АТК.
-                elemental("C1: Умбра (4 стака)", "atk", 5.00, "pyro",
-                          "charged",
+                elemental("C1: Умбра (4 стака)", "atk", umbra_mv(5.00),
+                          "pyro", "charged",
                           [occ(4, ON, PARAMITA,
                                amplifying=VAPORIZE_PYRO)]),
                 # 5 раз N2C: 2 стака -> 60% АТК.
-                elemental("C1: Умбра (2 стака)", "atk", 0.60, "pyro",
-                          "charged",
+                elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60),
+                          "pyro", "charged",
                           [occ(5, ON, PARAMITA, TTDS,
                                amplifying=VAPORIZE_PYRO)]),
             ),

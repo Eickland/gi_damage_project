@@ -244,6 +244,10 @@ class TeamContext:
     times: Dict[str, float]
     resolver: StatResolver
 
+    def has(self, tag: str) -> bool:
+        """Есть ли у отряда тег (например, резонанс Ли Юэ)."""
+        return tag in self.resolver.team_tags
+
 
 # --------------------------------------------------------------------------- #
 #  Стаки Polestar (звёздный проводник)                                        #

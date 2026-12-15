@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.core.entities import Build, Character
-from gi_damage.core.engine import Team
+from gi_damage.core.engine import Team, TeamContext
 from gi_damage.data.characters.hutao import HUTAO_COMBO_DICT, NA_MV
 from gi_damage.data.characters.nicole import (ARCANE_PROJECTION,
                                               NICOLE_COMBO_DICT, NICOLE_KIT)
@@ -107,6 +107,19 @@ class TeamTest(unittest.TestCase):
         n1 = next(s for s in team.build("Ху Тао").all_sources()
                   if s.name == "N1")
         self.assertAlmostEqual(n1.mv, NA_MV[1])
+
+    def test_no_liyue_resonance_disables_c1_umbra(self) -> None:
+        team = team_mod.make_team("тест")
+        ctx = TeamContext(0.0, {}, team.stat_resolver())
+        for character in (team_mod.HUTAO_PHASE_A, team_mod.HUTAO_PHASE_B):
+            sources = [
+                src for src in Build(
+                    character=character, constellation=1).all_sources()
+                if src.name.startswith("C1: Умбра")
+            ]
+            self.assertTrue(sources)
+            for src in sources:
+                self.assertAlmostEqual(src.motion_value(ctx), 0.0)
 
     def test_team_is_two_rotations(self) -> None:
         team = team_mod.make_team("тест")

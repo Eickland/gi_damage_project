@@ -31,7 +31,7 @@ from ....data.artifacts import CELESTIAL_GIFT, NOBLESSE, SHIMENAWA, VIRIDESCENT
 from ....data.artifacts_presets import stats_with_preset
 from ....data.characters.hutao import (BLOOD_BLOSSOM_MV, BURST_LOW_HP_MV,
                                       CHARGED_MV, HUTAO_KIT, HUTAO_NAME,
-                                      NA_MV, NICOLE_PROJECTION_MV)
+                                      NA_MV, NICOLE_PROJECTION_MV, umbra_mv)
 from ....data.characters.nicole import NICOLE_COMBO_DICT, NICOLE_NAME
 from ....data.characters.sucrose import SUCROSE_COMBO_DICT
 from ....data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
@@ -109,9 +109,9 @@ def _hu_hits(*groups):
 
 def _hutao_c1_sources(two_stacks, three_stacks):
     return (
-        elemental("C1: Умбра (2 стака)", "atk", 0.60, "pyro", "charged",
+        elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60), "pyro", "charged",
                   _hu_hits(*two_stacks)),
-        elemental("C1: Умбра (3 стака)", "atk", 0.90, "pyro", "charged",
+        elemental("C1: Умбра (3 стака)", "atk", umbra_mv(0.90), "pyro", "charged",
                   _hu_hits(*three_stacks)),
     )
 
