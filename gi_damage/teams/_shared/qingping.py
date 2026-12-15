@@ -82,7 +82,7 @@ def qing(millelith: bool = False) -> Build:
 
 def yelan() -> Build:
     return Build(character=YELAN_COMBO_DICT["noble_burst"], constellation=0,
-                 weapon=FAV_BOW.at(3), artifacts=(NOBLESSE,),
+                 weapon=FAV_BOW.at(5), artifacts=(NOBLESSE,),
                  extra_stats=stats_with_preset(YELAN_MAIN_STATS))
 
 

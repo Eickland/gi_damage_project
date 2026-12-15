@@ -2,12 +2,12 @@
 """PDF со всеми отрядами звёздного проводника и звёздного рассеивания
 (все вариации из all_teams()).
 
-    python -m scripts.render_new_teams_pdf                     # «звездные команды.pdf» (+ .html)
-    python -m scripts.render_new_teams_pdf --out my.pdf --columns 1
-    python -m scripts.render_new_teams_pdf --html-only         # только HTML
-    python -m scripts.render_new_teams_pdf --one               # по одной команде из отряда (первой)
-    python -m scripts.render_new_teams_pdf --pick -1           # … или любой по номеру (-1 — последняя)
-    python -m scripts.render_new_teams_pdf --one --raw         # первая команда как есть, без базовой линии
+    python -m scripts.stellar.render_stellar_teams_pdf                     # «звездные команды.pdf» (+ .html)
+    python -m scripts.stellar.render_stellar_teams_pdf --out my.pdf --columns 1
+    python -m scripts.stellar.render_stellar_teams_pdf --html-only         # только HTML
+    python -m scripts.stellar.render_stellar_teams_pdf --one               # по одной команде из отряда (первой)
+    python -m scripts.stellar.render_stellar_teams_pdf --pick -1           # … или любой по номеру (-1 — последняя)
+    python -m scripts.stellar.render_stellar_teams_pdf --one --raw         # первая команда как есть, без базовой линии
 
 С --one / --pick команды приводятся к базовой линии (gi_damage/data/baseline.py):
 без сигнатурных оружий и созвездий, оружие Сандроне по составу отряда,

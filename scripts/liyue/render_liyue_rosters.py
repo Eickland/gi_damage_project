@@ -24,8 +24,8 @@ from gi_damage.visual.cards import CSS, SCROLL_JS, fmt
 from gi_damage.visual.filters import FILTER_CSS, FILTER_HTML, FILTER_JS
 from gi_damage.visual.rosters import ROSTER_CSS
 from scripts.liyue.teams import discover_liyue_folders
-from scripts.render_all_rosters import EXTRA_CSS, build_team, render_book
-from scripts.render_new_teams_pdf import SharedIconStore
+from scripts.stellar.render_stellar_rosters import EXTRA_CSS, build_team, render_book
+from scripts.stellar.render_stellar_teams_pdf import SharedIconStore
 from scripts.paths import LIYUE_DIR
 
 DEFAULT_OUT = LIYUE_DIR / "ростеры ли юэ.html"

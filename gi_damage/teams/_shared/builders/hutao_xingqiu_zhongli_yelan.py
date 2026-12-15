@@ -104,7 +104,7 @@ def zhongli_build() -> Build:
 
 def yelan_build() -> Build:
     return Build(character=YELAN_COMBO_DICT["noble_burst"], constellation=0,
-                 weapon=FAV_BOW.at(3), artifacts=(NOBLESSE,),
+                 weapon=FAV_BOW.at(5), artifacts=(NOBLESSE,),
                  extra_stats=stats_with_preset(YELAN_MAIN_STATS),
                  time=PHASE_A_TIMES[YELAN_NAME])
 

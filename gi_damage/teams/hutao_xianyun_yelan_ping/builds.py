@@ -44,7 +44,7 @@ def make_team(name: str = NAME) -> Team:
         time=XIANYUN_TIME)
     yelan = Build(
         character=YELAN_COMBO_DICT["xianyun"], constellation=0,
-        weapon=FAV_BOW.at(3), artifacts=(NOBLESSE,),
+        weapon=FAV_BOW.at(5), artifacts=(NOBLESSE,),
         extra_stats=stats_with_preset({
             S.HP_PCT: 0.466, "dmg_bonus.hydro": 0.466,
             S.CRIT_VALUE: 0.622}),

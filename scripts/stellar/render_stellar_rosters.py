@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Все ростеры звёздных отрядов в одном HTML.
 
-    python -m scripts.render_all_rosters                  # «ростеры звездных команд.html»
-    python -m scripts.render_all_rosters --out my.html
-    python -m scripts.render_all_rosters --only sandrone  # только отряды, чьё имя содержит строку
+    python -m scripts.stellar.render_stellar_rosters                  # «ростеры звездных команд.html»
+    python -m scripts.stellar.render_stellar_rosters --out my.html
+    python -m scripts.stellar.render_stellar_rosters --only sandrone  # только отряды, чьё имя содержит строку
 
 Отряды и разделы берутся из gi_damage.teams.catalog.
 Для каждого отряда — стандартные ростеры (созвездия / оружие / артефакты
@@ -37,7 +37,7 @@ from gi_damage.visual.icons import IconStore
 from gi_damage.visual.rosters import ROSTER_CSS, RosterBook, render_roster, render_swaps
 from gi_damage.visual.standard_rosters import add_standard_sections
 from gi_damage.teams.catalog import report_groups
-from scripts.render_new_teams_pdf import SharedIconStore
+from scripts.stellar.render_stellar_teams_pdf import SharedIconStore
 from scripts.paths import STAR_TEAMS_DIR
 
 DEFAULT_OUT = STAR_TEAMS_DIR / "ростеры звездных команд.html"

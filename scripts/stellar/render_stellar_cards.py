@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Боевые карточки отрядов для сайта gi_web.
 
-    python -m scripts.render_combat_cards
-    python -m scripts.render_combat_cards --list
-    python -m scripts.render_combat_cards --only mitya
-    python -m scripts.render_combat_cards --team mitya_diona_sucrose_valera
-    python -m scripts.render_combat_cards --out C:\\...\\star_teams_combat_cards.json
+    python -m scripts.stellar.render_stellar_cards
+    python -m scripts.stellar.render_stellar_cards --list
+    python -m scripts.stellar.render_stellar_cards --only mitya
+    python -m scripts.stellar.render_stellar_cards --team mitya_diona_sucrose_valera
+    python -m scripts.stellar.render_stellar_cards --out C:\\...\\star_teams_combat_cards.json
 
 По умолчанию — все звёздные отряды из gi_damage.teams.catalog. JSON кладётся
 в results/star_teams/ — сервер gi_web читает его как страницу kind="squad".

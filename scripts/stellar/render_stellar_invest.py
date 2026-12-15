@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Порядок инвестиций всех звёздных отрядов в одном HTML.
 
-    python -m scripts.render_all_invest                    # «инвест звездных команд.html», кост 12
-    python -m scripts.render_all_invest --budget 20
-    python -m scripts.render_all_invest --only sandrone --text   # + текстовые таблицы в консоль
+    python -m scripts.stellar.render_stellar_invest                    # «инвест звездных команд.html», кost 12
+    python -m scripts.stellar.render_stellar_invest --budget 20
+    python -m scripts.stellar.render_stellar_invest --only sandrone --text   # + текстовые таблицы в консоль
 
 Отряды — из gi_damage.teams.catalog. Для каждого —
 gi_damage/visual/standard_invest.standard_plan: старт с базовой линии (все
@@ -37,7 +37,7 @@ from gi_damage.visual.rosters import ROSTER_CSS
 from gi_damage.visual.search import SEARCH_CSS
 from gi_damage.visual.search import render_plan
 from gi_damage.visual.standard_invest import standard_plan
-from scripts.render_all_rosters import EXTRA_CSS, SharedIconStore, team_list
+from scripts.stellar.render_stellar_rosters import EXTRA_CSS, SharedIconStore, team_list
 from scripts.paths import STAR_TEAMS_DIR
 
 DEFAULT_OUT = STAR_TEAMS_DIR / "инвест звездных команд.html"
