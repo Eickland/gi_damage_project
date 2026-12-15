@@ -124,7 +124,7 @@ ESCOFFIER_COMBO_DICT = {
         sources=(
             elemental("E", "atk", E_MV, "cryo", "skill", [occ(1, ON)]),
             elemental("Frosty Parfait", "atk", PARFAIT_MV, "cryo", "skill",
-                      [occ(20, OFF)]),
+                      [occ(12, OFF,NOBLE), occ(8, ON)]),
             elemental("Surging Blade", "atk", BLADE_MV, "cryo", "skill",
                       [occ(2, OFF)]),
         ),

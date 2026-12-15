@@ -76,7 +76,13 @@ def _ganyu(shenhe_c: int):
 
 
 def _ping(shenhe_c: int):
-    sources = PING_COMBO_DICT["eq_liyue2"].sources
+    sources = tag_first(PING_COMBO_DICT["eq_liyue2"].sources,VODYA_LEAD_ELEM, 10)
+    if shenhe_c >= 6:
+        sources = _tag_charged(sources)
+        sources = tag_first(sources, SHENHE_QUILL, 10)
+    else:
+        charges = 10 if shenhe_c >= 1 else 7
+        sources = tag_first(sources, SHENHE_QUILL, charges)
     return with_rotation(PING_KIT, sources=_tag_shenhe(
         sources, shenhe_c))
 

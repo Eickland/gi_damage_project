@@ -36,6 +36,9 @@ def _ganyu():
     sources = tag_first(sources, BANEWARD, 8)
     return with_rotation(GANYU_KIT, sources=sources)
 
+def _ping():
+    sources = tag_first(PING_COMBO_DICT["eq_liyue2"].sources,VODYA_LEAD_ELEM, 10)
+    return with_rotation(PING_KIT, sources=sources)
 
 def make_team(name: str = NAME) -> Team:
     ganyu = Build(
@@ -50,7 +53,7 @@ def make_team(name: str = NAME) -> Team:
         extra_stats=stats_with_preset({S.HP_PCT: 0.466 * 3}),
         time=ZHONGLI_TIME)
     ping = Build(
-        character=PING_COMBO_DICT["eq_liyue2"], constellation=0,
+        character=_ping(), constellation=0,
         weapon=DEATHMATCH.at(1), artifacts=(NOBLESSE,),
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466, S.CRIT_VALUE: 0.622}),
         time=PING_TIME)

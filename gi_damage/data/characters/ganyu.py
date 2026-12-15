@@ -57,6 +57,9 @@ def _c3_q(src):
 def _c5_lotus(src):
     return replace(src, mv=LOTUS_MV_C5)
 
+def _heaven_garmony(ctx) -> float:
+    return (0.20 if ctx.has(ENLIGHTENED_RESONANCE) and ctx.has(ENLIGHTENED)
+            else 0.0)
 
 GANYU_KIT = Character(
     name=GANYU_NAME,
@@ -99,9 +102,13 @@ GANYU_KIT = Character(
         Buff(S.CRIT_VALUE, lambda ctx: 0.60 * _c6(ctx), target=SELF,
              requires=(C6,),
              source="C6 Accord: +60% КУ первой Стреле"),
-        # Q 2+ Крио: +10% урона осколков каждые 3 с, в среднем +20%.
-        Buff("dmg_bonus.burst", 0.20, target=SELF,
-             source="Q: +20% урона осколков в среднем"),
+        # Q 2+ Крио: +10% урона осколков каждые 3 с, в среднем +35%.
+        Buff("dmg_bonus.burst", 0.35, target=SELF,
+             source="Q: +35% урона осколков в среднем"),
+        Buff("dmg_bonus.cryo", 0.2, target=TEAM,
+             source="+20% крио урона"),
+        Buff(S.DMG_BONUS, _heaven_garmony, target=TEAM,
+             source="+20% урона просветленным"),
         # Великое единение.
         Buff(S.CRIT_DMG, _great_unity, target=SELF,
              source="Великое единение: +40% крит. урона"),

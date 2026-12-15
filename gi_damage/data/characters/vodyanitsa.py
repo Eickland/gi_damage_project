@@ -134,7 +134,7 @@ VODYANITSA_KIT = Character(
 
 SC_MODE_BUFFS = tuple(
     Buff(key, lambda ctx: vodyanitsa_elem_bonus(_vodya_hp(ctx)),
-         target=TEAM, requires=(ON, VODYA_LEAD_ELEM),
+         target=TEAM, requires=(VODYA_LEAD_ELEM,),
          source=f"Водяница: Lead Vocal (+140 за 1000 HP сверх 40000, макс. 3500) — {label}")
     for key, label in (
         ("flat_dmg.hydro", "гидро урон"),

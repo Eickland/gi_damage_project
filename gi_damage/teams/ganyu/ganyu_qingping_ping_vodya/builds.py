@@ -50,8 +50,8 @@ def _ganyu():
 def _qing():
     sources = off_field_first(QING_COMBO_DICT["eq"].sources, 10)
     sources = tag_first(sources, VODYA_LEAD_ELEM, 10)
-    sources = tag_first(sources, CLEANSING_OFF, 10, source_tag=True)
-    sources = tag_first(sources, BANEWARD_OFF, 10)
+    sources = tag_first(sources, CLEANSING_OFF, 8, source_tag=True)
+    sources = tag_first(sources, BANEWARD_OFF, 8)
     return with_rotation(QING_KIT, sources=sources)
 
 

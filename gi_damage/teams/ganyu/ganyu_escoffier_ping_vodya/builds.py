@@ -42,6 +42,13 @@ def _ganyu(escoffier_c: int = 0):
     return with_rotation(GANYU_KIT, sources=sources)
 
 
+def _ping():
+    sources = tag_first(PING_COMBO_DICT["eq_liyue2"].sources,VODYA_LEAD_ELEM, 10)
+    return with_rotation(PING_KIT, sources=sources)
+
+def _escoffier():
+    return with_rotation(ESCOFFIER_KIT, sources=tag_first(ESCOFFIER_COMBO_DICT["e_no_q"].sources, VODYA_LEAD_ELEM, 10))
+
 def make_team(name: str = NAME, escoffier_c: int = 0) -> Team:
     ganyu = Build(
         character=_ganyu(escoffier_c), constellation=1,
@@ -55,7 +62,7 @@ def make_team(name: str = NAME, escoffier_c: int = 0) -> Team:
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466, S.CRIT_VALUE: 0.622}),
         time=ESCOFFIER_TIME)
     ping = Build(
-        character=PING_COMBO_DICT["eq_liyue2"], constellation=0,
+        character=_ping(), constellation=0,
         weapon=DEATHMATCH.at(1), artifacts=(EMPYREAN,),
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466, S.CRIT_VALUE: 0.622}),
         time=PING_TIME)
