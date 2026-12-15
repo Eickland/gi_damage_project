@@ -25,7 +25,7 @@ hE N3 Q N5 N5 N3sE N3sE N3sE (15 с). В нём есть все окна сап�
 
 from __future__ import annotations
 
-from ._artifact_priority import unique_element_score
+from ._shared.artifact_priority import unique_element_score
 
 from dataclasses import dataclass
 from itertools import product

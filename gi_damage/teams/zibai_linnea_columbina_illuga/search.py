@@ -24,10 +24,10 @@ from gi_damage.data.weapons import *
 from gi_damage.teams.zibai_linnea_columbina_illuga.builds import (
     zibai_build, make_team, columbina_build,linnea_build,illuga_build,
     refresh_reactions)
-from gi_damage.teams.mizuki_faruzan_diona_odette.builds import diona_build
-from gi_damage.teams.mizuki_faruzan_qiqi_odette.builds import qiqi_build
-from gi_damage.teams.sandrone_odette_mitya_alyosha.builds import alyosha_build
-from gi_damage.teams.sandrone_odette_sucrose_alyosha.builds import sucrose_build
+from gi_damage.teams._shared.builders.mizuki_faruzan_diona_odette import diona_build
+from gi_damage.teams._shared.builders.mizuki_faruzan_qiqi_odette import qiqi_build
+from gi_damage.teams._shared.builders.sandrone_odette_mitya_alyosha import alyosha_build
+from gi_damage.teams._shared.builders.sandrone_odette_sucrose_alyosha import sucrose_build
 from gi_damage.visual import SearchBook
 
 

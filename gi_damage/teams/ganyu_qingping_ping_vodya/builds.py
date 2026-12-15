@@ -22,7 +22,7 @@ from ...data.tags import (BANEWARD, BANEWARD_OFF, CLEANSING, CLEANSING_OFF,
                           OFF, ON, TTDS, VODYA_LEAD_ELEM)
 from ...data.weapons import (CODEX_FAVONIUS, DEATHMATCH, SONG_OF_STILLNESS,
                              TTDS_CATALYSATOR)
-from .._ganyu_vodya import off_field_first, tag_first
+from .._shared.ganyu_vodya import off_field_first, tag_first
 
 NAME = "C1R0 Гань Юй, C6R0 Цин Пин, C0R0 Мадам Пин, C0R0 Водяница"
 ROTATION = ("Цин Пин E Q / Мадам Пин E Q / Водяница E / "

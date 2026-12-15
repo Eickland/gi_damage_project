@@ -11,7 +11,7 @@
 
 from __future__ import annotations
 
-from ._artifact_priority import unique_element_score
+from ._shared.artifact_priority import unique_element_score
 
 import math
 from dataclasses import replace

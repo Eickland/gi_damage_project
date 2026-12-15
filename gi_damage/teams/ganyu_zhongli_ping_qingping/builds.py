@@ -17,7 +17,7 @@ from ...data.characters.zhongli import (ZHONGLI_COMBO_DICT, ZHONGLI_KIT,
 from ...data.tags import BANEWARD, CLEANSING, TTDS
 from ...data.weapons import (FAV_LANCE, SONG_OF_STILLNESS,
                              TTDS_CATALYSATOR)
-from .._ganyu_vodya import tag_first
+from .._shared.ganyu_vodya import tag_first
 
 NAME = "C1R0 Гань Юй, C0R0 Чжунли, C0R0 Мадам Пин, C6R0 Цин Пин"
 ROTATION = "Чжунли hE / Мадам Пин E Q / Цин Пин E Q / Гань Юй E (C Q C) 4[C]"

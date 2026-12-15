@@ -6,17 +6,16 @@
 
 from __future__ import annotations
 
-import importlib
 from dataclasses import replace
 from typing import Optional
 
-from ..core.engine import Team
-from ..core.entities import Build
-from ..core.stats import S
-from ..data.artifacts import EMPYREAN, MILLELITH
-from ..data.artifacts_presets import stats_with_preset
-from ..data.characters.ping import PING_COMBO_DICT, PING_NAME, PING_TIME
-from ..data.weapons import DEATHMATCH
+from ...core.engine import Team
+from ...core.entities import Build
+from ...core.stats import S
+from ...data.artifacts import EMPYREAN, MILLELITH
+from ...data.artifacts_presets import stats_with_preset
+from ...data.characters.ping import PING_COMBO_DICT, PING_NAME, PING_TIME
+from ...data.weapons import DEATHMATCH
 
 PING_MAIN_STATS = {
     S.ATK_PCT: 0.466,
@@ -54,12 +53,10 @@ def _swap_removed(text: str, remove: str) -> str:
     return text.replace(remove, PING_NAME) if text else text
 
 
-def make_ping_variant(base_folder: str, remove: str, team_name: str,
+def make_ping_variant(base: Team, remove: str, team_name: str,
                       rotation: Optional[str] = None) -> Team:
-    module = importlib.import_module(f"gi_damage.teams.{base_folder}.builds")
-    base = next(iter(module.all_teams().values()))
     if not any(b.name == remove for b in base.builds):
-        raise ValueError(f"{base_folder}: нет персонажа {remove}")
+        raise ValueError(f"{base.name}: нет персонажа {remove}")
 
     builds = _keep_zhongli_millelith(
         [PING_TEAM_BUILD if b.name == remove else b for b in base.builds])

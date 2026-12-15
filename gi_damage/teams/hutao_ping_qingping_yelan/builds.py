@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .._qingping_teams import make_qingping_team, yelan, PING_TIME, QING_TIME
+from .._shared.qingping import make_qingping_team, yelan, PING_TIME, QING_TIME
 from ...data.characters.yelan import YELAN_COMBO_DICT, YELAN_NAME
 from ...data.characters.hutao import HUTAO_NAME
 from ...data.characters.ping import PING_NAME

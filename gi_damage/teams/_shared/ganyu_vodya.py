@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from ..core.buffs import Buff
-from ..core.entities import with_rotation
-from ..data.tags import OFF, ON, VODYA_LEAD_ELEM
+from ...core.buffs import Buff
+from ...core.entities import with_rotation
+from ...data.tags import OFF, ON, VODYA_LEAD_ELEM
 
 
 def tag_first(sources, tag: str, limit: float,

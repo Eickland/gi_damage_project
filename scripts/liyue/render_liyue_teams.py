@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Рендер обычных карточек отрядов с просветлёнными персонажами Ли Юэ.
 
-Скрипт сам находит отряды в ``gi_damage/teams/*/builds.py``, оставляет те,
-где есть хотя бы один просветлённый персонаж фракции ``Ли Юэ``, считает их
-и кладёт HTML-страницу в отдельную папку.
+Скрипт берёт отряды из единого каталога, оставляет те, где есть хотя бы один
+просветлённый персонаж фракции ``Ли Юэ``, считает их и кладёт HTML-страницу
+в отдельную папку.
 
     python -m scripts.liyue.render_liyue_teams
     python -m scripts.liyue.render_liyue_teams --out results/liyue/teams.html
@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import html
 import importlib
-import pkgutil
 import sys
 from pathlib import Path
 from typing import List, Sequence, Tuple
@@ -23,12 +22,12 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import gi_damage.teams as TEAMS
 from gi_damage.core.engine import Team
 from gi_damage.data.factions import LIYUE
 from gi_damage.visual import IconStore
 from gi_damage.visual.cards import render_page
 from scripts.paths import LIYUE_DIR
+from scripts.liyue.teams import discover_liyue_folders
 
 DEFAULT_OUT = LIYUE_DIR / "liyue_teams.html"
 DEFAULT_TITLE = "Отряды Ли Юэ"
@@ -37,10 +36,10 @@ DEFAULT_TITLE = "Отряды Ли Юэ"
 def discover_liyue_teams() -> List[Tuple[Team, List[str]]]:
     """(отряд, имена персонажей Ли Юэ) для всех подходящих отрядов."""
     found: List[Tuple[Team, List[str]]] = []
-    for module_info in pkgutil.iter_modules(TEAMS.__path__):
+    for folder in discover_liyue_folders():
         try:
             module = importlib.import_module(
-                f"gi_damage.teams.{module_info.name}.builds")
+                f"gi_damage.teams.{folder}.builds")
         except ModuleNotFoundError:
             continue
         all_teams = getattr(module, "all_teams", None)

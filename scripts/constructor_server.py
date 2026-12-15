@@ -32,6 +32,7 @@ from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.visual.constructor import build_card, catalog_team
+from gi_damage.teams.catalog import card_slugs
 from scripts.paths import LIYUE_DIR, STAR_TEAMS_DIR
 
 
@@ -113,11 +114,10 @@ def load_team_index(paths) -> list[dict]:
                 out.append(row)
     if out:
         return out
-    # Резервный вариант: все звёздные отряды из скрипта, даже если карточки
+    # Резервный вариант: все звёздные отряды из каталога, даже если карточки
     # ещё не собраны. Именами будут id папок.
     try:
-        from scripts.render_combat_cards import DEFAULT_TEAMS
-        return [{"id": team_id, "name": team_id} for team_id in DEFAULT_TEAMS]
+        return [{"id": team_id, "name": team_id} for team_id in card_slugs()]
     except Exception:
         return []
 

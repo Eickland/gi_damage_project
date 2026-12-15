@@ -5,24 +5,24 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Callable, Mapping, Sequence
 
-from ..core.buffs import TEAM, Buff
-from ..core.cycle import Phase
-from ..core.engine import Config, Team
-from ..core.entities import Build, Enemy, add_state_tags
-from ..core.stats import S
-from ..data.artifacts import (EMPYREAN, GLADIATOR, MILLELITH, NOBLESSE,
+from ...core.buffs import TEAM, Buff
+from ...core.cycle import Phase
+from ...core.engine import Config, Team
+from ...core.entities import Build, Enemy, add_state_tags
+from ...core.stats import S
+from ...data.artifacts import (EMPYREAN, GLADIATOR, MILLELITH, NOBLESSE,
                               SHIMENAWA, CELESTIAL_GIFT)
-from ..data.artifacts_presets import stats_with_preset
-from ..data.characters.hutao import HUTAO_COMBO_DICT, HUTAO_NAME
-from ..data.characters.nicole import NICOLE_COMBO_DICT, NICOLE_NAME
-from ..data.characters.ping import PING_COMBO_DICT, PING_NAME
-from ..data.characters.qingping import QING_COMBO_DICT, QING_NAME
-from ..data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
-from ..data.characters.yelan import YELAN_COMBO_DICT, YELAN_NAME
-from ..data.characters.zhongli import (ZHONGLI_COMBO_DICT, ZHONGLI_NAME,
+from ...data.artifacts_presets import stats_with_preset
+from ...data.characters.hutao import HUTAO_COMBO_DICT, HUTAO_NAME
+from ...data.characters.nicole import NICOLE_COMBO_DICT, NICOLE_NAME
+from ...data.characters.ping import PING_COMBO_DICT, PING_NAME
+from ...data.characters.qingping import QING_COMBO_DICT, QING_NAME
+from ...data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
+from ...data.characters.yelan import YELAN_COMBO_DICT, YELAN_NAME
+from ...data.characters.zhongli import (ZHONGLI_COMBO_DICT, ZHONGLI_NAME,
                                         ZHONGLI_TIME)
-from ..data.tags import NOBLE, ON, PARAMITA, TTDS
-from ..data.weapons import (BALLAD_OF_THE_FJORDS, DEATHMATCH, FAV_BOW,
+from ...data.tags import NOBLE, ON, PARAMITA, TTDS
+from ...data.weapons import (BALLAD_OF_THE_FJORDS, DEATHMATCH, FAV_BOW,
                             FAV_LANCE, FAV_SWORD, OATHSWORN_EYE,
                             TTDS_CATALYSATOR)
 

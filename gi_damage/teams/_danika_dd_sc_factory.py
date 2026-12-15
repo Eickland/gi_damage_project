@@ -9,7 +9,7 @@
 
 from __future__ import annotations
 
-from ._artifact_priority import unique_element_score
+from ._shared.artifact_priority import unique_element_score
 
 from dataclasses import replace
 from itertools import product

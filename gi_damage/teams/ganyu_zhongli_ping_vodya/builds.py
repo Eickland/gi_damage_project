@@ -18,7 +18,7 @@ from ...data.tags import (BANEWARD, CLEANSING, OFF, TTDS,
                           VODYA_LEAD_ELEM)
 from ...data.weapons import (DEATHMATCH, FAV_LANCE, SONG_OF_STILLNESS,
                              TTDS_CATALYSATOR)
-from .._ganyu_vodya import tag_first
+from .._shared.ganyu_vodya import tag_first
 
 NAME = "C1R0 Гань Юй, C0R0 Чжунли, C0R0 Мадам Пин, C0R0 Водяница"
 ROTATION = "Чжунли hE / Мадам Пин E Q / Водяница E / Гань Юй E (C Q C) 4[C]"

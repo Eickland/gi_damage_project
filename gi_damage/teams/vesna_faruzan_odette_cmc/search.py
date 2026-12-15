@@ -21,12 +21,12 @@ from gi_damage.core.search import (Candidate, Investable, SignatureWeapon,
                                    find_alternatives, plan_investments)
 from gi_damage.data.artifacts import *
 from gi_damage.data.weapons import *
-from gi_damage.teams.vesna_vodya_odette_cmc.builds import (
+from gi_damage.teams._shared.builders.vesna_vodya_odette_cmc import (
     cryo_mc_build, make_team, vesna_build, odette_build)
-from gi_damage.teams.mizuki_faruzan_diona_odette.builds import diona_build
-from gi_damage.teams.mizuki_faruzan_qiqi_odette.builds import qiqi_build
-from gi_damage.teams.mizuki_faruzan_qiqi_odette.builds import faruzan_build
-from gi_damage.teams.mizuki_vodya_odette_cmc.builds import vodya_build
+from gi_damage.teams._shared.builders.mizuki_faruzan_diona_odette import diona_build
+from gi_damage.teams._shared.builders.mizuki_faruzan_qiqi_odette import qiqi_build
+from gi_damage.teams._shared.builders.mizuki_faruzan_qiqi_odette import faruzan_build
+from gi_damage.teams._shared.builders.mizuki_vodya_odette_cmc import vodya_build
 from gi_damage.visual import SearchBook
 
 

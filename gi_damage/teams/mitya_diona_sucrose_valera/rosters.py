@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Ростеры отряда mitya_odette_sucrose_valera: созвездия, оружие и артефакты каждого
+Ростеры отряда mitya_diona_sucrose_valera: созвездия, оружие и артефакты каждого
 персонажа (gi_damage/visual/standard_rosters.py);
 плюс сравнение главных статов (текстом).
 
-Запуск:  python -m gi_damage.teams.mitya_odette_sucrose_valera.rosters
-         python -m gi_damage.teams.mitya_odette_sucrose_valera.rosters --details
-         python -m gi_damage.teams.mitya_odette_sucrose_valera.rosters --out файл.html
+Запуск:  python -m gi_damage.teams.mitya_diona_sucrose_valera.rosters
+         python -m gi_damage.teams.mitya_diona_sucrose_valera.rosters --details
+         python -m gi_damage.teams.mitya_diona_sucrose_valera.rosters --out файл.html
 HTML по умолчанию — rosters.html в папке отряда.
 """
 
@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from gi_damage.teams.mitya_odette_sucrose_valera import builds
+from gi_damage.teams.mitya_diona_sucrose_valera import builds
 from gi_damage.visual.standard_rosters import run_standard, print_main_stats
 
 

@@ -5,7 +5,7 @@
     python -m scripts.render_all_invest --budget 20
     python -m scripts.render_all_invest --only sandrone --text   # + текстовые таблицы в консоль
 
-Отряды — из scripts/render_new_teams_pdf.py (GROUPS). Для каждого —
+Отряды — из gi_damage.teams.catalog. Для каждого —
 gi_damage/visual/standard_invest.standard_plan: старт с базовой линии (все
 персонажи куплены на C0 / бесплатном созвездии, без сигн), платно —
 созвездия и сигнатурное оружие (R1 = 1 кост, +1 за пробуждение).

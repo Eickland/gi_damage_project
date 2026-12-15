@@ -21,13 +21,12 @@ from gi_damage.core.search import (Candidate, Investable, SignatureWeapon,
                                    find_alternatives, plan_investments)
 from gi_damage.data.artifacts import *
 from gi_damage.data.weapons import *
-from gi_damage.teams.sandrone_odette_mitya_alyosha.builds import (
+from gi_damage.teams._shared.builders.sandrone_odette_mitya_alyosha import (
     sandrone_build, make_team, odette_build,mitya_build)
-from gi_damage.teams.mizuki_faruzan_cmc_odette.rosters import c6_mizuki_main_stats
-from gi_damage.teams.mizuki_faruzan_diona_odette.builds import diona_build
-from gi_damage.teams.mizuki_faruzan_qiqi_odette.builds import qiqi_build
-from gi_damage.teams.sandrone_odette_mitya_alyosha.builds import alyosha_build
-from gi_damage.teams.sandrone_odette_sucrose_alyosha.builds import sucrose_build
+from gi_damage.teams._shared.builders.mizuki_faruzan_diona_odette import diona_build
+from gi_damage.teams._shared.builders.mizuki_faruzan_qiqi_odette import qiqi_build
+from gi_damage.teams._shared.builders.sandrone_odette_mitya_alyosha import alyosha_build
+from gi_damage.teams._shared.builders.sandrone_odette_sucrose_alyosha import sucrose_build
 from gi_damage.visual import SearchBook
 
 

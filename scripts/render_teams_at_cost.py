@@ -42,12 +42,8 @@ from gi_damage.visual.standard_invest import (
     _maker,
     anastasia_dd_tweak,
 )
-from scripts.render_new_teams_pdf import (
-    GROUPS,
-    pick_teams,
-    render,
-    to_pdf,
-)
+from gi_damage.teams.catalog import report_groups
+from scripts.render_new_teams_pdf import pick_teams, render, to_pdf
 from scripts.paths import STAR_TEAMS_DIR
 
 #: 0 кост, всегда C6.
@@ -173,15 +169,15 @@ def main() -> int:
 
     groups = []
     skipped = []
-    for gtitle, entries in GROUPS:
+    for gtitle, entries in report_groups():
         items = []
         for entry in entries:
-            folder, _, func = entry.partition(":")
+            folder, func = entry.slug, entry.function
             if args.only and args.only not in folder:
                 continue
             try:
                 mod = importlib.import_module(f"gi_damage.teams.{folder}.builds")
-                teams = pick_teams(getattr(mod, func or "all_teams")(), 0)
+                teams = pick_teams(getattr(mod, func)(), 0)
                 team = next(iter(teams.values()))
                 result, base_cost, spent = _best_at_cost(team, mod, args.cost, args.beam)
             except Exception as exc:
@@ -197,7 +193,7 @@ def main() -> int:
                 result,
                 team_name=f"{result.team_name} · {actual} кост",
             )
-            items.append((entry, [result]))
+            items.append((folder, [result]))
             print(f"  {folder}: база {base_cost} + {spent} = {actual} кост")
         if items:
             groups.append((gtitle, items))
