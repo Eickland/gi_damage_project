@@ -69,7 +69,7 @@ def odette_build(constellation: int, weapon,artifacts=(MILLELITH,),
         time=TIMES["Одетта"] + (ODETTE_BURST_TIME if use_burst else 0.0),
     )
     
-def sucrose_build(artifacts, weapon=TTDS_FULL_CATALYSATOR, extra_buffs: Sequence[Buff] = ()) -> Build:
+def sucrose_build(artifacts, weapon=TTDS_CATALYSATOR, extra_buffs: Sequence[Buff] = ()) -> Build:
     
     main_stats = {S.BASE_EM: 187 * 3}
     
@@ -157,7 +157,7 @@ SWAP_BASE = dict(
     sandrone_c=0, sandrone_weapon=TIDAL_SHADOW, sandrone_artifacts=(DISENCHANTMENT,),
     odette_c=2, odette_weapon=FROSTFEATHER.at(1), odette_artifacts=(STELLAR_SET,),
     alyosha_c=6, alyosha_weapon=FAV_LANCE, alyosha_artifacts=(HEART_OF_FORGE,),
-    sucrose_weapon=TTDS_FULL_CATALYSATOR, sucrose_artifacts=(VIRIDESCENT,),
+    sucrose_weapon=TTDS_CATALYSATOR, sucrose_artifacts=(VIRIDESCENT,),
 )
 
 FULL_ATK = {S.ATK_PCT: 0.466 * 3}                      # АТК/АТК/АТК (Даника)

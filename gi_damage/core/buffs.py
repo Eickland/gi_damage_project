@@ -167,6 +167,11 @@ class BuffContext:
     def has(self, tag: str) -> bool:
         return tag in self.state
 
+    @property
+    def rotation_time(self) -> float:
+        """Время текущей ротации в секундах (задаёт движок)."""
+        return self._resolver.rotation_time
+
 
 BuffValue = Union[float, Callable[[BuffContext], float]]
 

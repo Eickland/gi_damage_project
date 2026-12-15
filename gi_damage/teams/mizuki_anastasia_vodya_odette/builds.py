@@ -103,7 +103,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT, artifacts=(STELLAR
     )
 
 
-def vodya_build(constellation: int = 0, weapon=TTDS_HALF_CATALYSATOR, artifacts=(MILLELITH,),
+def vodya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
         character=VODYA_COMBO_DICT["off_field"],
@@ -133,7 +133,7 @@ def reactions(in_dreamdrifter: bool = True):
 def make_team(name: str, mizuki_c: int = 2, mizuki_weapon=WANDERER_SONG.at(5),
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
               mizuki_artifacts=(GILDED,), vodya_artifacts=(MILLELITH,),
-              vodya_weapon=TTDS_HALF_CATALYSATOR, vodya_c: int = 0,
+              vodya_weapon=TTDS_CATALYSATOR, vodya_c: int = 0,
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1),
               anastasia_artifacts=(HEART_OF_FORGE,)) -> Team:
     return Team(

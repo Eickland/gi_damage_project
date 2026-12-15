@@ -36,7 +36,7 @@ from gi_damage.visual import SearchBook
 # --------------------------------------------------------------------------- #
 def alternatives(book: SearchBook) -> None:
     base = make_team("База", 0, EMBERWELL.at(5), 0, SILVER_LIGHT,
-                         SCARLET_PROOF,MILLELITH,TTDS_HALF_CATALYSATOR,0,4, 
+                         SCARLET_PROOF,MILLELITH,TTDS_CATALYSATOR,0,4,
                          (HEART_OF_FORGE.at(2), SCARLET_PROOF.at(2)))
 
     candidates = [
@@ -62,7 +62,7 @@ def alternatives(book: SearchBook) -> None:
 def investments(book: SearchBook, budget: int = 36) -> None:
     # База: всё доступное. В слоте Крио ГГ пока стоит бесплатная Ци Ци.
     baseline = make_team("База", 0, BOUGH.at(3), 0, SILVER_LIGHT,
-                         SCARLET_PROOF,MILLELITH,TTDS_HALF_CATALYSATOR,0,4, 
+                         SCARLET_PROOF,MILLELITH,TTDS_CATALYSATOR,0,4,
                          (HEART_OF_FORGE.at(2), SCARLET_PROOF.at(2)))
     
     baseline = replace(baseline, builds=[
@@ -82,7 +82,7 @@ def investments(book: SearchBook, budget: int = 36) -> None:
                    max_constellation=6, owned=False),
         # C0 тоже стоит кост; пока не куплен — в слоте «Ци Ци»
         Investable("Водяница", "Фарузан",
-                   lambda c: vodya_build(c,TTDS_HALF_CATALYSATOR, (MILLELITH,)),
+                   lambda c: vodya_build(c,TTDS_CATALYSATOR, (MILLELITH,)),
                    max_constellation=6, owned=False),
     ]
     weapons = [

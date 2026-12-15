@@ -15,9 +15,9 @@ from ...data.characters.hutao import HUTAO_COMBO_DICT, HUTAO_NAME
 from ...data.characters.mona import (MONA_COMBO_DICT, MONA_KIT, MONA_NAME)
 from ...data.characters.yelan import (YELAN_COMBO_DICT, YELAN_KIT,
                                       YELAN_NAME)
-from ...data.tags import TTDS_HALF
+from ...data.tags import TTDS
 from ...data.weapons import (BALLAD_OF_THE_FJORDS, CODEX_FAVONIUS, FAV_BOW,
-                             ARTEMISIA, TTDS_HALF_CATALYSATOR)
+                             ARTEMISIA, TTDS_CATALYSATOR)
 
 NAME = "C1R0 Ху Тао, C0R0 Е Лань, C4R0 Мона, C6R0 Фишль"
 ROTATION = ("Е Лань E Q N2 / Фишль E/Q / Мона E Q N1 / "
@@ -44,7 +44,7 @@ def make_team(name: str = NAME) -> Team:
             S.CRIT_VALUE: 0.622}), time=YELAN_TIME)
     mona = Build(
         character=MONA_COMBO_DICT["mona_support"], constellation=4,
-        weapon=TTDS_HALF_CATALYSATOR.at(5), artifacts=(CELESTIAL_GIFT,),
+        weapon=TTDS_CATALYSATOR.at(5), artifacts=(CELESTIAL_GIFT,),
         extra_stats=stats_with_preset({
             S.CRIT_VALUE: 0.1,},preset=STANDART_SUBSTAT_FULL_ATK_PRESET), time=MONA_TIME)
     fischl = Build(

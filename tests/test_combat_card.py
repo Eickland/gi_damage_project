@@ -39,7 +39,8 @@ class SubstatPresetTest(unittest.TestCase):
 class MaxBuffStateTest(unittest.TestCase):
     def test_picks_state_with_most_buffs(self) -> None:
         team = mitya_team.make_team(mitya_team.team_name())
-        resolver = StatResolver(team.builds, team.config.resolve_passes, team.buffs)
+        resolver = StatResolver(team.builds, team.config.resolve_passes, team.buffs,
+                                rotation_time=team.rotation_time)
         states = team_states(team)
         _, active = max_buff_state(team, resolver, "Митя", states)
         self.assertGreaterEqual(len(active), 10)

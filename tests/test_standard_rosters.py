@@ -47,7 +47,7 @@ class StandardRostersDataTest(unittest.TestCase):
         self.assertIn(W.FAV_SWORD.name, _weapon_names("Син Цю"))
         self.assertIn(W.FAV_LANCE.name, _weapon_names("Чжунли"))
         self.assertIn(W.ZHONGLI_SIGNATURE.name, _weapon_names("Чжунли"))
-        self.assertIn(W.TTDS_FULL_CATALYSATOR.name, _weapon_names("Ситлали"))
+        self.assertIn(W.TTDS_CATALYSATOR.name, _weapon_names("Ситлали"))
         self.assertIn(W.WANDERING_STAR.name, _weapon_names("Ситлали"))
 
         self.assertIn(((A.NOBLESSE.name, 4),), _artifact_keys("Син Цю"))

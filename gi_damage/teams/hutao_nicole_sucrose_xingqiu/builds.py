@@ -36,10 +36,10 @@ from ...data.characters.nicole import NICOLE_COMBO_DICT, NICOLE_NAME
 from ...data.characters.sucrose import SUCROSE_COMBO_DICT
 from ...data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
 from ...data.tags import (ARCANE_PROJECTION, CLEANSING, INST, NOBLE, OFF, ON,
-                          PARAMITA, SUCROSE_PASSIVE, THEOSIS, TTDS_FULL,
+                          PARAMITA, SUCROSE_PASSIVE, THEOSIS, TTDS,
                           VV_PYRO)
 from ...data.weapons import (BALLAD_OF_THE_FJORDS, FAV_SWORD, OATHSWORN_EYE,
-                             TTDS_FULL_CATALYSATOR)
+                             TTDS_CATALYSATOR)
 
 # Главные статы из конфига. Сабстаты добавляются пресетом (по умолчанию
 # стандартный), а не копируются из конфига симулятора.
@@ -81,13 +81,13 @@ TEAM_BUFFS = (
 #: Баффы Ху Тао размечены по `sample.gz` (gcsim): у каждого вхождения
 #: свой набор тегов, а не один общий на всю фазу.
 #: Коды в таблицах ниже:
-#:   P — PARAMITA, N — NOBLE, T — TTDS_FULL, I — INST (A4 Сахарозы),
+#:   P — PARAMITA, N — NOBLE, T — TTDS, I — INST (A4 Сахарозы),
 #:   S — SUCROSE_PASSIVE (A1 Сахарозы), G — THEOSIS, V — VV_PYRO,
 #:   C — CLEANSING (для имени источника «Очищение»; Пин в отряде нет).
 _HUTAO_TAG = {
     "P": PARAMITA,
     "N": NOBLE,
-    "T": TTDS_FULL,
+    "T": TTDS,
     "I": INST,
     "S": SUCROSE_PASSIVE,
     "G": THEOSIS,
@@ -270,7 +270,7 @@ def sucrose_build() -> Build:
     return Build(
         character=SUCROSE_COMBO_DICT["vv_q"],
         constellation=6,
-        weapon=TTDS_FULL_CATALYSATOR.at(5),
+        weapon=TTDS_CATALYSATOR.at(5),
         artifacts=(VIRIDESCENT,),
         extra_stats=stats_with_preset(SUCROSE_MAIN_STATS),
         time=PHASE_A_TIMES["Сахароза"],

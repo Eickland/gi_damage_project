@@ -37,7 +37,7 @@ from gi_damage.visual import SearchBook
 # --------------------------------------------------------------------------- #
 def alternatives(book: SearchBook) -> None:
     base = make_team("База", 0, ATONEMENT, 0, SILVER_LIGHT,1,
-                         ECHOES,0,TTDS_FULL_CATALYSATOR,(DISENCHANTMENT,),(HEART_OF_FORGE,), 
+                         ECHOES,0,TTDS_CATALYSATOR,(DISENCHANTMENT,),(HEART_OF_FORGE,),
                          (DISENCHANTMENT,),(MILLELITH,))
 
     candidates = [
@@ -63,11 +63,11 @@ def alternatives(book: SearchBook) -> None:
 def investments(book: SearchBook, budget: int = 40) -> None:
     # База: всё доступное. В слоте Крио ГГ пока стоит бесплатная Ци Ци.
     baseline = make_team("База", 0, THOUSAND_SUNS, 0, SILVER_LIGHT,0,
-                         TTDS_FULL_CATALYSATOR,6,FAV_LANCE,(DISENCHANTMENT,),(DISENCHANTMENT,), 
+                         TTDS_CATALYSATOR,6,FAV_LANCE,(DISENCHANTMENT,),(DISENCHANTMENT,),
                          (MILLELITH,),(HEART_OF_FORGE,))
 
     baseline = replace(baseline, builds=[
-        sucrose_build((VIRIDESCENT,),TTDS_FULL_CATALYSATOR) if b.name == "Митя" else b
+        sucrose_build((VIRIDESCENT,),TTDS_CATALYSATOR) if b.name == "Митя" else b
         for b in baseline.builds])
     baseline = replace(baseline, builds=[
         qiqi_build(6,MILLELITH) if b.name == "Одетта" else b
@@ -82,7 +82,7 @@ def investments(book: SearchBook, budget: int = 40) -> None:
                    lambda c: odette_build(c, SILVER_LIGHT,(DISENCHANTMENT,)),
                    max_constellation=6, owned=False),
         Investable("Митя", "Сахароза",
-                   lambda c: mitya_build(c,TTDS_FULL_CATALYSATOR, (MILLELITH,)),
+                   lambda c: mitya_build(c,TTDS_CATALYSATOR, (MILLELITH,)),
                    max_constellation=6, owned=False),
     ]
     weapons = [

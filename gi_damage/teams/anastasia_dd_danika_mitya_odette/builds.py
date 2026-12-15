@@ -7,8 +7,8 @@
 Реакций, наносящих урон, нет. Резонанс — крио.
 
 Окна баффов на отрезках комбо Анастасии [hEQ, N5 sE, N5 sE, N5 sE]:
-    Эпос Мити (TTDS_FULL/TTDS_HALF) — hEQ, N5 sE, N5 sE; в коротком комбо (ротация
-    < 20.5 с) у Мити половинчатый Эпос.
+    Эпос Мити (TTDS) — hEQ, N5 sE, N5 sE; в коротком комбо (ротация
+    < 20.5 с) движок сам даёт половинчатый бонус Эпоса.
 An Unfinished Requiem: стаки Polestar — polar_always у Анастасии (Team.polar_plan()).
 
 Артефакты: Анастасия — Звёздный сет, Даника — Сердце горна (полная АТК), Митя — Миллелит (Эпос R5), Одетта — Разочарование.
@@ -96,7 +96,7 @@ def danika_build(constellation: int = 0, weapon=ATONEMENT, artifacts=(HEART_OF_F
     ), C2_OTHER_STACKS if constellation >= 2 else 0)
 
 
-def mitya_build(constellation: int = 0, weapon=TTDS_FULL_CATALYSATOR, artifacts=(MILLELITH,),
+def mitya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 main_stats=MAIN_EM, danika_c2_hits: int = 0,
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return _c2(Build(
@@ -132,7 +132,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT, artifacts=(DISENCH
 def make_team(name: str, anastasia_c: int = 0, anastasia_weapon=ARTEMISIA,
               anastasia_artifacts=(DISENCHANTMENT,), short: bool = False,
               danika_c: int = 0, danika_weapon=ATONEMENT, danika_artifacts=(HEART_OF_FORGE,),
-              mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR, mitya_artifacts=(MILLELITH,),
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR, mitya_artifacts=(MILLELITH,),
               odette_c: int = 0, odette_weapon=SILVER_LIGHT, odette_artifacts=(DISENCHANTMENT,)) -> Team:
     c2 = danika_c >= 2
     return Team(
@@ -153,7 +153,7 @@ def make_team(name: str, anastasia_c: int = 0, anastasia_weapon=ARTEMISIA,
 
 def team_name(anastasia_c: int = 0, anastasia_weapon=ARTEMISIA, short: bool = False,
               danika_c: int = 0, danika_weapon=ATONEMENT,
-              mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR,
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR,
               odette_c: int = 0, odette_weapon=SILVER_LIGHT) -> str:
     _dw = (f" ({danika_weapon.name})" if danika_weapon.name != ATONEMENT.name else "")
     combo = "короткое" if short else "полное"
@@ -165,7 +165,7 @@ def team_name(anastasia_c: int = 0, anastasia_weapon=ARTEMISIA, short: bool = Fa
             + f"C{odette_c}R{odette_weapon.refinement} Одетта")
 
 
-VARIANTS = ({"danika_c": 0}, {"danika_c": 1}, {"danika_c": 2}, {"danika_c": 0, "short": True, "mitya_weapon": TTDS_HALF_CATALYSATOR}, {"danika_c": 1, "short": True, "mitya_weapon": TTDS_HALF_CATALYSATOR}, {"danika_c": 2, "short": True, "mitya_weapon": TTDS_HALF_CATALYSATOR},
+VARIANTS = ({"danika_c": 0}, {"danika_c": 1}, {"danika_c": 2}, {"danika_c": 0, "short": True}, {"danika_c": 1, "short": True}, {"danika_c": 2, "short": True},
             {"danika_c": 0, "anastasia_weapon": SILVER_RADIANCE},
             {"danika_c": 0, "danika_weapon": SPRING_TIDE},  # Даника с сигной (Весенний прилив R1)
 )  # сигна Анастасии

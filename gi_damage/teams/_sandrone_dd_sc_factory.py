@@ -83,8 +83,7 @@ from ..data.weapons import (
     FAV_LANCE,
     FAV_SWORD,
     SILVER_LIGHT,
-    TTDS_FULL_CATALYSATOR,
-    TTDS_HALF_CATALYSATOR,
+    TTDS_CATALYSATOR,
     WANDERING_STAR,
 )
 
@@ -319,7 +318,7 @@ def _alyosha_build(
 
 def _mitya_build(
     constellation: int = 0,
-    weapon=TTDS_HALF_CATALYSATOR,
+    weapon=TTDS_CATALYSATOR,
     artifacts: Sequence = (MILLELITH,),
     extra_buffs: Sequence[Buff] = (),
 ) -> Build:
@@ -353,7 +352,7 @@ def _danika_build(
 
 def _vodya_build(
     constellation: int = 0,
-    weapon=TTDS_HALF_CATALYSATOR,
+    weapon=TTDS_CATALYSATOR,
     artifacts: Sequence = (MILLELITH,),
     extra_buffs: Sequence[Buff] = (),
 ) -> Build:
@@ -370,7 +369,7 @@ def _vodya_build(
 
 def _sucrose_build(
     constellation: int = 6,
-    weapon=TTDS_FULL_CATALYSATOR,
+    weapon=TTDS_CATALYSATOR,
     artifacts: Sequence = (VIRIDESCENT,),
     extra_buffs: Sequence[Buff] = (),
 ) -> Build:
@@ -429,7 +428,7 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         _alyosha_build,
     ),
     "Митя": SupportSpec(
-        "Митя", "mitya", 0, TTDS_HALF_CATALYSATOR,
+        "Митя", "mitya", 0, TTDS_CATALYSATOR,
         (
             _art(HEART_OF_FORGE),
             _art(MILLELITH),
@@ -444,7 +443,7 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         _danika_build,
     ),
     "Водяница": SupportSpec(
-        "Водяница", "vodya", 0, TTDS_HALF_CATALYSATOR,
+        "Водяница", "vodya", 0, TTDS_CATALYSATOR,
         (
             _art(MILLELITH),
             _art(MILLELITH.at(2), VOURUKASHA.at(2)),
@@ -452,7 +451,7 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         _vodya_build,
     ),
     "Сахароза": SupportSpec(
-        "Сахароза", "sucrose", 6, TTDS_FULL_CATALYSATOR,
+        "Сахароза", "sucrose", 6, TTDS_CATALYSATOR,
         (_art(VIRIDESCENT), _art(INSTRUCTOR)),
         _sucrose_build,
     ),
@@ -557,7 +556,7 @@ def _assign_artifacts(supports: Sequence[str]) -> Dict[str, Tuple]:
 # --------------------------------------------------------------------------- #
 #  Модуль отряда                                                               #
 # --------------------------------------------------------------------------- #
-TTDS_NAMES = {TTDS_FULL_CATALYSATOR.name, TTDS_HALF_CATALYSATOR.name}
+TTDS_NAMES = {TTDS_CATALYSATOR.name}
 
 
 def _rotation_order(supports: Sequence[str], weapons: Mapping[str, object]) -> list[str]:
@@ -651,11 +650,11 @@ def module_for(supports: Sequence[str]) -> dict:
         weapons["Митя"] = (
             WANDERING_STAR.at(1)
             if ("Водяница" in supports or "Сахароза" in supports)
-            else TTDS_HALF_CATALYSATOR
+            else TTDS_CATALYSATOR
         )
     if "Сахароза" in supports:
         # Сахароза — единственный носитель Эпоса в отряде.
-        weapons["Сахароза"] = TTDS_FULL_CATALYSATOR
+        weapons["Сахароза"] = TTDS_CATALYSATOR
 
     electro_count = sum(1 for s in specs if SUPPORT_ELEMENT[s.name] == "electro")
     if "Даника" in supports and electro_count == 1:

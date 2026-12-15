@@ -125,7 +125,7 @@ def cryo_mc_build(constellation: int = 6, weapon=EXAIPHANES.at(5), artifacts=(NO
     )
 
 
-def vodya_build(constellation: int = 0, weapon=TTDS_HALF_CATALYSATOR, artifacts=(MILLELITH,),
+def vodya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
         character=VODYA_COMBO_DICT["off_field"],
@@ -153,7 +153,7 @@ def reactions():
 def make_team(name: str, vesna_c: int = 0, vesna_weapon=EMBERWELL,
               cmc_c: int = 6, cmc_weapon=EXAIPHANES.at(5), cmc_artifacts=(NOBLESSE,),
               vesna_artifacts=SCARLET_PROOF, vodya_artifacts=(MILLELITH,),
-              vodya_weapon=TTDS_HALF_CATALYSATOR, vodya_c: int = 0,
+              vodya_weapon=TTDS_CATALYSATOR, vodya_c: int = 0,
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1),
               anastasia_artifacts=(HEART_OF_FORGE,)) -> Team:
     return Team(
@@ -176,7 +176,7 @@ def make_team(name: str, vesna_c: int = 0, vesna_weapon=EMBERWELL,
 #: Вариации (как первые две у отряда с Одеттой)
 VARIANTS = (
     ("Весна C0R0, C0R0 Анастасия, C6R5 Крио ГГ, С0R0 Водяница",
-     dict(vesna_weapon=EMBERWELL,vodya_weapon=TTDS_HALF_CATALYSATOR,anastasia_weapon=BREEZEBORNE_BOW.at(1))),
+     dict(vesna_weapon=EMBERWELL,vodya_weapon=TTDS_CATALYSATOR,anastasia_weapon=BREEZEBORNE_BOW.at(1))),
 )
 
 BASE_NAME = VARIANTS[0][0]

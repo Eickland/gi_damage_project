@@ -19,9 +19,9 @@ from ...data.characters.vodyanitsa import (VODYA_COMBO_DICT,
                                             VODYANITSA_KIT,
                                             vodyanitsa_elem_bonus)
 from ...data.tags import (BANEWARD, BANEWARD_OFF, CLEANSING, CLEANSING_OFF,
-                          OFF, ON, TTDS_FULL, VODYA_LEAD_ELEM)
+                          OFF, ON, TTDS, VODYA_LEAD_ELEM)
 from ...data.weapons import (CODEX_FAVONIUS, DEATHMATCH, SONG_OF_STILLNESS,
-                             TTDS_HALF_CATALYSATOR)
+                             TTDS_CATALYSATOR)
 from .._ganyu_vodya import off_field_first, tag_first
 
 NAME = "C1R0 Гань Юй, C6R0 Цин Пин, C0R0 Мадам Пин, C0R0 Водяница"
@@ -81,7 +81,7 @@ def make_team(name: str = NAME) -> Team:
         time=PING_TIME)
     vodya = Build(
         character=VODYA_COMBO_DICT["off_field"], constellation=0,
-        weapon=TTDS_HALF_CATALYSATOR.at(5), artifacts=(MILLELITH,),
+        weapon=TTDS_CATALYSATOR.at(5), artifacts=(MILLELITH,),
         extra_stats=stats_with_preset({S.HP_PCT: 0.466 * 3},
                                              preset=STANDART_SUBSTAT_FULL_HP_PRESET),
         time=VODYA_TIME)
@@ -98,7 +98,7 @@ def make_team(name: str = NAME) -> Team:
     phase = Phase(
         "Единая ротация", 1,
         builds={
-            GANYU_NAME: lambda b: add_state_tags(b, TTDS_FULL),
+            GANYU_NAME: lambda b: add_state_tags(b, TTDS),
             QING_NAME: lambda b: b,
             PING_NAME: lambda b: b,
         },

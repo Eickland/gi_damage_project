@@ -338,13 +338,13 @@ MITYA_COMBO_DICT = {
         MITYA_DD_KIT,
         sources=(
             elemental("Навык удержанием", "atk", HOLD_SKILL_MV, "electro", "skill", [
-                occ(1, ON, NOBLE, INST, SUCROSE_PASSIVE, VV_ELECTRO, TTDS_FULL, TTDS_HALF),
+                occ(1, ON, NOBLE, INST, SUCROSE_PASSIVE, VV_ELECTRO, TTDS),
             ]),
             stellar_conduct(IMPLOSION_NAME, "em", IMPLOSION_EM, "electro", [
                 occ(12, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO, OFFENSIVE_DIRECTIVE,SEVEN_SACRED,CATS_TAIL),
             ], kind="charged"),
             elemental("Взрыв стихии (АТК)", "atk", DD_BURST_ATK_MV, "electro", "burst", [
-                occ(1, ON, NOBLE, INST, SUCROSE_PASSIVE, VV_ELECTRO, TTDS_FULL, TTDS_HALF),
+                occ(1, ON, NOBLE, INST, SUCROSE_PASSIVE, VV_ELECTRO, TTDS),
             ]),
             elemental("Взрыв стихии (МС)", "em", DD_BURST_EM_MV, "electro", "burst", [
                 occ(1, ON, INST, SUCROSE_PASSIVE, VV_ELECTRO),

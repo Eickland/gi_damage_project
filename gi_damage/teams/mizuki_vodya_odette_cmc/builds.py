@@ -126,7 +126,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT,
         time=TIMES["Одетта"] + (ODETTE_BURST_TIME if use_burst else 0.0),
     )
 
-def vodya_build(constellation: int = 0,weapon=TTDS_HALF_CATALYSATOR,artifacts=(MILLELITH,), extra_buffs: Sequence[Buff] = ()) -> Build:
+def vodya_build(constellation: int = 0,weapon=TTDS_CATALYSATOR,artifacts=(MILLELITH,), extra_buffs: Sequence[Buff] = ()) -> Build:
 
     return Build(
         character=VODYA_COMBO_DICT['off_field'],
@@ -167,7 +167,7 @@ def reactions(in_dreamdrifter: bool = True):
 #  Отряды                                                                     #
 # =========================================================================== #
 def make_team(name: str, mizuki_c: int, mizuki_weapon, odette_c, odette_weapon, mizuki_artifacts = (VIRIDESCENT,), vodya_artifacts = (MILLELITH,),
-              vodya_weapon = TTDS_HALF_CATALYSATOR, vodya_c = 0, cmc_c=6, cmc_art=(HEART_OF_FORGE.at(2),SCARLET_PROOF.at(2))) -> Team:
+              vodya_weapon = TTDS_CATALYSATOR, vodya_c = 0, cmc_c=6, cmc_art=(HEART_OF_FORGE.at(2),SCARLET_PROOF.at(2))) -> Team:
     """Собрать отряд. mizuki_c — созвездие Мидзуки (0, 1 или 2).
 
     Ничего «отрядного» по условию здесь не добавляется, поэтому перебор
@@ -191,9 +191,9 @@ def make_team(name: str, mizuki_c: int, mizuki_weapon, odette_c, odette_weapon, 
 
 def all_teams() -> Dict[str, Team]:
     variants = (
-        ("Мидзуки C2, C0 Одетта, C6R5 Крио ГГ, С0R0 Водяница", 2, WANDERER_SONG.at(5), 0, SILVER_LIGHT, (VIRIDESCENT,), (MILLELITH,), TTDS_HALF_CATALYSATOR, 0, 6, (HEART_OF_FORGE.at(2),SCARLET_PROOF.at(2))),
-        ("Мидзуки C2, C2 Одетта, C6R5 Крио ГГ, С0 Водяница", 2, WANDERER_SONG.at(5), 2, SILVER_LIGHT, (GILDED,), (MILLELITH,), TTDS_HALF_CATALYSATOR, 0, 6, (HEART_OF_FORGE.at(2),SCARLET_PROOF.at(2))),
-        ("Мидзуки C3R1, C2R1 Одетта, C6R5 Крио ГГ, С0 Водяница", 3, SUNNY_MORNING_SLEEP_IN.at(1), 2, FROSTFEATHER, (VIRIDESCENT,), (MILLELITH,), TTDS_HALF_CATALYSATOR, 0, 6, (HEART_OF_FORGE.at(2),SCARLET_PROOF.at(2))),
+        ("Мидзуки C2, C0 Одетта, C6R5 Крио ГГ, С0R0 Водяница", 2, WANDERER_SONG.at(5), 0, SILVER_LIGHT, (VIRIDESCENT,), (MILLELITH,), TTDS_CATALYSATOR, 0, 6, (HEART_OF_FORGE.at(2),SCARLET_PROOF.at(2))),
+        ("Мидзуки C2, C2 Одетта, C6R5 Крио ГГ, С0 Водяница", 2, WANDERER_SONG.at(5), 2, SILVER_LIGHT, (GILDED,), (MILLELITH,), TTDS_CATALYSATOR, 0, 6, (HEART_OF_FORGE.at(2),SCARLET_PROOF.at(2))),
+        ("Мидзуки C3R1, C2R1 Одетта, C6R5 Крио ГГ, С0 Водяница", 3, SUNNY_MORNING_SLEEP_IN.at(1), 2, FROSTFEATHER, (VIRIDESCENT,), (MILLELITH,), TTDS_CATALYSATOR, 0, 6, (HEART_OF_FORGE.at(2),SCARLET_PROOF.at(2))),
         ("Мидзуки C6R0, C2R0 Одетта, C6R5 Крио ГГ, С2R1 Водяница", 6, STARCALLERS_WATCH.at(1), 2, AZURELIGHT, (GILDED,), (MILLELITH,), MAELSTROM, 2, 6, (HEART_OF_FORGE.at(2),SCARLET_PROOF.at(2))),
 
 

@@ -14,9 +14,9 @@ from ...data.characters.ganyu import GANYU_COMBO_DICT, GANYU_KIT, GANYU_NAME
 from ...data.characters.ping import PING_COMBO_DICT, PING_KIT, PING_NAME
 from ...data.characters.qingping import (QING_COMBO_DICT, QING_KIT,
                                           QING_NAME)
-from ...data.tags import BANEWARD, CLEANSING, ESCOFFIER_C2, TTDS_HALF
+from ...data.tags import BANEWARD, CLEANSING, ESCOFFIER_C2, TTDS
 from ...data.weapons import (FAV_LANCE, SONG_OF_STILLNESS,
-                             TTDS_HALF_CATALYSATOR)
+                             TTDS_CATALYSATOR)
 from .._ganyu_vodya import tag_first
 
 NAME = "C1R0 Гань Юй, C0R0 Эскоффье, C0R0 Мадам Пин, C6R0 Цин Пин"
@@ -56,13 +56,13 @@ def make_team(name: str = NAME, escoffier_c: int = 0) -> Team:
         time=PING_TIME)
     qing = Build(
         character=QING_COMBO_DICT["eq"], constellation=6,
-        weapon=TTDS_HALF_CATALYSATOR.at(5), artifacts=(NOBLESSE,),
+        weapon=TTDS_CATALYSATOR.at(5), artifacts=(NOBLESSE,),
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466, S.CRIT_VALUE: 0.622}),
         time=QING_TIME)
 
     phase = Phase(
         "Единая ротация", 1,
-        builds={GANYU_NAME: lambda b: add_state_tags(b, TTDS_HALF),
+        builds={GANYU_NAME: lambda b: add_state_tags(b, TTDS),
                 ESCOFFIER_NAME: lambda b: b, PING_NAME: lambda b: b},
         rotation=ROTATION,
     )

@@ -62,7 +62,8 @@ class StatResolver:
     def __init__(self, builds: Sequence[Build], passes: int = 4,
                  team_buffs: Sequence[Buff] = (),
                  team_tags: Iterable[str] = (),
-                 character_tags: Optional[Mapping[str, Iterable[str]]] = None):
+                 character_tags: Optional[Mapping[str, Iterable[str]]] = None,
+                 rotation_time: float = 0.0):
         self.builds: Dict[str, Build] = {b.name: b for b in builds}
         self.passes = max(1, passes)
         self._base: Dict[str, Stats] = {n: b.base_stats() for n, b in self.builds.items()}
@@ -73,6 +74,8 @@ class StatResolver:
             name: frozenset(tags)
             for name, tags in (character_tags or {}).items()
         }
+        #: время текущей ротации; доступно баффам через BuffContext.rotation_time
+        self.rotation_time = rotation_time
         # (владелец, бафф) для всего отряда
         self._buffs: List[Tuple[str, Buff]] = []
         for b in builds:
@@ -323,7 +326,8 @@ class Team:
         factions = self.faction_state()
         return StatResolver(self.builds, self.config.resolve_passes, self.buffs,
                             team_tags=factions.team_tags,
-                            character_tags=factions.member_tags)
+                            character_tags=factions.member_tags,
+                            rotation_time=self.rotation_time)
 
     def polar_plan(self) -> "PolarPlan":
         """Стаки Polestar для ударов отряда.

@@ -9,7 +9,7 @@ from ..core.buffs import SELF, Buff, TEAM, temp, OTHERS
 from ..core.entities import Weapon
 from ..core.stats import S
 from .factions import LIYUE
-from .tags import TTDS_HALF, ON, OFF, TTDS_FULL, ELEGY, MOON_OMEN
+from .tags import TTDS, ON, OFF, ELEGY, MOON_OMEN
 
 # --------------------------------------------------------------------------- #
 WANDERER_SONG = Weapon(
@@ -256,34 +256,42 @@ EMBERWELL = Weapon(
     note="Крафтовое оружие из снежной",
 )
 
-TTDS_BONUS_HALF = {r: 0.12 + 0.06 * (r - 1) for r in range(1, 6)}
-TTDS_BONUS_FULL = {r: 0.24 + 0.12 * (r - 1) for r in range(1, 6)}
+TTDS_BONUS_HALF = {r: 0.12 + 0.03 * (r - 1) for r in range(1, 6)}
+TTDS_BONUS_FULL = {r: 0.24 + 0.06 * (r - 1) for r in range(1, 6)}
+#: Начиная с этой длительности ротации действует полный бонус «Эпоса».
+TTDS_ROTATION_THRESHOLD = 20.5
 
-TTDS_HALF_CATALYSATOR = Weapon(
+
+def ttds_atk_bonus(refinement: int, rotation_time: float) -> float:
+    """Бонус АТК «Эпоса»: полный при длинной ротации, половинный при короткой."""
+    bonuses = (
+        TTDS_BONUS_FULL
+        if rotation_time >= TTDS_ROTATION_THRESHOLD
+        else TTDS_BONUS_HALF
+    )
+    return bonuses[refinement]
+
+
+def _ttds_atk_buff(refinement: int) -> Buff:
+    return temp(
+        S.ATK_PCT,
+        lambda ctx: ttds_atk_bonus(refinement, ctx.rotation_time),
+        requires=(TTDS,),
+        target=TEAM,
+        source=(
+            f"Эпос R{refinement}: +{TTDS_BONUS_FULL[refinement]:.0%} атаки "
+            f"при ротации ≥ {TTDS_ROTATION_THRESHOLD:g} с, "
+            f"+{TTDS_BONUS_HALF[refinement]:.0%} при более короткой"
+        ),
+    )
+
+
+TTDS_CATALYSATOR = Weapon(
     name="Эпос",
     base_atk=401.0,
     refinement=5,
     stats={S.HP_PCT: 0.352},
-    buffs_by_refinement={
-        r: (temp(S.ATK_PCT, TTDS_BONUS_HALF[r], requires=(TTDS_HALF,), target=TEAM,
-                 source=f"Эпос R{r}: +{TTDS_BONUS_HALF[r]:.0%} "
-                        f"атаки персонажу"),)
-        for r in TTDS_BONUS_HALF
-    },
-    note="",
-)
-
-TTDS_FULL_CATALYSATOR = Weapon(
-    name="Эпос",
-    base_atk=401.0,
-    refinement=5,
-    stats={S.HP_PCT: 0.352},
-    buffs_by_refinement={
-        r: (temp(S.ATK_PCT, TTDS_BONUS_FULL[r], requires=(TTDS_FULL,), target=TEAM,
-                 source=f"Эпос R{r}: +{TTDS_BONUS_FULL[r]:.0%} "
-                        f"атаки персонажу"),)
-        for r in TTDS_BONUS_FULL
-    },
+    buffs_by_refinement={r: (_ttds_atk_buff(r),) for r in TTDS_BONUS_FULL},
     note="",
 )
 

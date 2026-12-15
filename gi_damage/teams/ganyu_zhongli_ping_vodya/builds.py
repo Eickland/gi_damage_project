@@ -14,10 +14,10 @@ from ...data.characters.ping import PING_COMBO_DICT, PING_KIT, PING_NAME
 from ...data.characters.vodyanitsa import VODYA_COMBO_DICT
 from ...data.characters.zhongli import (ZHONGLI_COMBO_DICT, ZHONGLI_KIT,
                                         ZHONGLI_NAME)
-from ...data.tags import (BANEWARD, CLEANSING, OFF, TTDS_HALF,
+from ...data.tags import (BANEWARD, CLEANSING, OFF, TTDS,
                           VODYA_LEAD_ELEM)
 from ...data.weapons import (DEATHMATCH, FAV_LANCE, SONG_OF_STILLNESS,
-                             TTDS_HALF_CATALYSATOR)
+                             TTDS_CATALYSATOR)
 from .._ganyu_vodya import tag_first
 
 NAME = "C1R0 Гань Юй, C0R0 Чжунли, C0R0 Мадам Пин, C0R0 Водяница"
@@ -56,7 +56,7 @@ def make_team(name: str = NAME) -> Team:
         time=PING_TIME)
     vodya = Build(
         character=VODYA_COMBO_DICT["off_field"], constellation=0,
-        weapon=TTDS_HALF_CATALYSATOR.at(5), artifacts=(MILLELITH,),
+        weapon=TTDS_CATALYSATOR.at(5), artifacts=(MILLELITH,),
         extra_stats=stats_with_preset(
             {S.HP_PCT: 0.466 * 3},
             preset=STANDART_SUBSTAT_FULL_HP_PRESET),
@@ -64,7 +64,7 @@ def make_team(name: str = NAME) -> Team:
 
     phase = Phase(
         "Единая ротация", 1,
-        builds={GANYU_NAME: lambda b: add_state_tags(b, TTDS_HALF),
+        builds={GANYU_NAME: lambda b: add_state_tags(b, TTDS),
                 ZHONGLI_NAME: lambda b: b,
                 PING_NAME: lambda b: b},
         rotation=ROTATION,

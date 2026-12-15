@@ -31,9 +31,9 @@ from ...data.characters.citlali import CITLALI_COMBO_DICT, CITLALI_NAME, CITLALI
 from ...data.characters.hutao import HUTAO_COMBO_DICT, HUTAO_NAME
 from ...data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
 from ...data.characters.yelan import YELAN_COMBO_DICT, YELAN_NAME
-from ...data.tags import TTDS_FULL
+from ...data.tags import TTDS
 from ...data.weapons import (BALLAD_OF_THE_FJORDS, FAV_BOW, FAV_SWORD,
-                             TTDS_FULL_CATALYSATOR)
+                             TTDS_CATALYSATOR)
 
 HUTAO_MAIN_STATS = {
     S.BASE_EM: 187,
@@ -95,7 +95,7 @@ def yelan_build() -> Build:
 
 def citlali_build() -> Build:
     return Build(character=CITLALI_COMBO_DICT["eq"], constellation=0,
-                 weapon=TTDS_FULL_CATALYSATOR.at(5),
+                 weapon=TTDS_CATALYSATOR.at(5),
                  artifacts=(HERO_SCROLL,),
                  extra_stats=stats_with_preset(CITLALI_MAIN_STATS,
                                                SUPPORT_SUBSTAT_PRESET),
@@ -114,7 +114,7 @@ def hutao_phase(combo: str, time_value: float):
     def patch(b: Build) -> Build:
         b = replace(b, character=HUTAO_COMBO_DICT[combo], time=time_value)
         # Эпос Ситлали переключается на Ху Тао.
-        return add_state_tags(b, TTDS_FULL)
+        return add_state_tags(b, TTDS)
     return patch
 
 

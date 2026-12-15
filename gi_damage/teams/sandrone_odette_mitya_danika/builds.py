@@ -119,7 +119,7 @@ def danika_build(constellation: int = 0, weapon=ATONEMENT, artifacts=(HEART_OF_F
 
 def make_team(name: str, sandrone_c: int = 0, sandrone_weapon=ATONEMENT,
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
-              mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR,
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR,
               danika_c: int = 0, danika_weapon=ATONEMENT,
               sandrone_artifacts=(DISENCHANTMENT,), odette_artifacts=(DISENCHANTMENT,),
               mitya_artifacts=(MILLELITH,), danika_artifacts=(HEART_OF_FORGE,),
@@ -144,7 +144,7 @@ def make_team(name: str, sandrone_c: int = 0, sandrone_weapon=ATONEMENT,
 
 
 def team_name(sandrone_c: int = 0, sandrone_weapon=ATONEMENT, odette_c: int = 0,
-              odette_weapon=SILVER_LIGHT, mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR,
+              odette_weapon=SILVER_LIGHT, mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR,
               danika_c: int = 0, danika_weapon=ATONEMENT) -> str:
     _dw = (f" ({danika_weapon.name})" if danika_weapon.name != ATONEMENT.name else "")
     return (f"C{sandrone_c}R{sandrone_weapon.refinement} Сандроне, "

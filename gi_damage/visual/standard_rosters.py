@@ -60,7 +60,7 @@ KEYS: Dict[str, Tuple[str, ...]] = {
     "Иллуги": ("illuga",),
 }
 
-#: Кандидаты оружия. Оружие базы добавляется само (в т.ч. «Эпос» нужного вида).
+#: Кандидаты оружия. Оружие базы добавляется само (в т.ч. «Эпос»).
 WEAPONS: Dict[str, Sequence] = {
     "Цзы Бай": (W.HARBINGER.at(5), W.FLUTE_OF_EZPITZAL.at(5), W.MOONSHARD.at(1), W.MOONSHARD.at(5)),
     "Линея": (W.SLINGSHOT.at(5), W.COVENANT_FROST_SNOW.at(5), W.GOLDEN_OATH.at(1), W.GOLDEN_OATH.at(5), W.ARTEMISIA.at(1),W.ARTEMISIA.at(3),W.ARTEMISIA.at(5)),
@@ -83,15 +83,14 @@ WEAPONS: Dict[str, Sequence] = {
     "Син Цю": (W.FAV_SWORD,),
     "Чжунли": (W.ZHONGLI_SIGNATURE.at(1), W.ZHONGLI_SIGNATURE.at(5),
               W.FAV_LANCE,W.DEATHMATCH.at(1)),
-    "Ситлали": (W.TTDS_FULL_CATALYSATOR.at(5), W.WANDERING_STAR.at(1),
+    "Ситлали": (W.TTDS_CATALYSATOR.at(5), W.WANDERING_STAR.at(1),
                 W.WANDERING_STAR.at(5),W.STAFF_OF_HOMA.at(1), W.STAFF_OF_HOMA.at(5),),
     "Мадам Пин": (W.PING_SIGNATURE.at(1), W.DEATHMATCH.at(1),
                   W.DEATHMATCH.at(5),W.PING_SIGNATURE.at(5)),
-    "Цин Пин": (W.TTDS_FULL_CATALYSATOR.at(5),
-                W.TTDS_HALF_CATALYSATOR.at(5),
+    "Цин Пин": (W.TTDS_CATALYSATOR.at(5),
                 W.SAC_JADE.at(1), W.SAC_JADE.at(5)),
     "Сянь Юнь": (W.OATHSWORN_EYE.at(5), W.CODEX_FAVONIUS.at(5),
-                 W.TTDS_FULL_CATALYSATOR.at(5)),
+                 W.TTDS_CATALYSATOR.at(5)),
     "Гань Юй": (W.SONG_OF_STILLNESS.at(5), W.AQUA_SIMULACRA.at(1),
                 W.AQUA_SIMULACRA.at(5)),
     "Эскоффье": (W.FAV_LANCE.at(5), W.DEATHMATCH.at(1),
@@ -99,7 +98,7 @@ WEAPONS: Dict[str, Sequence] = {
     "Шэнь Хэ": (W.CALAMITY_QUELLER.at(1), W.FAV_LANCE.at(5),
                 W.DEATHMATCH.at(1)),
     "Мона": (W.WANDERER_SONG.at(5), W.CODEX_FAVONIUS.at(5),
-             W.TTDS_FULL_CATALYSATOR.at(5)),
+             W.TTDS_CATALYSATOR.at(5)),
     "Фишль": (W.ARTEMISIA.at(1), W.FAV_BOW.at(5),
               W.AQUA_SIMULACRA.at(1)),
     "Крио ГГ": (W.EXAIPHANES.at(5), W.FAV_SWORD),

@@ -74,7 +74,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT, artifacts=(DISENCH
     )
 
 
-def mitya_build(constellation: int = 0, weapon=TTDS_HALF_CATALYSATOR, artifacts=(MILLELITH,),
+def mitya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 main_stats={S.BASE_EM: 187.0 * 3},
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
@@ -105,7 +105,7 @@ def alyosha_build(constellation: int = 6, weapon=FAV_LANCE, artifacts=(HEART_OF_
 
 def make_team(name: str, sandrone_c: int = 0, sandrone_weapon=ATONEMENT,
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
-              mitya_c: int = 0, mitya_weapon=TTDS_HALF_CATALYSATOR,
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR,
               alyosha_c: int = 6, alyosha_weapon=FAV_LANCE,
               sandrone_artifacts=(DISENCHANTMENT,), odette_artifacts=(DISENCHANTMENT,),
               mitya_artifacts=(MILLELITH,), alyosha_artifacts=(HEART_OF_FORGE,)) -> Team:

@@ -9,7 +9,7 @@ cryo_mc_odette_sucrose_alyosha: N2 P N2 N2 C N2 Q N2 N2 (9.2 с).
 C6 Крио ГГ (окно FROSTGLOW, 15 с после взрыва): ротация ~18.05 с, окно
 перекрывает почти всю её, поэтому все удары остальных — с FROSTGLOW.
 An Unfinished Requiem: стаки Polestar — polar_always у Анастасии (Team.polar_plan()).
-Эпос Мити (половинчатый бафф, ротация < 20.5 с; окно TTDS_FULL/TTDS_HALF) — на всех ударах Крио ГГ: он идёт сразу после Мити.
+Эпос Мити (окно TTDS; полный или половинчатый бонус движок выбирает по времени ротации) — на всех ударах Крио ГГ: он идёт сразу после Мити.
 
 Артефакты: Анастасия — Звёздный сет, Митя — Миллелит (Эпос R5), Одетта — Звёздный сет, Крио ГГ — Разочарование.
 """
@@ -86,7 +86,7 @@ def cryo_mc_build(constellation: int = 6, weapon=EXAIPHANES.at(5), artifacts=(DI
         extra_stats=merge_dicts(main_stats, STANDART_SUBSTAT_PRESET),
         extra_buffs=tuple(extra_buffs),
         time=TIMES["Крио ГГ"],
-    ), TTDS_FULL, TTDS_HALF), danika_c2_hits)
+    ), TTDS), danika_c2_hits)
 
 def anastasia_build(constellation: int = 0, weapon=BREEZEBORNE_BOW.at(1), artifacts=(STELLAR_SET,),
                     main_stats=MAIN_ATK, danika_c2_hits: int = 0,
@@ -102,7 +102,7 @@ def anastasia_build(constellation: int = 0, weapon=BREEZEBORNE_BOW.at(1), artifa
     )), danika_c2_hits)
 
 
-def mitya_build(constellation: int = 0, weapon=TTDS_HALF_CATALYSATOR, artifacts=(MILLELITH,),
+def mitya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 main_stats=MAIN_EM, danika_c2_hits: int = 0,
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return _c2(_frostglow(Build(
@@ -132,7 +132,7 @@ def danika_build(constellation: int = 0, weapon=ATONEMENT, artifacts=(HEART_OF_F
 def make_team(name: str, cmc_c: int = 6, cmc_weapon=EXAIPHANES.at(5),
               cmc_artifacts=(DISENCHANTMENT,),
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1), anastasia_artifacts=(DISENCHANTMENT,),
-              mitya_c: int = 0, mitya_weapon=TTDS_HALF_CATALYSATOR, mitya_artifacts=(MILLELITH,),
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR, mitya_artifacts=(MILLELITH,),
               odette_c: int = 0, odette_weapon=ATONEMENT, odette_artifacts=(HEART_OF_FORGE,)) -> Team:
     c2 = False
     return Team(
@@ -153,7 +153,7 @@ def make_team(name: str, cmc_c: int = 6, cmc_weapon=EXAIPHANES.at(5),
 
 def team_name(cmc_c: int = 6, cmc_weapon=EXAIPHANES.at(5),
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1),
-              mitya_c: int = 0, mitya_weapon=TTDS_HALF_CATALYSATOR,
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR,
               odette_c: int = 0, odette_weapon=SILVER_LIGHT) -> str:
     _dw = (f" ({odette_weapon.name})" if odette_weapon.name != ATONEMENT.name else "")
     return (f"C{cmc_c}R{cmc_weapon.refinement} Крио ГГ, "

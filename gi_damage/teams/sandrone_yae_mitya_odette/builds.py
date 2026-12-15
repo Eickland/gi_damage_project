@@ -88,7 +88,7 @@ def yae_build(constellation: int = 1, weapon=ECHOES.at(5), artifacts=(DISENCHANT
     )
 
 
-def mitya_build(constellation: int = 0, weapon=TTDS_FULL_CATALYSATOR, artifacts=(MILLELITH,),
+def mitya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 main_stats={S.BASE_EM: 187.0 * 3},
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
@@ -105,7 +105,7 @@ def mitya_build(constellation: int = 0, weapon=TTDS_FULL_CATALYSATOR, artifacts=
 def make_team(name: str, sandrone_c: int = 0, sandrone_weapon=ATONEMENT,
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
               yae_c: int = 1, yae_weapon=ECHOES.at(5),
-              mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR,
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR,
               sandrone_artifacts=(DISENCHANTMENT,), odette_artifacts=(HEART_OF_FORGE,),
               yae_artifacts=(DISENCHANTMENT,), mitya_artifacts=(MILLELITH,)) -> Team:
     return Team(

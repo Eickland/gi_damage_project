@@ -103,7 +103,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT,
         time=TIMES["Одетта"] + (ODETTE_BURST_TIME if use_burst else 0.0),
     )
 
-def vodya_build(constellation: int = 0,weapon=TTDS_HALF_CATALYSATOR,artifacts:ArtifactSet=MILLELITH, extra_buffs: Sequence[Buff] = ()) -> Build:
+def vodya_build(constellation: int = 0,weapon=TTDS_CATALYSATOR,artifacts:ArtifactSet=MILLELITH, extra_buffs: Sequence[Buff] = ()) -> Build:
 
     return Build(
         character=VODYA_COMBO_DICT["off_field"],
@@ -143,7 +143,7 @@ def reactions():
 #  Отряды                                                                     #
 # =========================================================================== #
 def make_team(name: str, vesna_c: int, vesna_weapon, odette_c, odette_weapon, vesna_artifacts = SCARLET_PROOF, vodya_artifacts = MILLELITH,
-              vodya_weapon = TTDS_HALF_CATALYSATOR, vodya_c = 0, faruzan_artifacts = VIRIDESCENT, faruzan_weapon=FAV_BOW) -> Team:
+              vodya_weapon = TTDS_CATALYSATOR, vodya_c = 0, faruzan_artifacts = VIRIDESCENT, faruzan_weapon=FAV_BOW) -> Team:
     """Собрать отряд.
 
     Ничего «отрядного» по условию здесь не добавляется, поэтому перебор
@@ -166,9 +166,9 @@ def make_team(name: str, vesna_c: int, vesna_weapon, odette_c, odette_weapon, ve
 
 def all_teams() -> Dict[str, Team]:
     variants = (
-        ("Весна C0R0, Одетта C0R0, Фарузан C6R0, Водяница C0R0", 0, EMBERWELL, 0, SILVER_LIGHT, SCARLET_PROOF, MILLELITH, TTDS_HALF_CATALYSATOR,0,NOBLESSE,FAV_BOW),
-        ("Весна C0R1, Одетта C0R0, Фарузан C6R0, Водяница C0R0", 0, CHRYSALIS.at(1), 0, SILVER_LIGHT, SCARLET_PROOF, MILLELITH, TTDS_HALF_CATALYSATOR,0,NOBLESSE,FAV_BOW),
-        ("Весна C0R1, Одетта C0R0, Фарузан C6R1, Водяница C0R0", 0, CHRYSALIS.at(1), 0, SILVER_LIGHT, SCARLET_PROOF, MILLELITH, TTDS_HALF_CATALYSATOR,0,NOBLESSE,BREEZEBORNE_BOW),
+        ("Весна C0R0, Одетта C0R0, Фарузан C6R0, Водяница C0R0", 0, EMBERWELL, 0, SILVER_LIGHT, SCARLET_PROOF, MILLELITH, TTDS_CATALYSATOR,0,NOBLESSE,FAV_BOW),
+        ("Весна C0R1, Одетта C0R0, Фарузан C6R0, Водяница C0R0", 0, CHRYSALIS.at(1), 0, SILVER_LIGHT, SCARLET_PROOF, MILLELITH, TTDS_CATALYSATOR,0,NOBLESSE,FAV_BOW),
+        ("Весна C0R1, Одетта C0R0, Фарузан C6R1, Водяница C0R0", 0, CHRYSALIS.at(1), 0, SILVER_LIGHT, SCARLET_PROOF, MILLELITH, TTDS_CATALYSATOR,0,NOBLESSE,BREEZEBORNE_BOW),
         ("Весна C0R1, Одетта C0R0, Фарузан C6R3, Водяница C0R1", 0, CHRYSALIS.at(1), 0, SILVER_LIGHT, SCARLET_PROOF, MILLELITH, MAELSTROM,0,NOBLESSE,BREEZEBORNE_BOW.at(3)),
     )
     return {name: make_team(name, c, vesna_w, c_odette, odette_w, mizuki_art, vodya_art,vodya_w,vodya_c, fara_art,fara_w) for name, 

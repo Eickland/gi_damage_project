@@ -21,11 +21,10 @@ from ..data.characters.xingqiu import XINGQIU_COMBO_DICT, XINGQIU_NAME
 from ..data.characters.yelan import YELAN_COMBO_DICT, YELAN_NAME
 from ..data.characters.zhongli import (ZHONGLI_COMBO_DICT, ZHONGLI_NAME,
                                         ZHONGLI_TIME)
-from ..data.tags import NOBLE, ON, PARAMITA, TTDS_FULL, TTDS_HALF
+from ..data.tags import NOBLE, ON, PARAMITA, TTDS
 from ..data.weapons import (BALLAD_OF_THE_FJORDS, DEATHMATCH, FAV_BOW,
                             FAV_LANCE, FAV_SWORD, OATHSWORN_EYE,
-                            TTDS_FULL_CATALYSATOR,
-                            TTDS_HALF_CATALYSATOR)
+                            TTDS_CATALYSATOR)
 
 HUTAO_MAIN_STATS = {
     S.BASE_EM: 187,
@@ -52,8 +51,7 @@ ZHONGLI_MAIN_STATS = {S.HP_PCT: 0.466 * 3}
 PING_TIME = 2.5
 QING_TIME = 1.6
 
-HUTAO_TAGS = (ON, PARAMITA, NOBLE, TTDS_FULL)
-HUTAO_TAGS_HALF = (ON, PARAMITA, NOBLE, TTDS_HALF)
+HUTAO_TAGS = (ON, PARAMITA, NOBLE, TTDS)
 
 
 def hutao(time_a: float, time_b: float) -> tuple[Build, Build]:
@@ -73,9 +71,8 @@ def ping() -> Build:
                  time=PING_TIME)
 
 
-def qing(ttds_half: bool = False, millelith: bool = False) -> Build:
-    weapon = (TTDS_HALF_CATALYSATOR.at(5) if ttds_half
-              else TTDS_FULL_CATALYSATOR.at(5))
+def qing(millelith: bool = False) -> Build:
+    weapon = TTDS_CATALYSATOR.at(5)
     artifacts = (MILLELITH,) if millelith else (NOBLESSE,)
     return Build(character=QING_COMBO_DICT["eq"], constellation=6,
                  weapon=weapon, artifacts=artifacts,
@@ -125,11 +122,10 @@ def make_qingping_team(name: str, fourth: Build,
                        rotation: str,
                        rotation_b: str | None = None,
                        hydro_resonance: bool = False,
-                       ttds_half: bool = False,
                        qing_millelith: bool = False) -> Team:
     hu_a, hu_b = hutao(times_a[HUTAO_NAME], times_b[HUTAO_NAME])
     p = ping()
-    q = qing(ttds_half, qing_millelith)
+    q = qing(qing_millelith)
     f_a = replace(fourth, character=fourth_combo_a,
                   time=times_a[fourth.name])
     f_b = replace(fourth, character=fourth_combo_b,
@@ -141,7 +137,7 @@ def make_qingping_team(name: str, fourth: Build,
         buffs = (Buff(S.HP_PCT, 0.25, target=TEAM,
                       source="Гидро резонанс: +25% макс. HP"),)
 
-    tags = HUTAO_TAGS_HALF if ttds_half else HUTAO_TAGS
+    tags = HUTAO_TAGS
     phase_a = Phase(
         "Ротация 1: Q Ху Тао", 1,
         builds={

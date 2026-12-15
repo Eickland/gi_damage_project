@@ -86,7 +86,7 @@ def qiqi_build(constellation: int = 0, weapon=FAV_SWORD, artifacts=(MILLELITH,),
     )
 
 
-def sucrose_build(constellation: int = 6, weapon=TTDS_FULL_CATALYSATOR, artifacts=(VIRIDESCENT,),
+def sucrose_build(constellation: int = 6, weapon=TTDS_CATALYSATOR, artifacts=(VIRIDESCENT,),
                   main_stats={S.BASE_EM: 187 * 3},
                   extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
@@ -117,7 +117,7 @@ def alyosha_build(constellation: int = 6, weapon=FAV_LANCE, artifacts=(HEART_OF_
 def make_team(name: str, short: bool = SHORT_DEFAULT,
               anastasia_c: int = 0, anastasia_weapon=ARTEMISIA, anastasia_artifacts=(DISENCHANTMENT,),
               qiqi_c: int = 0, qiqi_weapon=FAV_SWORD, qiqi_artifacts=(MILLELITH,),
-              sucrose_c: int = 6, sucrose_weapon=TTDS_FULL_CATALYSATOR, sucrose_artifacts=(VIRIDESCENT,),
+              sucrose_c: int = 6, sucrose_weapon=TTDS_CATALYSATOR, sucrose_artifacts=(VIRIDESCENT,),
               alyosha_c: int = 6, alyosha_weapon=FAV_LANCE, alyosha_artifacts=(HEART_OF_FORGE,)) -> Team:
     return Team(
         name=name,
@@ -135,7 +135,7 @@ def make_team(name: str, short: bool = SHORT_DEFAULT,
     )
 
 
-def team_name(short: bool = SHORT_DEFAULT, anastasia_c: int = 1, anastasia_weapon=ARTEMISIA, qiqi_c: int = 0, qiqi_weapon=FAV_SWORD, sucrose_c: int = 6, sucrose_weapon=TTDS_FULL_CATALYSATOR, alyosha_c: int = 6, alyosha_weapon=FAV_LANCE) -> str:
+def team_name(short: bool = SHORT_DEFAULT, anastasia_c: int = 1, anastasia_weapon=ARTEMISIA, qiqi_c: int = 0, qiqi_weapon=FAV_SWORD, sucrose_c: int = 6, sucrose_weapon=TTDS_CATALYSATOR, alyosha_c: int = 6, alyosha_weapon=FAV_LANCE) -> str:
     return (f"C{anastasia_c}R{anastasia_weapon.refinement} Анастасия" + (" (ДД, короткое)" if short else " (ДД, полное)") + (f" ({anastasia_weapon.name})" if anastasia_weapon.name != ARTEMISIA.name else "") + ", " + f"C{qiqi_c}R{qiqi_weapon.refinement} Ци Ци" + ", " + f"C{sucrose_c}R{sucrose_weapon.refinement} Сахароза" + ", " + f"C{alyosha_c}R{alyosha_weapon.refinement} Алеша")
 
 

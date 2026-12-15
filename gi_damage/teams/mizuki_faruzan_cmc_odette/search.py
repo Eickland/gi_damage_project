@@ -48,7 +48,7 @@ def mizuki_crown(team):
 # --------------------------------------------------------------------------- #
 def alternatives(book: SearchBook) -> None:
     base = make_team("База", 2, SACFRAG.at(5), 0, SILVER_LIGHT,
-                         (NIGHT_SKY.at(2), AUBADE.at(2)),(MILLELITH,),TTDS_HALF_CATALYSATOR,0,4, 
+                         (NIGHT_SKY.at(2), AUBADE.at(2)),(MILLELITH,),TTDS_CATALYSATOR,0,4,
                          (HEART_OF_FORGE.at(2), SCARLET_PROOF.at(2)))
 
     candidates = [
@@ -74,7 +74,7 @@ def alternatives(book: SearchBook) -> None:
 def investments(book: SearchBook, budget: int = 24) -> None:
     # База: всё доступное. В слоте Крио ГГ пока стоит бесплатная Ци Ци.
     baseline = make_team("База", MIZUKI_C, WANDERER_SONG, 0, SILVER_LIGHT,
-                         (NIGHT_SKY.at(2), AUBADE.at(2)),(MILLELITH,),TTDS_HALF_CATALYSATOR,0,4, 
+                         (NIGHT_SKY.at(2), AUBADE.at(2)),(MILLELITH,),TTDS_CATALYSATOR,0,4,
                          (HEART_OF_FORGE.at(2), SCARLET_PROOF.at(2)),
 )
     baseline = replace(baseline, builds=[
@@ -91,7 +91,7 @@ def investments(book: SearchBook, budget: int = 24) -> None:
                    max_constellation=6, owned=False),
         # C0 тоже стоит кост; пока не куплен — в слоте «Ци Ци»
         Investable("Водяница", "Фарузан",
-                   lambda c: vodya_build(c,TTDS_HALF_CATALYSATOR, (MILLELITH,)),
+                   lambda c: vodya_build(c,TTDS_CATALYSATOR, (MILLELITH,)),
                    max_constellation=6, owned=False),
         # Закреплена на MIZUKI_C: созвездия не покупаются, сигна — да
         Investable("Мидзуки", "Мидзуки",

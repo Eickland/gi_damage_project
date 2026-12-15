@@ -36,7 +36,7 @@ HEALERS = ("Ци Ци", "Алеша", "Диона")
 
 #: (персонаж, сигна) -> базовое оружие. Ключ "*" — для любого персонажа.
 SIGNATURE_FALLBACK = {
-    ("Водяница", W.MAELSTROM.name): W.TTDS_HALF_CATALYSATOR.at(5),
+    ("Водяница", W.MAELSTROM.name): W.TTDS_CATALYSATOR.at(5),
     ("Одетта", W.FROSTFEATHER.name): W.SILVER_LIGHT.at(5),
     ("Весна", W.CHRYSALIS.name): W.BOUGH.at(1),
     ("Митя", W.STARSEALED.name): W.SPINDLELUTE.at(5),

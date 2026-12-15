@@ -83,7 +83,7 @@ def anastasia_build(constellation: int = 0, weapon=ARTEMISIA, artifacts=(DISENCH
         time=DD_TIME_SHORT if short else TIMES["Анастасия"],
     ), danika_c2_hits)
 
-def sucrose_build(constellation: int = 6, weapon=TTDS_FULL_CATALYSATOR, artifacts=(VIRIDESCENT,),
+def sucrose_build(constellation: int = 6, weapon=TTDS_CATALYSATOR, artifacts=(VIRIDESCENT,),
                   main_stats={S.BASE_EM: 187 * 3},
                   extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
@@ -127,7 +127,7 @@ def diona_build(constellation: int = 6, weapon=FAV_BOW.at(5), artifacts=(MILLELI
 
 def make_team(name: str, anastasia_c: int = 0, anastasia_weapon=ARTEMISIA,
               anastasia_artifacts=(DISENCHANTMENT,), short: bool = False,
-              sucrose_c: int = 6, sucrose_weapon=TTDS_FULL_CATALYSATOR, sucrose_artifacts=(VIRIDESCENT,),
+              sucrose_c: int = 6, sucrose_weapon=TTDS_CATALYSATOR, sucrose_artifacts=(VIRIDESCENT,),
               alyosha_c: int = 6, alyosha_weapon=FAV_LANCE, alyosha_artifacts=(HEART_OF_FORGE,),
               diona_c: int = 6, diona_weapon=FAV_BOW.at(5), diona_artifacts=(MILLELITH,)) -> Team:
     c2 = False
@@ -148,7 +148,7 @@ def make_team(name: str, anastasia_c: int = 0, anastasia_weapon=ARTEMISIA,
 
 
 def team_name(anastasia_c: int = 1, anastasia_weapon=ARTEMISIA, short: bool = False,
-              sucrose_c: int = 6, sucrose_weapon=TTDS_FULL_CATALYSATOR,
+              sucrose_c: int = 6, sucrose_weapon=TTDS_CATALYSATOR,
               alyosha_c: int = 6, alyosha_weapon=FAV_LANCE,
               diona_c: int = 6, diona_weapon=FAV_BOW.at(5)) -> str:
     combo = "короткое" if short else "полное"

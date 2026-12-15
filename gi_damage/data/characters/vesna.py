@@ -11,7 +11,7 @@ from ...core.entities import Character, Constellation, with_rotation
 from ...core.sources import Occurrence, elemental, occ, stellar_swirl
 from ...core.stats import S
 from ..tags import (ON, FROSTGLOW,
-                    ARMED, DA1, DA2, DA3, DA4, DA5, DA6, VODYA_LEAD,CATS_TAIL,TTDS_HALF, TTDS_FULL, SEVEN_SACRED, NOBLE)
+                    ARMED, DA1, DA2, DA3, DA4, DA5, DA6, VODYA_LEAD,CATS_TAIL,TTDS, SEVEN_SACRED, NOBLE)
 
 # =========================================================================== #
 #  Весна — анемо, main dps (меч)
@@ -101,36 +101,36 @@ VESNA_KIT = Character(
 VESNA_COMBO_DICT = {
     "vesna_ssw_burst_combo" : with_rotation(VESNA_KIT,sources=(
         elemental("Обычный удар, N1", "atk", 0.799, "anemo", "normal",
-                  [occ(4, ON, TTDS_HALF, TTDS_FULL, NOBLE)]),
+                  [occ(4, ON, TTDS, NOBLE)]),
         elemental("Заряженная атака", "atk", 2.6299, "anemo", "charged",
-                  [occ(4, ON, TTDS_HALF, TTDS_FULL, NOBLE)]),
+                  [occ(4, ON, TTDS, NOBLE)]),
         
         elemental("Использование навыка", "atk", 0.72, "anemo", "skill",
-                  [occ(1, ON, TTDS_HALF, TTDS_FULL, NOBLE)]),
+                  [occ(1, ON, TTDS, NOBLE)]),
 
         elemental("Windborne Sword Lv1", "atk", 0.72, "anemo", "skill",
-                  [occ(1, ON, ARMED, TTDS_HALF, TTDS_FULL, NOBLE)],
+                  [occ(1, ON, ARMED, TTDS, NOBLE)],
                   extra_tags=("windborne_sword",)),
 
         elemental("Windborne Sword Lv2", "atk", 1.08, "anemo", "skill",
-                  [occ(1, ON, ARMED, TTDS_HALF, TTDS_FULL, NOBLE)],
+                  [occ(1, ON, ARMED, TTDS, NOBLE)],
                   extra_tags=("windborne_sword",)),
 
         stellar_swirl("Windborne Sword Lv2 — Spirit Blade", "atk", 2.016,
-                  "anemo",[occ(1, ON, ARMED, DA1, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, NOBLE)],"skill",
+                  "anemo",[occ(1, ON, ARMED, DA1, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS, SEVEN_SACRED, NOBLE)],"skill",
                   extra_tags=("spirit_blade",),
                   multipliers=("disciplinary_action",)),
 
         stellar_swirl("Windborne Sword Lv3 — Spirit Blade x4", "atk", 0.8064,
                   "anemo",
-                  [occ(4, ON, ARMED, DA3, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, NOBLE), 
-                   occ(4, ON, ARMED, DA4, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, NOBLE),
+                  [occ(4, ON, ARMED, DA3, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS, SEVEN_SACRED, NOBLE),
+                   occ(4, ON, ARMED, DA4, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS, SEVEN_SACRED, NOBLE),
                    occ(4, ON, ARMED, DA5, FROSTGLOW, VODYA_LEAD, CATS_TAIL, SEVEN_SACRED)], "skill",
                   extra_tags=("spirit_blade",),multipliers=("disciplinary_action",)),
         stellar_swirl("Windborne Sword Lv3 Spirit Blade Final Hit", "atk",
                   2.8224, "anemo", 
-                  [occ(1, ON, ARMED, DA3, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, NOBLE), 
-                   occ(1, ON, ARMED, DA4, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, NOBLE),
+                  [occ(1, ON, ARMED, DA3, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS, SEVEN_SACRED, NOBLE),
+                   occ(1, ON, ARMED, DA4, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS, SEVEN_SACRED, NOBLE),
                    occ(1, ON, ARMED, DA5, FROSTGLOW, VODYA_LEAD, CATS_TAIL, SEVEN_SACRED)],"skill",
                   extra_tags=("spirit_blade",),multipliers=("disciplinary_action",)),
 
@@ -138,7 +138,7 @@ VESNA_COMBO_DICT = {
                   [occ(5, ON, ARMED)]),
 
         stellar_swirl("Взрыв — Клинок Духа", "atk", 4.7376, "anemo",
-                  [occ(1, ON, ARMED, DA2, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, NOBLE)], "burst",
+                  [occ(1, ON, ARMED, DA2, FROSTGLOW, VODYA_LEAD, CATS_TAIL, TTDS, SEVEN_SACRED, NOBLE)], "burst",
                   extra_tags=("spirit_blade",),multipliers=("disciplinary_action",)),
     
     ), constellation_sources={
@@ -163,10 +163,10 @@ VESNA_COMBO_DICT = {
             ),      
         },
     constellation_patches={
-        2: {"Windborne Sword Lv2 — Spirit Blade": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, CATS_TAIL, SEVEN_SACRED, TTDS_HALF, TTDS_FULL, NOBLE)]),
-                "Windborne Sword Lv3 — Spirit Blade x4": lambda s: replace(s, occurrences=[occ(6, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, SEVEN_SACRED, TTDS_HALF, TTDS_FULL, CATS_TAIL, NOBLE),
-                                                                                           occ(6, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, SEVEN_SACRED, TTDS_HALF, TTDS_FULL)]),
-                "Windborne Sword Lv3 Spirit Blade Final Hit": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, SEVEN_SACRED, TTDS_HALF, TTDS_FULL, CATS_TAIL, NOBLE),
+        2: {"Windborne Sword Lv2 — Spirit Blade": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, CATS_TAIL, SEVEN_SACRED, TTDS, NOBLE)]),
+                "Windborne Sword Lv3 — Spirit Blade x4": lambda s: replace(s, occurrences=[occ(6, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, SEVEN_SACRED, TTDS, CATS_TAIL, NOBLE),
+                                                                                           occ(6, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, SEVEN_SACRED, TTDS)]),
+                "Windborne Sword Lv3 Spirit Blade Final Hit": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, SEVEN_SACRED, TTDS, CATS_TAIL, NOBLE),
                                                                                                 occ(2, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, SEVEN_SACRED, CATS_TAIL, NOBLE)]),
                 "Взрыв — Клинок Духа": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, VODYA_LEAD, VODYA_LEAD, SEVEN_SACRED, CATS_TAIL, NOBLE)]),
             },
@@ -194,19 +194,19 @@ VESNA_COMBO_DICT = {
                   extra_tags=("windborne_sword",)),
 
         stellar_swirl("Windborne Sword Lv2 — Spirit Blade", "atk", 2.016,
-                  "anemo",[occ(1, ON, ARMED, DA1, FROSTGLOW, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, CATS_TAIL, NOBLE)],"skill",
+                  "anemo",[occ(1, ON, ARMED, DA1, FROSTGLOW, TTDS, SEVEN_SACRED, CATS_TAIL, NOBLE)],"skill",
                   extra_tags=("spirit_blade",),
                   multipliers=("disciplinary_action",)),
 
         stellar_swirl("Windborne Sword Lv3 — Spirit Blade x4", "atk", 0.8064,
                   "anemo",
-                  [occ(4, ON, ARMED, DA2, FROSTGLOW, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, CATS_TAIL, NOBLE), 
+                  [occ(4, ON, ARMED, DA2, FROSTGLOW, TTDS, SEVEN_SACRED, CATS_TAIL, NOBLE),
                    occ(4, ON, ARMED, DA3, FROSTGLOW, SEVEN_SACRED, CATS_TAIL, NOBLE),
                    occ(4, ON, ARMED, DA4, FROSTGLOW, SEVEN_SACRED, CATS_TAIL)], "skill",
                   extra_tags=("spirit_blade",),multipliers=("disciplinary_action",)),
         stellar_swirl("Windborne Sword Lv3 Spirit Blade Final Hit", "atk",
                   2.8224, "anemo", 
-                  [occ(1, ON, ARMED, DA2, FROSTGLOW, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, CATS_TAIL, NOBLE), 
+                  [occ(1, ON, ARMED, DA2, FROSTGLOW, TTDS, SEVEN_SACRED, CATS_TAIL, NOBLE),
                    occ(1, ON, ARMED, DA3, FROSTGLOW, SEVEN_SACRED, CATS_TAIL, NOBLE),
                    occ(1, ON, ARMED, DA4, FROSTGLOW, SEVEN_SACRED, CATS_TAIL)],"skill",
                   extra_tags=("spirit_blade",),multipliers=("disciplinary_action",)),
@@ -236,10 +236,10 @@ VESNA_COMBO_DICT = {
             ),      
         },
     constellation_patches={
-        2: {"Windborne Sword Lv2 — Spirit Blade": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, CATS_TAIL, NOBLE)]),
-            "Windborne Sword Lv3 — Spirit Blade x4": lambda s: replace(s, occurrences=[occ(6, ON, ARMED, DA6, FROSTGLOW, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, CATS_TAIL, NOBLE),
+        2: {"Windborne Sword Lv2 — Spirit Blade": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, TTDS, SEVEN_SACRED, CATS_TAIL, NOBLE)]),
+            "Windborne Sword Lv3 — Spirit Blade x4": lambda s: replace(s, occurrences=[occ(6, ON, ARMED, DA6, FROSTGLOW, TTDS, SEVEN_SACRED, CATS_TAIL, NOBLE),
                                                                                        occ(6, ON, ARMED, DA6, FROSTGLOW, SEVEN_SACRED, CATS_TAIL)]),
-            "Windborne Sword Lv3 Spirit Blade Final Hit": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, TTDS_HALF, TTDS_FULL, SEVEN_SACRED, CATS_TAIL, NOBLE),
+            "Windborne Sword Lv3 Spirit Blade Final Hit": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, TTDS, SEVEN_SACRED, CATS_TAIL, NOBLE),
                                                                                             occ(2, ON, ARMED, DA6, FROSTGLOW, SEVEN_SACRED, CATS_TAIL)]),
             "Windborne Sword Lv3 — Spirit Blade x4, C1": lambda s: replace(s, occurrences=[occ(4, ON, ARMED, DA6, FROSTGLOW, SEVEN_SACRED, CATS_TAIL)]),
             "Windborne Sword Lv3 Spirit Blade Final Hit, C1": lambda s: replace(s, occurrences=[occ(1, ON, ARMED, DA6, FROSTGLOW, SEVEN_SACRED, CATS_TAIL)]),

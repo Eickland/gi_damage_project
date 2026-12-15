@@ -78,7 +78,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT, artifacts=(HEART_O
     )
 
 
-def mitya_build(constellation: int = 0, weapon=TTDS_HALF_CATALYSATOR, artifacts=(MILLELITH,),
+def mitya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 main_stats={S.BASE_EM: 187.0 * 3},
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
@@ -108,7 +108,7 @@ def nicole_build(constellation: int = 0, weapon=ECHOES.at(5), artifacts=NICOLE_A
 
 def make_team(name: str, wrio_c: int = 1, wrio_weapon=WANDERER_SONG_CRYO.at(5),
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
-              yae_c: int = 0, yae_weapon=TTDS_HALF_CATALYSATOR,
+              yae_c: int = 0, yae_weapon=TTDS_CATALYSATOR,
               nicole_c: int = 0, nicole_weapon=ECHOES.at(5),
               wrio_artifacts=(STELLAR_SET,), odette_artifacts=(HEART_OF_FORGE,),
               yae_artifacts=(MILLELITH,), nicole_artifacts=NICOLE_ARTIFACTS) -> Team:

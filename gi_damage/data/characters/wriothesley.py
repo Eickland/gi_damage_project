@@ -113,29 +113,29 @@ WRIO_COMBO_DICT = {
         WRIO_KIT,
         sources=(
             elemental("1-й удар", "atk", _na(1), "cryo", "normal", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL),
-                occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL),
+                occ(1, ON, TTDS),
+                occ(2, ON, THEOSIS, TTDS),
             ]),
             elemental("2-й удар", "atk", _na(2), "cryo", "normal", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL),
-                occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL),
+                occ(1, ON, TTDS),
+                occ(2, ON, THEOSIS, TTDS),
             ]),
             stellar_conduct("3-й удар — SC", "atk", _na(3) * SC_SHARE[3], "cryo", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL,ELEGY),
-                occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL,NOBLE),
+                occ(1, ON, TTDS,ELEGY),
+                occ(2, ON, THEOSIS, TTDS,NOBLE),
             ], kind="normal"),
             elemental("4-й удар (2 инстанса)", "atk", _na(4), "cryo", "normal", [
-                occ(2, ON, TTDS_HALF, TTDS_FULL),
-                occ(4, ON, THEOSIS, TTDS_HALF, TTDS_FULL,NOBLE),
+                occ(2, ON, TTDS),
+                occ(4, ON, THEOSIS, TTDS,NOBLE),
             ]),
             # 5-й удар первого круга идёт до первой Luster — без бонуса C1
             stellar_conduct("5-й удар — SC", "atk", _na(5) * SC_SHARE[5], "cryo", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL,ELEGY),
-                occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL, WRIO_C1,NOBLE),
+                occ(1, ON, TTDS,ELEGY),
+                occ(2, ON, THEOSIS, TTDS, WRIO_C1,NOBLE),
             ], kind="normal"),
             stellar_conduct("Luster: Vaulting Fist — SC", "atk", CA_MV * SC_SHARE["ca"], "cryo", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL, WRIO_C1),
-                occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL, WRIO_C1,NOBLE,ELEGY),
+                occ(1, ON, TTDS, WRIO_C1),
+                occ(2, ON, THEOSIS, TTDS, WRIO_C1,NOBLE,ELEGY),
             ], kind="charged"),
         ),
         constellation_sources={
@@ -143,13 +143,13 @@ WRIO_COMBO_DICT = {
             6: (
                 stellar_conduct("C6: сосулька 5-го удара — SC", "atk",
                                 _na(5) * SC_SHARE_C2[5] * C6_ICICLE, "cryo", [
-                    occ(1, ON, TTDS_HALF, TTDS_FULL,ELEGY),
-                    occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL, WRIO_C1,NOBLE),
+                    occ(1, ON, TTDS,ELEGY),
+                    occ(2, ON, THEOSIS, TTDS, WRIO_C1,NOBLE),
                 ], kind="icicle"),
                 stellar_conduct("C6: сосулька Luster — SC", "atk",
                                 CA_MV * SC_SHARE_C2["ca"] * C6_ICICLE, "cryo", [
-                    occ(1, ON, TTDS_HALF, TTDS_FULL, WRIO_C1),
-                    occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL, WRIO_C1,NOBLE,ELEGY),
+                    occ(1, ON, TTDS, WRIO_C1),
+                    occ(2, ON, THEOSIS, TTDS, WRIO_C1,NOBLE,ELEGY),
                 ], kind="icicle"),
             ),
         },
@@ -158,29 +158,29 @@ WRIO_COMBO_DICT = {
         WRIO_KIT,
         sources=(
             elemental("1-й удар", "atk", _na(1), "cryo", "normal", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL),
-                occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL,NOBLE),
+                occ(1, ON, TTDS),
+                occ(2, ON, THEOSIS, TTDS,NOBLE),
             ]),
             elemental("2-й удар", "atk", _na(2), "cryo", "normal", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL),
-                occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL,NOBLE,ELEGY),
+                occ(1, ON, TTDS),
+                occ(2, ON, THEOSIS, TTDS,NOBLE,ELEGY),
             ]),
             stellar_conduct("3-й удар — SC", "atk", _na(3) * SC_SHARE[3], "cryo", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL),
-                occ(3, ON, THEOSIS, TTDS_HALF, TTDS_FULL,NOBLE),
+                occ(1, ON, TTDS),
+                occ(3, ON, THEOSIS, TTDS,NOBLE),
             ], kind="normal"),
             elemental("4-й удар (2 инстанса)", "atk", _na(4), "cryo", "normal", [
-                occ(2, ON, TTDS_HALF, TTDS_FULL),
-                occ(4, ON, THEOSIS, TTDS_HALF, TTDS_FULL,NOBLE,ELEGY),
+                occ(2, ON, TTDS),
+                occ(4, ON, THEOSIS, TTDS,NOBLE,ELEGY),
             ]),
             # 5-й удар первого круга идёт до первой Luster — без бонуса C1
             stellar_conduct("5-й удар — SC", "atk", _na(5) * SC_SHARE[5], "cryo", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL),
-                occ(3, ON, THEOSIS, TTDS_HALF, TTDS_FULL, WRIO_C1,NOBLE,ELEGY),
+                occ(1, ON, TTDS),
+                occ(3, ON, THEOSIS, TTDS, WRIO_C1,NOBLE,ELEGY),
             ], kind="normal"),
             stellar_conduct("Luster: Vaulting Fist — SC", "atk", CA_MV * SC_SHARE["ca"], "cryo", [
-                occ(1, ON, TTDS_HALF, TTDS_FULL, WRIO_C1),
-                occ(3, ON, THEOSIS, TTDS_HALF, TTDS_FULL, WRIO_C1,NOBLE),
+                occ(1, ON, TTDS, WRIO_C1),
+                occ(3, ON, THEOSIS, TTDS, WRIO_C1,NOBLE),
             ], kind="charged"),
         ),
         constellation_sources={
@@ -188,13 +188,13 @@ WRIO_COMBO_DICT = {
             6: (
                 stellar_conduct("C6: сосулька 5-го удара — SC", "atk",
                                 _na(5) * SC_SHARE_C2[5] * C6_ICICLE, "cryo", [
-                    occ(1, ON, TTDS_HALF, TTDS_FULL,ELEGY),
-                    occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL, WRIO_C1,NOBLE),
+                    occ(1, ON, TTDS,ELEGY),
+                    occ(2, ON, THEOSIS, TTDS, WRIO_C1,NOBLE),
                 ], kind="icicle"),
                 stellar_conduct("C6: сосулька Luster — SC", "atk",
                                 CA_MV * SC_SHARE_C2["ca"] * C6_ICICLE, "cryo", [
-                    occ(1, ON, TTDS_HALF, TTDS_FULL, WRIO_C1),
-                    occ(2, ON, THEOSIS, TTDS_HALF, TTDS_FULL, WRIO_C1,NOBLE,ELEGY),
+                    occ(1, ON, TTDS, WRIO_C1),
+                    occ(2, ON, THEOSIS, TTDS, WRIO_C1,NOBLE,ELEGY),
                 ], kind="icicle"),
             ),
         },
@@ -205,15 +205,15 @@ WRIO_COMBO_DICT = {
         WRIO_KIT,
         sources=(
             elemental("1-й удар", "atk", _na(1), "cryo", "normal", [
-                occ(3, ON, TTDS_HALF, TTDS_FULL,VV_CRYO),
+                occ(3, ON, TTDS,VV_CRYO),
                 occ(2, ON),
             ]),
             elemental("2-й удар", "atk", _na(2), "cryo", "normal", [
-                occ(3, ON,ELEGY, TTDS_HALF, TTDS_FULL,VV_CRYO),
+                occ(3, ON,ELEGY, TTDS,VV_CRYO),
                 occ(2, ON),
             ]),
             stellar_conduct("3-й удар — SC", "atk", _na(3) * SC_SHARE[3], "cryo", [
-                occ(3, ON,NOBLE, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
+                occ(3, ON,NOBLE, TTDS,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
                 occ(2, ON,SEVEN_SACRED),
             ], kind="normal"),
             elemental("4-й удар (2 инстанса)", "atk", _na(4), "cryo", "normal", [
@@ -221,10 +221,10 @@ WRIO_COMBO_DICT = {
             ]),
             stellar_conduct("5-й удар — SC", "atk", _na(5) * SC_SHARE[5], "cryo", [
                 occ(2, ON,ELEGY,SEVEN_SACRED),
-                occ(2, ON, WRIO_C1,NOBLE, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
+                occ(2, ON, WRIO_C1,NOBLE, TTDS,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
             ], kind="normal"),
             stellar_conduct("Luster: Vaulting Fist — SC", "atk", CA_MV * SC_SHARE["ca"], "cryo", [
-                occ(2, ON, WRIO_C1,ELEGY, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
+                occ(2, ON, WRIO_C1,ELEGY, TTDS,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
                 occ(2, ON, WRIO_C1),
             ], kind="charged"),
         ),
@@ -234,11 +234,11 @@ WRIO_COMBO_DICT = {
                 stellar_conduct("C6: сосулька 5-го удара — SC", "atk",
                                 _na(5) * SC_SHARE_C2[5] * C6_ICICLE, "cryo", [
                     occ(2, ON,SEVEN_SACRED),
-                    occ(2, ON, WRIO_C1,NOBLE, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
+                    occ(2, ON, WRIO_C1,NOBLE, TTDS,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
                 ], kind="icicle"),
                 stellar_conduct("C6: сосулька Luster — SC", "atk",
                                 CA_MV * SC_SHARE_C2["ca"] * C6_ICICLE, "cryo", [
-                    occ(3, ON, WRIO_C1,NOBLE,ELEGY, TTDS_HALF, TTDS_FULL,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
+                    occ(3, ON, WRIO_C1,NOBLE,ELEGY, TTDS,VV_CRYO,SUCROSE_PASSIVE,INST,CATS_TAIL,SEVEN_SACRED),
                     occ(1, ON,),
                 ], kind="icicle"),
             ),

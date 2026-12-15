@@ -107,7 +107,7 @@ def danika_build(constellation: int = 0, weapon=ATONEMENT, artifacts=(HEART_OF_F
     ), C2_OTHER_STACKS if constellation >= 2 else 0)
 
 
-def mitya_build(constellation: int = 0, weapon=TTDS_FULL_CATALYSATOR, artifacts=(MILLELITH,),
+def mitya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 main_stats=MAIN_EM, danika_c2_hits: int = 0,
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return _c2(Build(
@@ -124,7 +124,7 @@ def mitya_build(constellation: int = 0, weapon=TTDS_FULL_CATALYSATOR, artifacts=
 def make_team(name: str, sandrone_c: int = 0, sandrone_weapon=ATONEMENT,
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1),
               danika_c: int = 0, danika_weapon=ATONEMENT,
-              mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR,
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR,
               sandrone_artifacts=(DISENCHANTMENT,), anastasia_artifacts=(DISENCHANTMENT,),
               danika_artifacts=(HEART_OF_FORGE,), mitya_artifacts=(MILLELITH,),
               mitya_c2_hits: int = 0) -> Team:
@@ -150,7 +150,7 @@ def make_team(name: str, sandrone_c: int = 0, sandrone_weapon=ATONEMENT,
 def team_name(sandrone_c: int = 0, sandrone_weapon=ATONEMENT,
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1),
               danika_c: int = 0, danika_weapon=ATONEMENT,
-              mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR) -> str:
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR) -> str:
     _dw = (f" ({danika_weapon.name})" if danika_weapon.name != ATONEMENT.name else "")
     return (f"C{sandrone_c}R{sandrone_weapon.refinement} Сандроне, "
             f"C{anastasia_c}R{anastasia_weapon.refinement} Анастасия, "

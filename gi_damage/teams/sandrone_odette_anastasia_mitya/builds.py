@@ -102,7 +102,7 @@ def anastasia_build(constellation: int = 0, weapon=BREEZEBORNE_BOW.at(1), artifa
     )
 
 
-def mitya_build(constellation: int = 0, weapon=TTDS_FULL_CATALYSATOR, artifacts=(MILLELITH,),
+def mitya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 main_stats=MAIN_EM, extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
         character=MITYA,
@@ -118,7 +118,7 @@ def mitya_build(constellation: int = 0, weapon=TTDS_FULL_CATALYSATOR, artifacts=
 def make_team(name: str, sandrone_c: int = 0, sandrone_weapon=FLOWER,
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1),
-              mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR,
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR,
               sandrone_artifacts=(DISENCHANTMENT,), odette_artifacts=(STELLAR_SET,),
               anastasia_artifacts=(HEART_OF_FORGE,), mitya_artifacts=(MILLELITH,)) -> Team:
     return Team(
@@ -140,7 +140,7 @@ def make_team(name: str, sandrone_c: int = 0, sandrone_weapon=FLOWER,
 def team_name(sandrone_c: int = 0, sandrone_weapon=FLOWER,
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1),
-              mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR) -> str:
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR) -> str:
     return (f"C{sandrone_c}R{sandrone_weapon.refinement} Сандроне, "
             f"C{odette_c}R{odette_weapon.refinement} Одетта, "
             f"C{anastasia_c}R{anastasia_weapon.refinement} Анастасия, "

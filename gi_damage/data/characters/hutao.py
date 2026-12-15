@@ -219,7 +219,7 @@ HUTAO_KIT = Character(
 #: (HUTAO_PHASE_A / HUTAO_PHASE_B) по sample.gz:
 #:   NOBLE           — Знать 4ч (Син Цю);
 #:   VV_PYRO         — Изумрудная тень 4ч (Сахароза);
-#:   TTDS_FULL       — Эпос R5 (Сахароза);
+#:   TTDS       — Эпос R5 (Сахароза);
 #:   INST/SUCROSE_PASSIVE — A4/A1 Сахарозы: +20% её МС и +50 МС;
 #:   THEOSIS         — +300 АТК от Николь.
 def _hutao_sources(*, with_burst: bool, blood_vape: float,
@@ -355,18 +355,18 @@ HUTAO_COMBO_DICT = {
         sources=(
             elemental("N1", "atk", NA_MV[1] * NA_LIYUE_MULT, "pyro", "normal",
                       [occ(4, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
-                       occ(8, ON, PARAMITA, BANEWARD, TTDS_HALF),]),
+                       occ(8, ON, PARAMITA, BANEWARD, TTDS),]),
             elemental("N2", "atk", NA_MV[2] * NA_LIYUE_MULT, "pyro", "normal",
-                      [occ(6, ON, PARAMITA, TTDS_HALF, amplifying=VAPORIZE_PYRO),
+                      [occ(6, ON, PARAMITA, TTDS, amplifying=VAPORIZE_PYRO),
                        occ(6, ON, PARAMITA),]),
             elemental("Заряженная атака (Очищение)", "atk",
                       CHARGED_MV * CA_LIYUE_MULT, "pyro", "charged",
-                      [occ(9, ON, PARAMITA, CLEANSING, TTDS_HALF,
+                      [occ(9, ON, PARAMITA, CLEANSING, TTDS,
                            amplifying=VAPORIZE_PYRO)],
                       extra_tags=(CLEANSING,)),
             elemental("Кровавый цветок", "atk", BLOOD_BLOSSOM_MV, "pyro",
                       "skill",
-                      [occ(2, ON, PARAMITA, TTDS_HALF, amplifying=VAPORIZE_PYRO)]),
+                      [occ(2, ON, PARAMITA, TTDS, amplifying=VAPORIZE_PYRO)]),
         ),
         constellation_sources={
             1: (
@@ -378,7 +378,7 @@ HUTAO_COMBO_DICT = {
                 # 5 раз N2C: 2 стака -> 60% АТК.
                 elemental("C1: Умбра (2 стака)", "atk", 0.60, "pyro",
                           "charged",
-                          [occ(5, ON, PARAMITA, TTDS_HALF,
+                          [occ(5, ON, PARAMITA, TTDS,
                                amplifying=VAPORIZE_PYRO)]),
             ),
         },

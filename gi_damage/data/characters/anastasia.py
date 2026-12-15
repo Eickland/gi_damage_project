@@ -541,12 +541,12 @@ DD_TIME_15 = 15.0
 #: cats/seven → seven → seven. Это то же затухание, что в старом dd_sc,
 #: растянутое на два дополнительных отрезка.
 _SEG_15 = (
-    (ON, NOBLE, CATS_TAIL, SEVEN_SACRED, INST, TTDS_FULL, TTDS_HALF,
+    (ON, NOBLE, CATS_TAIL, SEVEN_SACRED, INST, TTDS,
      VV_CRYO, SUCROSE_PASSIVE),
-    (ON, NOBLE, CATS_TAIL, SEVEN_SACRED, INST, TTDS_FULL, TTDS_HALF,
+    (ON, NOBLE, CATS_TAIL, SEVEN_SACRED, INST, TTDS,
      VV_CRYO, SUCROSE_PASSIVE),
-    (ON, CATS_TAIL, SEVEN_SACRED, INST, TTDS_FULL, TTDS_HALF, SUCROSE_PASSIVE,VV_CRYO),
-    (ON, CATS_TAIL, SEVEN_SACRED, TTDS_FULL, TTDS_HALF,VV_CRYO),
+    (ON, CATS_TAIL, SEVEN_SACRED, INST, TTDS, SUCROSE_PASSIVE,VV_CRYO),
+    (ON, CATS_TAIL, SEVEN_SACRED, TTDS,VV_CRYO),
     #: C6 Дионы должна работать на всех 6 отрезках комбо.
     (ON, CATS_TAIL, SEVEN_SACRED),
     (ON, CATS_TAIL, SEVEN_SACRED),
@@ -640,22 +640,22 @@ ANASTASIA_COMBO_DICT["dd_sc_15"] = anastasia_dd_15("sc")
 
 #: Без временных баффов отряда (Даника/Алеша/Одетта, Даника/Яэ/Одетта)
 ANASTASIA_COMBO_DICT["dd_sc"] = anastasia_dd("sc", (
-    (ON,NOBLE,CATS_TAIL,SEVEN_SACRED,INST,TTDS_FULL,TTDS_HALF,VV_CRYO, SUCROSE_PASSIVE),
-    (ON,NOBLE,CATS_TAIL,SEVEN_SACRED,INST,TTDS_FULL,TTDS_HALF,VV_CRYO, SUCROSE_PASSIVE),
+    (ON,NOBLE,CATS_TAIL,SEVEN_SACRED,INST,TTDS,VV_CRYO, SUCROSE_PASSIVE),
+    (ON,NOBLE,CATS_TAIL,SEVEN_SACRED,INST,TTDS,VV_CRYO, SUCROSE_PASSIVE),
     (ON,CATS_TAIL,SEVEN_SACRED),
     (ON,SEVEN_SACRED),
 ))
 ANASTASIA_COMBO_DICT["dd_sc_short"] = anastasia_dd("sc", (
-    (ON,NOBLE,CATS_TAIL,SEVEN_SACRED,INST,TTDS_FULL,TTDS_HALF,VV_CRYO, SUCROSE_PASSIVE),
-    (ON,NOBLE,CATS_TAIL,SEVEN_SACRED,INST,TTDS_FULL,TTDS_HALF,VV_CRYO, SUCROSE_PASSIVE),
+    (ON,NOBLE,CATS_TAIL,SEVEN_SACRED,INST,TTDS,VV_CRYO, SUCROSE_PASSIVE),
+    (ON,NOBLE,CATS_TAIL,SEVEN_SACRED,INST,TTDS,VV_CRYO, SUCROSE_PASSIVE),
     (ON,CATS_TAIL,SEVEN_SACRED),
     (ON,SEVEN_SACRED),
 ), n5=2)
 
 #: Отряд Даника / Митя / Одетта: Эпос Мити на первых трёх отрезках
 _SEG_MITYA = (
-    (ON, TTDS_FULL, TTDS_HALF),
-    (ON, TTDS_FULL, TTDS_HALF),
+    (ON, TTDS),
+    (ON, TTDS),
     (ON,),
     (ON,),
 )
@@ -665,8 +665,8 @@ ANASTASIA_COMBO_DICT["dd_sc_mitya_short"] = anastasia_dd("sc", _SEG_MITYA, n5=2)
 #: Отряд Сахароза / Алеша / Диона: окна Сахарозы (Инструктор, A1/A4, Эпос) —
 #: на hEQ и первой N5 sE; Изумрудная тень и Диона — до третьей N5 sE
 _SEG_SUCROSE_DIONA = (
-    (ON, INST, SUCROSE_PASSIVE, TTDS_FULL, TTDS_HALF, VV_CRYO, CATS_TAIL),
-    (ON, SUCROSE_PASSIVE, TTDS_FULL, TTDS_HALF, VV_CRYO, CATS_TAIL),
+    (ON, INST, SUCROSE_PASSIVE, TTDS, VV_CRYO, CATS_TAIL),
+    (ON, SUCROSE_PASSIVE, TTDS, VV_CRYO, CATS_TAIL),
     (ON, VV_CRYO, CATS_TAIL),
     (ON,),
 )
@@ -687,8 +687,8 @@ ANASTASIA_COMBO_DICT["dd_sc_qiqi_short"] = anastasia_dd("sc", _SEG_QIQI, n5=2)
 #: Отряд Ци Ци / Сахароза / Алеша: окна Сахарозы — hEQ и первая N5 sE;
 #: Изумрудная тень и Ци Ци — до третьей N5 sE
 _SEG_SUCROSE_QIQI = (
-    (ON, INST, SUCROSE_PASSIVE, TTDS_FULL, TTDS_HALF, VV_CRYO, SEVEN_SACRED),
-    (ON, INST, SUCROSE_PASSIVE, TTDS_FULL, TTDS_HALF, VV_CRYO, SEVEN_SACRED),
+    (ON, INST, SUCROSE_PASSIVE, TTDS, VV_CRYO, SEVEN_SACRED),
+    (ON, INST, SUCROSE_PASSIVE, TTDS, VV_CRYO, SEVEN_SACRED),
     (ON, VV_CRYO, SEVEN_SACRED),
     (ON,),
 )

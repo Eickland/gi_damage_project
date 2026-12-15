@@ -54,8 +54,7 @@ TAG_RU: Dict[str, str] = {
     "offensive_directive": "Offensive Directive",
     "noble": "Знать 4ч",
     "elegy": "Элегия",
-    "ttds_half": "Эпос (половина)",
-    "ttds_full": "Эпос",
+    "ttds": "Эпос",
     "dreamdrifter": "Дрейф грёз",
     "frostglow": "Морозное сияние",
     "armed_for_action": "Armed for Action",
@@ -86,7 +85,7 @@ TAG_RU: Dict[str, str] = {
 #: Порядок тегов в подписи окна: сначала «где», потом баффы.
 TAG_ORDER = (
     "on_field", "off_field", "instructor", "noble", "elegy",
-    "ttds_full", "ttds_half",
+    "ttds",
     "vv_cryo", "vv_pyro", "vv_hydro", "vv_electro",
     "sucrose_passive", "cats_tail", "seven_sacred",
     "offensive_directive", "dreamdrifter", "frostglow",

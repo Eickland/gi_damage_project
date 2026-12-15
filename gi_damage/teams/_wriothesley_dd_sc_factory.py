@@ -48,8 +48,7 @@ from ..data.weapons import (
     ECHOES,
     FAV_GREATSWORD,
     SILVER_LIGHT,
-    TTDS_FULL_CATALYSATOR,
-    TTDS_HALF_CATALYSATOR,
+    TTDS_CATALYSATOR,
     WANDERER_SONG_CRYO,
     WANDERING_STAR,
 )
@@ -111,7 +110,7 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         _anastasia_build,
     ),
     "Митя": SupportSpec(
-        "Митя", "mitya", 0, TTDS_HALF_CATALYSATOR,
+        "Митя", "mitya", 0, TTDS_CATALYSATOR,
         (
             _art(HEART_OF_FORGE),
             _art(MILLELITH),
@@ -126,7 +125,7 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         _danika_build,
     ),
     "Сахароза": SupportSpec(
-        "Сахароза", "sucrose", 6, TTDS_FULL_CATALYSATOR,
+        "Сахароза", "sucrose", 6, TTDS_CATALYSATOR,
         (_art(VIRIDESCENT), _art(INSTRUCTOR)),
         _sucrose_build,
     ),
@@ -197,7 +196,7 @@ def _assign_artifacts(supports: Sequence[str]) -> Dict[str, Tuple]:
     return {spec.name: arts for spec, arts in zip(specs, best[1])}
 
 
-TTDS_NAMES = {TTDS_FULL_CATALYSATOR.name, TTDS_HALF_CATALYSATOR.name}
+TTDS_NAMES = {TTDS_CATALYSATOR.name}
 
 
 def _rotation_order(supports: Sequence[str], weapons: Mapping[str, object]) -> list[str]:
@@ -275,10 +274,10 @@ def module_for(supports: Sequence[str]) -> dict:
     if "Митя" in supports:
         # Сахароза забирает Эпос себе, Митя переходит на Скитающуюся звезду.
         weapons["Митя"] = (
-            WANDERING_STAR.at(1) if has_sucrose else TTDS_HALF_CATALYSATOR
+            WANDERING_STAR.at(1) if has_sucrose else TTDS_CATALYSATOR
         )
     if has_sucrose:
-        weapons["Сахароза"] = TTDS_FULL_CATALYSATOR
+        weapons["Сахароза"] = TTDS_CATALYSATOR
 
     electro_count = sum(1 for s in supports if s in {"Митя", "Даника", "Яэ Мико"})
     if "Даника" in supports and electro_count == 1:

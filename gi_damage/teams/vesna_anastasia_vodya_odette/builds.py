@@ -127,7 +127,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT, artifacts=(HEART_O
     )
 
 
-def vodya_build(constellation: int = 0, weapon=TTDS_HALF_CATALYSATOR, artifacts=(MILLELITH,),
+def vodya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
         character=VODYA_COMBO_DICT["off_field"],
@@ -154,7 +154,7 @@ def reactions():
 def make_team(name: str, vesna_c: int = 0, vesna_weapon=EMBERWELL,
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
               vesna_artifacts=SCARLET_PROOF, vodya_artifacts=(MILLELITH,),
-              vodya_weapon=TTDS_HALF_CATALYSATOR, vodya_c: int = 0,
+              vodya_weapon=TTDS_CATALYSATOR, vodya_c: int = 0,
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1),
               anastasia_artifacts=(HEART_OF_FORGE,),odette__artifacts=(STELLAR_SET,)) -> Team:
     return Team(

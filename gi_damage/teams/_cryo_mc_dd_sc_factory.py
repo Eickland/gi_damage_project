@@ -67,7 +67,7 @@ from ..data.weapons import (
     FAV_SWORD,
     PROTOTYPE_AMBER,
     SILVER_LIGHT,
-    TTDS_HALF_CATALYSATOR,
+    TTDS_CATALYSATOR,
     WANDERING_STAR,
 )
 from ._sandrone_dd_sc_factory import (
@@ -193,7 +193,7 @@ def _anastasia_cmc_build(
 
 def _sucrose_cmc_build(
     constellation: int = 6,
-    weapon=TTDS_HALF_CATALYSATOR.at(5),
+    weapon=TTDS_CATALYSATOR.at(5),
     artifacts: Sequence = (VIRIDESCENT,),
     extra_buffs: Sequence[Buff] = (),
 ) -> Build:
@@ -230,7 +230,7 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         _diona_build,
     ),
     "Митя": SupportSpec(
-        "Митя", "mitya", 0, TTDS_HALF_CATALYSATOR,
+        "Митя", "mitya", 0, TTDS_CATALYSATOR,
         (
             _art(HEART_OF_FORGE),
             _art(MILLELITH),
@@ -255,12 +255,12 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         _alyosha_build,
     ),
     "Водяница": SupportSpec(
-        "Водяница", "vodya", 0, TTDS_HALF_CATALYSATOR,
+        "Водяница", "vodya", 0, TTDS_CATALYSATOR,
         (_art(MILLELITH),),
         _vodya_build,
     ),
     "Сахароза": SupportSpec(
-        "Сахароза", "sucrose", 6, TTDS_HALF_CATALYSATOR.at(5),
+        "Сахароза", "sucrose", 6, TTDS_CATALYSATOR.at(5),
         (_art(VIRIDESCENT), _art(INSTRUCTOR)),
         _sucrose_cmc_build,
     ),

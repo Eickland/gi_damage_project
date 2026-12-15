@@ -17,9 +17,9 @@ from ...data.characters.shenhe import (SHENHE_COMBO_DICT, SHENHE_NAME,
                                        SHENHE_TIME)
 from ...data.characters.vodyanitsa import VODYA_COMBO_DICT
 from ...data.tags import (BANEWARD, CLEANSING, OFF, SHENHE_Q,
-                          SHENHE_QUILL, TTDS_FULL, VODYA_LEAD_ELEM)
+                          SHENHE_QUILL, TTDS, VODYA_LEAD_ELEM)
 from ...data.weapons import (DEATHMATCH, FAV_LANCE, SONG_OF_STILLNESS,
-                             TTDS_FULL_CATALYSATOR)
+                             TTDS_CATALYSATOR)
 from .._ganyu_vodya import tag_first
 
 NAME = "C1R0 Гань Юй, C1R0 Шэнь Хэ, C0R0 Мадам Пин, C0R0 Водяница"
@@ -100,7 +100,7 @@ def make_team(name: str = NAME, shenhe_c: int = 1) -> Team:
         time=PING_TIME)
     vodya = Build(
         character=VODYA_COMBO_DICT["off_field"], constellation=0,
-        weapon=TTDS_FULL_CATALYSATOR.at(5), artifacts=(MILLELITH,),
+        weapon=TTDS_CATALYSATOR.at(5), artifacts=(MILLELITH,),
         extra_stats=stats_with_preset(
             {S.HP_PCT: 0.466 * 3},
             preset=STANDART_SUBSTAT_FULL_HP_PRESET),
@@ -109,7 +109,7 @@ def make_team(name: str = NAME, shenhe_c: int = 1) -> Team:
     phase = Phase(
         "Единая ротация", 1,
         builds={
-            GANYU_NAME: lambda b: add_state_tags(b, TTDS_FULL),
+            GANYU_NAME: lambda b: add_state_tags(b, TTDS),
             SHENHE_NAME: lambda b: b,
             PING_NAME: lambda b: b,
         },

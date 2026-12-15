@@ -3,7 +3,7 @@
 
 Ротация: Одетта EE / Митя E / Анастасия EQ / Ризли 4×(N5 CA) (13.5 с),
 как в отряде Ризли / Одетта / Митя / Николь, Николь заменена Анастасией.
-Всего 20.6 с ≥ 20.5 — у Мити полный Эпос (TTDS_FULL).
+Всего 20.6 с ≥ 20.5 — у Мити полный Эпос (TTDS).
 Реакций, наносящих урон, нет. Резонанс — крио (3 крио + Митя).
 
 Анастасия — саппорт (Милосердие): корона 10 атак вне поля, Triumph.
@@ -102,7 +102,7 @@ def odette_build(constellation: int = 0, weapon=SILVER_LIGHT, artifacts=(HEART_O
     )
 
 
-def mitya_build(constellation: int = 0, weapon=TTDS_FULL_CATALYSATOR, artifacts=(MILLELITH,),
+def mitya_build(constellation: int = 0, weapon=TTDS_CATALYSATOR, artifacts=(MILLELITH,),
                 main_stats={S.BASE_EM: 187.0 * 3},
                 extra_buffs: Sequence[Buff] = ()) -> Build:
     return Build(
@@ -119,7 +119,7 @@ def mitya_build(constellation: int = 0, weapon=TTDS_FULL_CATALYSATOR, artifacts=
 def make_team(name: str, wrio_c: int = 1, wrio_weapon=WANDERER_SONG_CRYO.at(5),
               anastasia_c: int = 0, anastasia_weapon=BREEZEBORNE_BOW.at(1),
               odette_c: int = 0, odette_weapon=SILVER_LIGHT,
-              mitya_c: int = 0, mitya_weapon=TTDS_FULL_CATALYSATOR,
+              mitya_c: int = 0, mitya_weapon=TTDS_CATALYSATOR,
               wrio_artifacts=(STELLAR_SET,), anastasia_artifacts=(HEART_OF_FORGE,),
               odette_artifacts=(STELLAR_SET,), mitya_artifacts=(MILLELITH,)) -> Team:
     return Team(

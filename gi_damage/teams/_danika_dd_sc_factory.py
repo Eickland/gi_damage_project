@@ -47,7 +47,7 @@ from ..data.weapons import (
     FAV_SWORD,
     FINALE,
     SILVER_LIGHT,
-    TTDS_HALF_CATALYSATOR,
+    TTDS_CATALYSATOR,
 )
 from ._sandrone_dd_sc_factory import (
     SupportSpec,
@@ -130,7 +130,7 @@ SUPPORT_SPECS: Dict[str, SupportSpec] = {
         _diona_build,
     ),
     "Митя": SupportSpec(
-        "Митя", "mitya", 0, TTDS_HALF_CATALYSATOR,
+        "Митя", "mitya", 0, TTDS_CATALYSATOR,
         (
             _art(HEART_OF_FORGE),
             _art(MILLELITH),
