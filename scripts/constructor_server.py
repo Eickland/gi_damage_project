@@ -32,9 +32,13 @@ from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.visual.constructor import build_card, catalog_team
+from scripts.paths import LIYUE_DIR, STAR_TEAMS_DIR
 
 
-DEFAULT_CARDS = ("combat_cards.json", "liyue_combat_cards.json")
+DEFAULT_CARDS = (
+    STAR_TEAMS_DIR / "star_teams_combat_cards.json",
+    LIYUE_DIR / "liyue_combat_cards.json",
+)
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8091
 
@@ -379,7 +383,7 @@ def main() -> int:
     parser.add_argument("--host", default=DEFAULT_HOST)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     parser.add_argument("--cards", nargs="+", default=list(DEFAULT_CARDS),
-                        help="combat_cards.json со списком отрядов (можно несколько)")
+                        help="JSON боевых карточек со списком отрядов (можно несколько)")
     parser.add_argument("--cache", type=int, default=128,
                         help="сколько карточек держать в памяти")
     parser.add_argument("--max-concurrent", type=int, default=1,

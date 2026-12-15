@@ -38,8 +38,9 @@ from gi_damage.visual.search import SEARCH_CSS
 from gi_damage.visual.search import render_plan
 from gi_damage.visual.standard_invest import standard_plan
 from scripts.render_all_rosters import EXTRA_CSS, SharedIconStore, team_list
+from scripts.paths import STAR_TEAMS_DIR
 
-DEFAULT_OUT = "инвест звездных команд.html"
+DEFAULT_OUT = STAR_TEAMS_DIR / "инвест звездных команд.html"
 
 
 SRC = re.compile(r'src="(data:[^"]+)"')
@@ -140,6 +141,7 @@ def main() -> int:
             f"<nav class='toc'>{''.join(toc)}</nav>{''.join(body)}"
             f"{store.script()}{FILTER_JS}{SCROLL_JS}</body></html>")
     out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
     if unfinished:
         print(f"Не досчитано отрядов: {unfinished} — запустите ещё раз.")

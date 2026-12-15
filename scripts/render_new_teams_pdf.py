@@ -41,6 +41,7 @@ from gi_damage.data.baseline import baseline_team
 from gi_damage.visual import IconStore
 from gi_damage.visual.cards import CSS, SCROLL_JS, fmt, render_card
 from gi_damage.visual.filters import FILTER_CSS, FILTER_HTML, FILTER_JS
+from scripts.paths import STAR_TEAMS_DIR
 
 
 class SharedIconStore(IconStore):
@@ -673,7 +674,7 @@ def to_pdf(html_path: Path, pdf_path: Path) -> Path:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default="звездные команды.pdf")
+    ap.add_argument("--out", default=STAR_TEAMS_DIR / "звездные команды.pdf")
     ap.add_argument("--columns", type=int, default=2)
     ap.add_argument("--title", default=None)
     ap.add_argument("--raw", action="store_true",
@@ -694,6 +695,7 @@ def main() -> int:
     groups, changes = collect(args.pick, baseline)
     pdf_path = Path(args.out)
     html_path = pdf_path.with_suffix(".html")
+    html_path.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text(render(groups, args.columns, title, changes), encoding="utf-8")
     print(f"HTML: {html_path.resolve()}")
     if args.html_only:

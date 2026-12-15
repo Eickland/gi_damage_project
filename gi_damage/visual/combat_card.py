@@ -784,6 +784,7 @@ def build_cards(items: Sequence[Tuple[str, Team]], title: str = "Боевые к
 
 def save_cards(cards: Mapping, path: str | Path) -> Path:
     path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(cards, ensure_ascii=False, separators=(",", ":")),
                     encoding="utf-8")
     return path

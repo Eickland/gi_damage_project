@@ -7,9 +7,9 @@
 с таблицей **до нуля** (0.000000 % расхождения).
 
 ```
-python -m scripts.compare_with_excel      # сверка с таблицей
-python -m scripts.run_mizuki_sucrose      # расчёт + примеры ростеров
-python tests/test_mizuki_sucrose.py       # тесты (или python -m pytest tests -q)
+python -m scripts.render_combat_cards --list   # список звёздных отрядов
+python -m scripts.render_combat_cards          # JSON боевых карточек
+python -m unittest discover -s tests -v        # тесты
 ```
 
 Зависимостей нет — только стандартная библиотека Python 3.10+.
@@ -59,43 +59,36 @@ stellar_swirl(
 ```
 gi_damage/
   core/
-    stats.py       контейнер статов, производные значения, режимы крита
-    buffs.py       баффы, условия по тегам, адресация (себе / отряду / другим)
-    sources.py     источники урона и их «вхождения» (состояние + количество)
-    reactions.py   реакции: урон-реакции, распределение и Melt / Vaporize
-    formulas.py    формулы: элементальный урон, SSW, лунные и усиливающие реакции
-    entities.py    Character / Constellation / Weapon / ArtifactSet / Build / Enemy
-    engine.py      Team, разрешение статов по состояниям, расчёт
-    roster.py      массовые расчёты и перестановки
-    report.py      текстовые таблицы
+    движок: статы, баффы, источники урона, реакции, формулы, расчёт отрядов
   data/
-    tags.py        теги состояний
-    factions.py    фракции персонажей и их резонансы
-    characters/    Мидзуки, Крио ГГ, Одетта, Сахароза, Нодкрай и другие
-    weapons.py     оружие листа
-    artifacts.py   наборы артефактов
-    templates.py   ШАБЛОНЫ для своих персонажей/оружия/отрядов + шпаргалка
-  presets/
-    mizuki_sucrose_odette_cmc.py   четыре отряда листа + числа таблицы для сверки
-scripts/
-  run_mizuki_sucrose.py
-  compare_with_excel.py
-tests/
-  test_mizuki_sucrose.py
+    персонажи, оружие, артефакты, фракции, шаблоны
+  teams/
+    отряды: сборки, ростеры и планы инвестиций
+  visual/
+    HTML/JSON-отчёты, карточки, фильтры, иконки, конструктор
+scripts/      генераторы отчётов, сервер конструктора, скрипты Ли Юэ
+tests/        тесты
+assets/icons/ иконки персонажей, оружия и артефактов
+results/      готовые HTML-отчёты и JSON боевых карточек
+docs/         планы, исследования, скриншоты и пояснения
 ```
 
 Добавлять своё удобнее всего копированием блоков из
 `gi_damage/data/templates.py` — там расписан каждый параметр.
+
+Описание готовых файлов и команд их генерации — в
+[results/README.md](results/README.md), обзор документации — в
+[docs/README.md](docs/README.md).
 
 ---
 
 ## 3. Быстрый старт
 
 ```python
-from gi_damage.presets.mizuki_sucrose_odette_cmc import all_teams
+from gi_damage.teams.mizuki_sucrose_cmc_odette.builds import all_teams
 from gi_damage.core.report import team_summary, source_breakdown
 
-for name, team in all_teams(excel_compat=False).items():
+for name, team in all_teams().items():
     result = team.compute()
     print(team_summary(result))       # урон по персонажам, DPR, DPS
     print(source_breakdown(result))   # разбивка по источникам
@@ -122,7 +115,7 @@ print(compare(roster.ranked("dps")))   # декартово произведен
 
 Если замена меняет что-то на уровне отряда (например C2 Мидзуки снижает
 сопротивление цели), используйте `Roster(..., tweak=функция)` — пример есть
-в `scripts/run_mizuki_sucrose.py`.
+в `scripts/render_teams_at_cost.py`.
 
 ### Большие HTML-отчёты
 
@@ -132,6 +125,10 @@ print(compare(roster.ranked("dps")))   # декартово произведен
 `gi_damage/visual/filters.py`: клик по персонажу включает его, второй клик
 исключает, третий сбрасывает; есть поиск и состояние в URL
 (`?inc=…&exc=…`).
+
+Готовые страницы лежат в `results/star_teams/` и `results/liyue/`,
+боевые карточки — в `results/star_teams/star_teams_combat_cards.json` и
+`results/liyue/liyue_combat_cards.json`.
 
 ---
 
@@ -403,7 +400,7 @@ Team(..., config=Config(excel_compat=True))
 `True` — воспроизводит исходную таблицу 1-в-1 (включая её ошибки).
 `False` (по умолчанию) — считает строго по формулам выше.
 
-Разница описана в [РАСХОЖДЕНИЯ.md](РАСХОЖДЕНИЯ.md). Коротко: в таблице
+Разница описана в [docs/РАСХОЖДЕНИЯ.md](docs/РАСХОЖДЕНИЯ.md). Коротко: в таблице
 множитель `(1 + Base stellar swirl DMG%)` применён к урону реакции **дважды**
 (в строке «EMM» и ещё раз в строке урона), из-за чего урон реакций завышен
 примерно на 21 %.

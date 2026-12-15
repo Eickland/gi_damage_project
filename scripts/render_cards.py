@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.visual import IconStore, save_cards, save_png
+from scripts.paths import STAR_TEAMS_DIR
 
 
 def main() -> int:
@@ -28,7 +29,7 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--team", default="mizuki_sucrose_cmc_odette",
                     help="папка в gi_damage/teams с модулем builds.py")
-    ap.add_argument("--out", default="cards.html")
+    ap.add_argument("--out", default=STAR_TEAMS_DIR / "cards.html")
     ap.add_argument("--columns", type=int, default=2)
     ap.add_argument("--png", action="store_true", help="также сохранить PNG")
     args = ap.parse_args()

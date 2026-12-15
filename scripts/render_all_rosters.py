@@ -37,8 +37,9 @@ from gi_damage.visual.icons import IconStore
 from gi_damage.visual.rosters import ROSTER_CSS, RosterBook, render_roster, render_swaps
 from gi_damage.visual.standard_rosters import add_standard_sections
 from scripts.render_new_teams_pdf import GROUPS, SharedIconStore
+from scripts.paths import STAR_TEAMS_DIR
 
-DEFAULT_OUT = "ростеры звездных команд.html"
+DEFAULT_OUT = STAR_TEAMS_DIR / "ростеры звездных команд.html"
 
 
 EXTRA_CSS = """
@@ -169,6 +170,7 @@ def main() -> int:
             f"<nav class='toc'>{''.join(toc)}</nav>{''.join(body)}"
             f"{store.script()}{FILTER_JS}{SCROLL_JS}</body></html>")
     out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
     print(f"HTML: {out.resolve()}  ({out.stat().st_size / 1e6:.1f} МБ, "
           f"иконок: {len(store.uris)})")

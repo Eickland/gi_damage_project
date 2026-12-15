@@ -2,7 +2,7 @@
 """Ростеры отрядов Ли Юэ в одном HTML.
 
     python -m scripts.liyue.render_liyue_rosters
-    python -m scripts.liyue.render_liyue_rosters --out liyue_html/rosters.html
+    python -m scripts.liyue.render_liyue_rosters --out results/liyue/rosters.html
 
 Для каждого отряда — стандартные ростеры (созвездия / оружие / артефакты
 каждого персонажа) и особые секции из его rosters.py, если они есть.
@@ -26,8 +26,9 @@ from gi_damage.visual.rosters import ROSTER_CSS
 from scripts.liyue.teams import discover_liyue_folders
 from scripts.render_all_rosters import EXTRA_CSS, build_team, render_book
 from scripts.render_new_teams_pdf import SharedIconStore
+from scripts.paths import LIYUE_DIR
 
-DEFAULT_OUT = ROOT / "liyue_html" / "ростеры ли юэ.html"
+DEFAULT_OUT = LIYUE_DIR / "ростеры ли юэ.html"
 DEFAULT_TITLE = "Ростеры отрядов Ли Юэ"
 
 

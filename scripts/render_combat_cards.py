@@ -5,11 +5,11 @@
     python -m scripts.render_combat_cards --list
     python -m scripts.render_combat_cards --only mitya
     python -m scripts.render_combat_cards --team mitya_diona_sucrose_valera
-    python -m scripts.render_combat_cards --out C:\\...\\combat_cards.json
+    python -m scripts.render_combat_cards --out C:\\...\\star_teams_combat_cards.json
 
 По умолчанию — все звёздные отряды (391 папка: 390 из GROUPS в
 scripts/render_new_teams_pdf.py + mitya_diona_sucrose_valera). JSON кладётся
-в корень проекта — сервер gi_web читает его как страницу kind="squad".
+в results/star_teams/ — сервер gi_web читает его как страницу kind="squad".
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.visual.combat_card import build_cards, save_cards
 from gi_damage.visual.icons import IconStore
+from scripts.paths import STAR_TEAMS_DIR
 
 #: Все звёздные отряды по разделам — тот же список, что в GROUPS
 #: у scripts/render_new_teams_pdf.py. Это только перечень папок:
@@ -445,7 +446,7 @@ DEFAULT_TEAMS = tuple(
     folder for folders in STELLAR_GROUPS.values() for folder in folders
 )
 
-DEFAULT_OUT = "combat_cards.json"
+DEFAULT_OUT = STAR_TEAMS_DIR / "star_teams_combat_cards.json"
 
 
 def load_team(folder: str):

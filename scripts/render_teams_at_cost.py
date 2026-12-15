@@ -48,6 +48,7 @@ from scripts.render_new_teams_pdf import (
     render,
     to_pdf,
 )
+from scripts.paths import STAR_TEAMS_DIR
 
 #: 0 кост, всегда C6.
 FREE_C6 = {
@@ -160,7 +161,7 @@ def main() -> int:
     ap.add_argument("--cost", type=int, default=5,
                     help="итоговый уровень инвестиций всех отрядов (по умолчанию 5)")
     ap.add_argument("--out", default=None,
-                    help="HTML/PDF; по умолчанию «инвест-{cost}.html/.pdf»")
+                    help="HTML/PDF; по умолчанию results/star_teams/инвест-{cost}.html/.pdf")
     ap.add_argument("--html-only", action="store_true", help="не печатать PDF")
     ap.add_argument("--columns", type=int, default=2, help="карточек в ряд")
     ap.add_argument("--only", default=None, help="фильтр по имени папки отряда")
@@ -214,7 +215,8 @@ def main() -> int:
     )
     page = render(groups, args.columns, title, note=note)
 
-    html_path = Path(args.out or f"инвест-{args.cost}.html")
+    html_path = Path(args.out) if args.out else STAR_TEAMS_DIR / f"инвест-{args.cost}.html"
+    html_path.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text(page, encoding="utf-8")
     print(f"HTML: {html_path.resolve()}  ({html_path.stat().st_size / 1e6:.2f} МБ)")
     if skipped:

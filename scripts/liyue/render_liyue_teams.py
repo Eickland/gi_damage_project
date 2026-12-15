@@ -6,7 +6,7 @@
 и кладёт HTML-страницу в отдельную папку.
 
     python -m scripts.liyue.render_liyue_teams
-    python -m scripts.liyue.render_liyue_teams --out liyue_html/teams.html
+    python -m scripts.liyue.render_liyue_teams --out results/liyue/teams.html
 """
 
 from __future__ import annotations
@@ -28,8 +28,9 @@ from gi_damage.core.engine import Team
 from gi_damage.data.factions import LIYUE
 from gi_damage.visual import IconStore
 from gi_damage.visual.cards import render_page
+from scripts.paths import LIYUE_DIR
 
-DEFAULT_OUT = ROOT / "liyue_html" / "liyue_teams.html"
+DEFAULT_OUT = LIYUE_DIR / "liyue_teams.html"
 DEFAULT_TITLE = "Отряды Ли Юэ"
 
 

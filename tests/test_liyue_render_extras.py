@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class LiyueRenderExtrasTest(unittest.TestCase):
     def test_combat_cards_json(self) -> None:
-        path = ROOT / "liyue_combat_cards.json"
+        path = ROOT / "results" / "liyue" / "liyue_combat_cards.json"
         self.assertTrue(path.is_file())
         data = json.loads(path.read_text(encoding="utf-8"))
         folders = set(discover_liyue_folders())
@@ -25,7 +25,7 @@ class LiyueRenderExtrasTest(unittest.TestCase):
         self.assertEqual(ids, folders)
 
     def test_rosters_html(self) -> None:
-        path = ROOT / "liyue_html" / "ростеры ли юэ.html"
+        path = ROOT / "results" / "liyue" / "ростеры ли юэ.html"
         self.assertTrue(path.is_file())
         text = path.read_text(encoding="utf-8")
         self.assertIn("Ростеры отрядов Ли Юэ", text)

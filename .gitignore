@@ -1,23 +1,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-*.html
-*.pdf.invest_cache/
 *.pdf
 _backups/
-.invest_cache/
+.invest_cache*/
 .vscode/
-.invest_cache_old/
-.json
-.md
-.png
-!инвест звездных команд.html
-!звездные команды.html
-!ростеры звездных команд.html
-!инвест-4.html
-!инвест-5.html
-!инвест-6.html
-!combat_cards.json
-!liyue_combat_cards.json
-!liyue_html/liyue_teams.html
-!liyue_html/ростеры ли юэ.html

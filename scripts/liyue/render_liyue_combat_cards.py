@@ -6,7 +6,7 @@
     python -m scripts.liyue.render_liyue_combat_cards --team hutao_yelan_xilonen_xingqiu
 
 По умолчанию собирает все отряды, где есть просветлённый персонаж Ли Юэ,
-и сохраняет ``liyue_combat_cards.json`` в корень проекта — его читает
+и сохраняет ``liyue_combat_cards.json`` в results/liyue/ — его читает
 gi_web как страницу kind="squad".
 """
 
@@ -22,8 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from gi_damage.visual.combat_card import build_cards, save_cards
 from gi_damage.visual.icons import IconStore
 from scripts.liyue.teams import discover_liyue_folders
+from scripts.paths import LIYUE_DIR
 
-DEFAULT_OUT = "liyue_combat_cards.json"
+DEFAULT_OUT = LIYUE_DIR / "liyue_combat_cards.json"
 
 
 def load_team(folder: str):
