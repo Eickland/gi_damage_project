@@ -629,6 +629,90 @@ def anastasia_dd_15(mode: str = "sc",
 ANASTASIA_COMBO_DICT["dd_sc_15"] = anastasia_dd_15("sc")
 
 
+DD_COMBO_TEXT_14_6 = "hE N3 Q N3d N3d N3sE N3sE n3Se N1"
+DD_TIME_14_6 = 14.6
+
+#: Комбо 14.6 с: hE N3 Q N3d N3d N3sE N3sE n3Se N1.
+#: Шесть отрезков: hE N3 Q, N3d, N3d, три N3sE; в последнем отрезке
+#: после третьей sE добавляется N1. Окна баффов те же, что у общего
+#: комбо 15 с, но без N4/N5.
+_SEG_14_6 = (
+    (ON, NOBLE, CATS_TAIL, SEVEN_SACRED, INST, TTDS,
+     VV_CRYO, SUCROSE_PASSIVE),
+    (ON, NOBLE, CATS_TAIL, SEVEN_SACRED, INST, TTDS,
+     VV_CRYO, SUCROSE_PASSIVE),
+    (ON, CATS_TAIL, SEVEN_SACRED, INST, TTDS, SUCROSE_PASSIVE,
+     VV_CRYO),
+    (ON, CATS_TAIL, SEVEN_SACRED, TTDS, VV_CRYO),
+    (ON, CATS_TAIL, SEVEN_SACRED),
+    (ON, CATS_TAIL, SEVEN_SACRED),
+)
+
+
+def anastasia_dd_14_6(mode: str = "sc",
+                      seg_tags: Sequence[Sequence[str]] = _SEG_14_6) -> Character:
+    """Анастасия-ДД: hE N3 Q N3d N3d N3sE N3sE n3Se N1 (14.6 с).
+
+    seg_tags: 6 наборов тегов:
+      0 — hE + N3 + Q;
+      1, 2 — N3d (N3 с отменой рывком);
+      3, 4 — N3sE (Annihilation 1/2);
+      5 — N3sE (Annihilation 3) + N1.
+
+    N3d не активирует особый навык; N3sE активирует очередную стадию
+    Annihilation. Внутри модели n3Se — тот же N3sE (третья стадия).
+    """
+    if mode not in ("sc", "ssw"):
+        raise ValueError(f"mode должен быть 'sc' или 'ssw', а не {mode!r}")
+    segs = [tuple(t) for t in seg_tags]
+    if len(segs) != 6:
+        raise ValueError("для комбо 14.6 с нужно 6 наборов тегов")
+    direct = stellar_conduct if mode == "sc" else stellar_swirl
+    label = "SC" if mode == "sc" else "SSW"
+    g = ("glory_c2",)
+
+    sources = [
+        elemental("Навык удержанием — начальный урон", "atk", DD_HOLD_MV,
+                  "cryo", "skill", [occ(1, *segs[0])]),
+        direct(f"Взрыв «The Evernight Yields to Dawn» ({label})",
+               "atk", DD_BURST_MV[mode], "cryo",
+               [occ(1, *segs[0])], kind="burst", multipliers=g),
+    ]
+    # N3 во всех шести отрезках; в последнем дополнительно N1.
+    for n in range(1, 4):
+        mv, inst = SPEAR_CRYO[n]
+        cryo_occ = [occ(inst, *seg) for seg in segs]
+        sg_occ = [occ(1, *seg) for seg in segs]
+        if n == 1:
+            cryo_occ.append(occ(1, *segs[5]))
+            sg_occ.append(occ(1, *segs[5]))
+        sources.append(elemental(f"Копьё {n}-й удар — крио", "atk", mv,
+                                 "cryo", "normal", cryo_occ, multipliers=g))
+        sources.append(direct(f"Копьё {n}-й удар — {label}", "atk",
+                              SPEAR_SG[mode][n], "cryo", sg_occ,
+                              kind="normal", multipliers=g))
+    # Три sE: первая даёт 5 крио-ударов, все три — звёздный проводник.
+    sources.append(elemental("Annihilation 1 — крио", "atk", DOOM1_CRYO_MV,
+                             "cryo", "skill",
+                             [occ(DOOM1_CRYO_HITS, *segs[3])], multipliers=g))
+    for i, seg in enumerate(segs[3:]):
+        sources.append(direct(f"Annihilation {i + 1} — {label}", "atk",
+                              DOOM_SG[mode][i], "cryo",
+                              [occ(1, *seg)], kind="skill", multipliers=g))
+    return with_rotation(
+        ANASTASIA_DD_KIT,
+        sources=tuple(sources),
+        constellation_sources={
+            6: (direct(f"C6: Annihilation 3 ×250% ({label})", "atk",
+                       DOOM_SG[mode][2] * C6_GLORY_DOOM3, "cryo",
+                       [occ(1, *segs[5])], kind="skill", multipliers=g),),
+        },
+    )
+
+
+ANASTASIA_COMBO_DICT["dd_sc_14_6"] = anastasia_dd_14_6("sc")
+
+
 # --------------------------------------------------------------------------- #
 #  ДД-комбо под отряды. Теги — по отрезкам комбо:                              #
 #    0: hEQ (навык удержанием + взрыв)                                        #

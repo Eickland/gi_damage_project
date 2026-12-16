@@ -1,15 +1,13 @@
 """
 Отряд звёздного проводника: Анастасия (ДД, Слава) / Сахароза / Алеша / Диона.
 
-Ротация: Алеша EQ / Диона EQ / Сахароза EQ / Анастасия hEQ (N5 sE)×3.
-Комбо Анастасии: hEQ (N5 sE)×3 — 3.1 + 3 × (2.8 + 1.5) = 16 с;
-короткое (short=True): hEQ N5sE N5sE sE — 13.2 с, без третьей N5.
+Ротация: Алеша EQ / Диона EQ / Сахароза EQ / Анастасия hE N3 Q N3d N3d N3sE N3sE n3Se N1.
+Комбо Анастасии: hE N3 Q N3d N3d N3sE N3sE n3Se N1 — 14.6 с
+(short-варианты используют то же комбо).
 Реакций, наносящих урон, нет. Резонанс — крио.
 
-Окна баффов на отрезках комбо Анастасии [hEQ, N5 sE, N5 sE, N5 sE]:
-    МС Сахарозы (A4, +50 МС) и её Эпос — hEQ, N5 sE;
-    Изумрудная тень (−40% крио) — hEQ, N5 sE, N5 sE;
-    C6 Дионы (+200 МС, +40% урона звёздных реакций) — hEQ, N5 sE, N5 sE.
+Окна баффов — ANASTASIA_COMBO_DICT["dd_sc_14_6"].
+C6 Дионы (+200 МС, +40% урона звёздных реакций) — на всём комбо.
 An Unfinished Requiem: стаки Polestar — polar_always у Анастасии (Team.polar_plan());
 у ударов Анастасии итого 8 стаков.
 
@@ -29,8 +27,8 @@ from ....data.artifacts import *
 from ....data.artifacts_presets import *
 from ....data.tags import *
 from ....data.characters.danika import C2_ACTIVE_STACKS, C2_OTHER_STACKS, tag_stellar_conduct_hits
-from ....data.characters.anastasia import (ANASTASIA_COMBO_DICT, DD_TIME_15,
-                                          DD_TIME_SHORT)
+from ....data.characters.anastasia import (ANASTASIA_COMBO_DICT,
+                                          DD_COMBO_TEXT_14_6, DD_TIME_14_6)
 from ....data.characters.sucrose import SUCROSE_COMBO_DICT
 from ....data.characters.alyosha import ALYOSHA_COMBO_DICT
 from ....data.characters.diona import DIONA_COMBO_DICT
@@ -42,19 +40,19 @@ TEAM_BUFFS = (
 )
 
 #: Время каждого персонажа в ротации (секунды)
-TIMES = {"Анастасия": DD_TIME_15, "Сахароза": 1.6, "Алеша": 1.9, "Диона": 2.3}
+TIMES = {"Анастасия": DD_TIME_14_6, "Сахароза": 1.6, "Алеша": 1.9, "Диона": 2.3}
 
-ROTATION = "Алеша EQ/Диона EQ/Сахароза EQ/Анастасия hE N3 Q N5 N5 N3sE N3sE N3sE"
-ROTATION_SHORT = "Алеша EQ/Диона EQ/Сахароза EQ/Анастасия hEQ N5sE N5sE sE"
+ROTATION = "Алеша EQ/Диона EQ/Сахароза EQ/Анастасия " + DD_COMBO_TEXT_14_6
+ROTATION_SHORT = ROTATION
 
 MAIN_ATK = {S.ATK_PCT: 0.466 * 2, S.CRIT_VALUE: 0.622}       # АТК/АТК/крит
 MAIN_EM = {S.BASE_EM: 187.0 * 2, S.CRIT_VALUE: 0.622}        # МС/МС/крит
 FULL_ATK = {S.ATK_PCT: 0.466 * 3}                            # АТК/АТК/АТК (Даника)
 
 
-#: Комбо с +1 стаком Polestar (Requiem Анастасии): полное и короткое
-ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_15"]
-ANASTASIA_SHORT = ANASTASIA_COMBO_DICT["dd_sc_sucrose_diona_short"]
+#: Комбо Анастасии-ДД (одно для всех вариантов)
+ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_14_6"]
+ANASTASIA_SHORT = ANASTASIA
 SUCROSE = SUCROSE_COMBO_DICT["cryo_burst_combo"]
 ALYOSHA = ALYOSHA_COMBO_DICT["sc_combo"]
 DIONA = DIONA_COMBO_DICT["off_field"]
@@ -72,7 +70,7 @@ def _c2(build: Build, hits: int) -> Build:
 def anastasia_build(constellation: int = 0, weapon=ARTEMISIA, artifacts=(DISENCHANTMENT,),
                     main_stats=MAIN_ATK, danika_c2_hits: int = 0, short: bool = False,
                     extra_buffs: Sequence[Buff] = ()) -> Build:
-    """short=True — короткое комбо hEQ N5sE N5sE sE (13.2 с)."""
+    """short=True — вариант ростера с тем же комбо 14.6 с."""
     return _c2(Build(
         character=ANASTASIA_SHORT if short else ANASTASIA,
         constellation=constellation,
@@ -80,7 +78,7 @@ def anastasia_build(constellation: int = 0, weapon=ARTEMISIA, artifacts=(DISENCH
         artifacts=artifacts,
         extra_stats=merge_dicts(main_stats, STANDART_SUBSTAT_PRESET),
         extra_buffs=tuple(extra_buffs),
-        time=DD_TIME_SHORT if short else TIMES["Анастасия"],
+        time=DD_TIME_14_6,
     ), danika_c2_hits)
 
 def sucrose_build(constellation: int = 6, weapon=TTDS_CATALYSATOR, artifacts=(VIRIDESCENT,),

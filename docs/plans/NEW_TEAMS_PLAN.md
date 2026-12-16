@@ -2,7 +2,7 @@
 
 Сгенерировано фабрикой `gi_damage/teams/_factories/anastasia_dd_sc.py`; тонкие модули создаёт `scripts/generate_teams.py` по каталогу.
 
-Общее ДД-комбо: **hE N3 Q N5 N5 N3sE N3sE N3sE (15 с)**. Временные окна: полные на hE/N3/Q и первом N5; второй N5 — cats/seven; три N3sE — cats/seven, seven, seven.
+Общее ДД-комбо: **hE N3 Q N3d N3d N3sE N3sE n3Se N1 (14.6 с)**. Временные окна: полные на hE/N3/Q и первом N3d; второй N3d — без Noblesse; первый N3sE — cats/seven/ttds/vv; остальные отрезки — cats/seven.
 
 Учтены бета-изменения навыка (1–5 удары) и взрыва (1–2 усиленных навыка).
 

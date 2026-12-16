@@ -1,11 +1,11 @@
 """
 Отряд звёздного проводника: Анастасия (ДД, Слава) / C6 Диона / Одетта / C6 Алеша.
 
-Ротация: Алеша EQ / Диона EQ / Одетта EE / Анастасия hEQ (N5 sE)×3
-(полное комбо, 16 с). Реакций, наносящих урон, нет. Резонанс — крио.
+Ротация: Алеша EQ / Диона EQ / Одетта EE / Анастасия hE N3 Q N3d N3d N3sE N3sE n3Se N1
+(14.6 с). Реакций, наносящих урон, нет. Резонанс — крио.
 
-Окна баффов на отрезках комбо Анастасии — ANASTASIA_COMBO_DICT["dd_sc_diona"]:
-C6 Дионы (+200 МС, +40% урона звёздных реакций) — до третьей N5 sE.
+Окна баффов — ANASTASIA_COMBO_DICT["dd_sc_14_6"]:
+C6 Дионы (+200 МС, +40% урона звёздных реакций) — на всём комбо.
 Артефакты: Анастасия — Разочарование, Диона — Миллелит, Одетта — Звёздный сет,
 Алеша — Сердце горна.
 """
@@ -22,7 +22,8 @@ from ....core.utilits import merge_dicts
 from ....data.artifacts import *
 from ....data.artifacts_presets import *
 from ....data.tags import *
-from ....data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME, DD_TIME_SHORT, DD_TIME_15
+from ....data.characters.anastasia import (ANASTASIA_COMBO_DICT,
+                                          DD_COMBO_TEXT_14_6, DD_TIME_14_6)
 from ....data.characters.diona import DIONA_COMBO_DICT
 from ....data.characters.odette import (odette_burst_buffs, ODETTE_BURST_TIME,
                                        ODETTE_COMBO_DICT, ODETTE_BURST_SOURCES)
@@ -35,17 +36,17 @@ TEAM_BUFFS = (
 )
 
 #: Время каждого персонажа в ротации (секунды)
-TIMES = {"Анастасия": DD_TIME_15, "Диона": 2.3, "Одетта": 2.4, "Алеша": 1.9}
+TIMES = {"Анастасия": DD_TIME_14_6, "Диона": 2.3, "Одетта": 2.4, "Алеша": 1.9}
 
-ROTATION = "Алеша EQ/Диона EQ/Одетта EE/Анастасия hE N3 Q N5 N5 N3sE N3sE N3sE"
-ROTATION_SHORT = "Алеша EQ/Диона EQ/Одетта EE/Анастасия hEQ N5sE N5sE sE"
+ROTATION = "Алеша EQ/Диона EQ/Одетта EE/Анастасия " + DD_COMBO_TEXT_14_6
+ROTATION_SHORT = ROTATION
 
 MAIN_ATK = {S.ATK_PCT: 0.466 * 2, S.CRIT_VALUE: 0.622}       # АТК/АТК/крит
 MAIN_EM = {S.BASE_EM: 187.0 * 2, S.CRIT_VALUE: 0.622}        # МС/МС/крит
 
-#: Комбо Анастасии-ДД: теги отрезков — ANASTASIA_COMBO_DICT["dd_sc_diona"] (anastasia.py)
-ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_15"]
-ANASTASIA_SHORT = ANASTASIA_COMBO_DICT["dd_sc_diona_short"]
+#: Комбо Анастасии-ДД: теги отрезков — ANASTASIA_COMBO_DICT["dd_sc_14_6"]
+ANASTASIA = ANASTASIA_COMBO_DICT["dd_sc_14_6"]
+ANASTASIA_SHORT = ANASTASIA
 SHORT_DEFAULT = False
 ODETTE_ARTIFACTS = (STELLAR_SET,)
 
@@ -58,7 +59,7 @@ def enemy() -> Enemy:
 def anastasia_build(constellation: int = 1, weapon=ARTEMISIA, artifacts=(DISENCHANTMENT,),
                     main_stats=MAIN_ATK, short: bool = SHORT_DEFAULT,
                     extra_buffs: Sequence[Buff] = ()) -> Build:
-    """short=True — короткое комбо hEQ N5sE N5sE sE (13.2 с)."""
+    """short=True — вариант ростера с тем же комбо 14.6 с."""
     return Build(
         character=ANASTASIA_SHORT if short else ANASTASIA,
         constellation=constellation,
@@ -66,7 +67,7 @@ def anastasia_build(constellation: int = 1, weapon=ARTEMISIA, artifacts=(DISENCH
         artifacts=artifacts,
         extra_stats=merge_dicts(main_stats, STANDART_SUBSTAT_PRESET),
         extra_buffs=tuple(extra_buffs),
-        time=DD_TIME_SHORT if short else DD_TIME_15,
+        time=DD_TIME_14_6,
     )
 
 

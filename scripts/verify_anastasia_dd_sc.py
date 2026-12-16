@@ -20,7 +20,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gi_damage.data.characters.anastasia import ANASTASIA_COMBO_DICT
+from gi_damage.data.characters.anastasia import (
+    ANASTASIA_COMBO_DICT,
+    DD_COMBO_TEXT_14_6,
+    DD_TIME_14_6,
+)
 from gi_damage.data.characters.yae import YAE_COMBO_DICT
 from gi_damage.teams import catalog
 from gi_damage.teams._factories.anastasia_dd_sc import (
@@ -39,7 +43,7 @@ slug = FAMILY.slug
 
 def _combo_tags() -> set[str]:
     tags: set[str] = set()
-    char = ANASTASIA_COMBO_DICT["dd_sc"]
+    char = ANASTASIA_COMBO_DICT["dd_sc_14_6"]
     sources = list(char.sources)
     for c in char.constellations.values():
         sources.extend(c.sources)
@@ -72,6 +76,14 @@ def main() -> int:
         except Exception as exc:
             errors.append(f"{folder}: {type(exc).__name__}: {exc}")
             continue
+
+        if DD_COMBO_TEXT_14_6 not in team.rotation:
+            errors.append(f"{folder}: в ротации нет нового ДД-комбо")
+        if abs(team.build("Анастасия").time - DD_TIME_14_6) > 1e-9:
+            errors.append(
+                f"{folder}: время Анастасии "
+                f"{team.build('Анастасия').time} вместо {DD_TIME_14_6}"
+            )
 
         names = [b.name for b in team.builds]
         expected = ["Анастасия", *supports]

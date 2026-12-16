@@ -16,8 +16,8 @@
 
 Почему фабрика, а не 30 копий: у всех отрядов одна и та же ротация
 Анастасии и одни и те же правила для саппортов. Отличаются только состав,
-сеты и оружие саппортов. Общее комбо Анастасии — ``dd_sc_15``:
-hE N3 Q N5 N5 N3sE N3sE N3sE (15 с). В нём есть все окна саппортов,
+сеты и оружие саппортов. Общее комбо Анастасии — ``dd_sc_14_6``:
+hE N3 Q N3d N3d N3sE N3sE n3Se N1 (14.6 с). В нём есть все окна саппортов,
 которые используются в этих отрядах (``seven_sacred``, ``cats_tail``,
 ``noble``, ``ttds_*``, ``instructor`` + ``sucrose_passive``), поэтому
 правило 10 выполняется для любого состава.
@@ -55,7 +55,8 @@ from ...data.artifacts_presets import (
     STANDART_SUBSTAT_FULL_HP_PRESET,
 )
 from ...data.characters.alyosha import ALYOSHA_COMBO_DICT
-from ...data.characters.anastasia import ANASTASIA_COMBO_DICT, DD_TIME_15
+from ...data.characters.anastasia import (ANASTASIA_COMBO_DICT,
+                                          DD_COMBO_TEXT_14_6, DD_TIME_14_6)
 from ...data.characters.danika import (
     C2_ACTIVE_STACKS,
     C2_OTHER_STACKS,
@@ -195,13 +196,13 @@ def _anastasia_build(
 ) -> Build:
     return _tag_c2(
         Build(
-            character=ANASTASIA_COMBO_DICT["dd_sc_15"],
+            character=ANASTASIA_COMBO_DICT["dd_sc_14_6"],
             constellation=constellation,
             weapon=weapon,
             artifacts=tuple(artifacts),
             extra_stats=merge_dicts(main_stats, STANDART_SUBSTAT_PRESET),
             extra_buffs=tuple(extra_buffs),
-            time=DD_TIME_15,
+            time=DD_TIME_14_6,
         ),
         C2_ACTIVE_STACKS,
     )
@@ -589,7 +590,7 @@ def module_for(supports: Sequence[str]) -> dict:
 
     specs = [SUPPORT_SPECS[s] for s in supports]
     artifacts = _assign_artifacts(supports)
-    total_time = DD_TIME_15 + sum(SUPPORT_TIME[s] for s in supports)
+    total_time = DD_TIME_14_6 + sum(SUPPORT_TIME[s] for s in supports)
     yae_combo = yae_combo_for_time(total_time) if "Яэ Мико" in supports else None
 
     weapons = {s.name: s.default_weapon for s in specs}
@@ -670,7 +671,7 @@ def module_for(supports: Sequence[str]) -> dict:
     generated = {
         "SUPPORTS": supports,
         "SLUG": "_".join(SUPPORT_SLUG[s] for s in supports),
-        "TIMES": {"Анастасия": DD_TIME_15,
+        "TIMES": {"Анастасия": DD_TIME_14_6,
                   **{s: SUPPORT_TIME[s] for s in supports}},
         "ROTATION": rotation_text,
         "TEAM_BUFFS": team_buffs,
@@ -719,7 +720,7 @@ def rotation_for(supports: Sequence[str], weapons: Mapping[str, object]) -> str:
     ordered = _rotation_order(supports, weapons)
     return " / ".join(
         [SUPPORT_ACTION[s] for s in ordered]
-        + ["Анастасия hE N3 Q N5 N5 N3sE N3sE N3sE"]
+        + ["Анастасия " + DD_COMBO_TEXT_14_6]
     )
 
 
