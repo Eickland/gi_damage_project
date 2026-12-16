@@ -3,13 +3,17 @@
 """
 
 from __future__ import annotations
-from dataclasses import replace  # noqa: F401 — для patches= в файлах отрядов
+from dataclasses import replace
+
+from gi_damage.data.characters.xianyun import _a2_flat  # noqa: F401 — для patches= в файлах отрядов
 
 from ...core.buffs import OTHERS, SELF, TEAM, Buff, temp
 from ...core.entities import Character, Constellation, with_rotation
 from ...core.stats import S
-from ..tags import DREAM, INST, OFF, ON, MIZUKI_C1, FROSTGLOW
+from ..tags import DREAM, INST, OFF, ON, MIZUKI_C1, HURRICANE_GUARD
 from ...core.sources import elemental, occ, stellar_swirl
+
+_a4_flat = lambda ctx: 0.32 * ctx.own("base_atk")
 
 FARUZAN_KIT = Character(
     name="Фарузан",
@@ -25,7 +29,13 @@ FARUZAN_KIT = Character(
     buffs = (Buff("crit_value.anemo", 0.4, target=TEAM,
                      source="С6 Фарузан, +40% анемо крит урона"),
              Buff("res_reduction.anemo", 0.30, target=TEAM,
-                    source="Взрыв стихии: -30% анемо сопротивления")),
+                    source="Взрыв стихии: -30% анемо сопротивления"),
+             Buff("dmg_bonus.anemo", 0.3825, target=TEAM,
+                    source="Взрыв стихии: +38.25% анемо урона"),
+        Buff(f"{S.FLAT_DMG}.anemo", _a4_flat, target=TEAM,
+             requires=(HURRICANE_GUARD,),
+             source="DMG will be increased based on 32% of Faruzan's Base ATK"),
+                    ),
     sources=(),
     note="",
 )

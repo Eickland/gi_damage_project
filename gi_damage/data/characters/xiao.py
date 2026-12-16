@@ -28,12 +28,14 @@ BURST_TIME = 1.0
 PLUNGE_TIME = 1.19
 
 BANE_OF_EVIL_BUFF = 0.952
-BANE_OF_EVIL_BUFF_C3 = 1.0885 
+BANE_OF_EVIL_BUFF_C5 = 1.0885
+
+FEATHERED_FIGHT_C6_MV = 1.8
 
 def _xiao_burst_buff(ctx) -> float:
     c = ctx.owner_constellation()
-    if c >= 3:
-        return BANE_OF_EVIL_BUFF_C3
+    if c >= 5:
+        return BANE_OF_EVIL_BUFF_C5
     return BANE_OF_EVIL_BUFF
 
 def _xiao_plunge_collision_mp(ctx) -> float:
@@ -72,6 +74,29 @@ XIAO_KIT = Character(
     ),
     sources=(),
     constellations={
+        1: Constellation(
+            name="Dissolution Eon: Destroyer of Worlds",number=1,
+        ),
+        2: Constellation(
+            name="Annihilation Eon: Blossom of Kaleidos",number=2,
+            buffs=(Buff(S.CRIT_DMG, 0.70, target=SELF, requires=(ON,),
+                        source="Dissolution Eon: Heaven Fall +15%"),
+                    Buff(S.CRIT_VALUE, 0.70, target=SELF, requires=(ON,),
+                        source="Dissolution Eon: Heaven Fall +15% (CV)"),
+                        ),
+        ),
+        3: Constellation(
+            name="Conqueror of Evil: Wrath Deity",number=3,
+            patches = {"Lemniscatic": lambda src: replace(src, mv=E_MV_C3)},
+        ),
+        5: Constellation(
+            name="Evolution Eon: Origin of Ignorance",number=5,
+        ),
+        6: Constellation(
+            name="Conqueror of Evil: Guardian Yaksha",number=6,
+            sources = (elemental("Feathered Fight C6","atk",FEATHERED_FIGHT_C6_MV,"anemo","plunge",
+                                          [occ(3,ON,TTDS,PLUNGE,BANEWARD),]),)
+        ),
     },
     note="Легендарный персонаж (5★), C0 стоит 1 кост. ДД от падающих атак.",
     )
@@ -80,21 +105,23 @@ XIAO_COMBO_DICT = {
     "2e_10p_accord" : with_rotation(XIAO_KIT,
                             sources=(
                                 elemental("Lemniscatic","atk",E_MV,"anemo","skill",
-                                          [occ(1,ON),
-                                           occ(1,ON,HEAVEN_FALL_1)]),
+                                          [occ(1,ON,TTDS,HURRICANE_GUARD),
+                                           occ(1,ON,HEAVEN_FALL_1,TTDS)]),
                                 elemental("Whirlwind Plunge","atk",HIGH_PLUNGE_MV,"anemo","plunge",
-                                          [occ(6,ON,TTDS,PLUNGE,CLEANSING,XIANYUN_FLAT_PLUNGE_BUFF),
-                                           occ(2,ON,TTDS,PLUNGE),
-                                           occ(2,ON,PLUNGE)]),
+                                          [occ(6,ON,TTDS,PLUNGE,CLEANSING,XIANYUN_FLAT_PLUNGE_BUFF,HURRICANE_GUARD),
+                                           occ(2,ON,TTDS,PLUNGE,HURRICANE_GUARD),
+                                           occ(2,ON,PLUNGE,HURRICANE_GUARD)]),
                                 elemental("Whirlwind Plunge collision","atk",_xiao_collision_mv,"anemo","plunge",
                                           [occ(6,ON,TTDS,PLUNGE,BANEWARD),
                                            occ(2,ON,TTDS,PLUNGE,XIANYUN_FLAT_PLUNGE_BUFF),
                                            occ(2,ON,PLUNGE)]),
                                 elemental("Feathered Fight","atk",FEATHERED_FIGHT_MV,"anemo","plunge",
                                           [occ(3,ON,TTDS,PLUNGE,BANEWARD),]),
-                            ))
-}
-
+                            ),
+                            constellation_patches={
+                                3: {"Lemniscatic": lambda src: replace(src, mv=E_MV_C3)},
+})}
+    
 XIAO_ROTATION_TIMES = {
     "2e_10p_accord":10*PLUNGE_TIME+1*BURST_TIME+2*E_TIME
 }

@@ -374,7 +374,7 @@ LONG_NIGHT_OATH = ArtifactSet(
     stats_by_pieces={
         2: {"dmg_bonus.plunge":0.25},
         
-        4: {"dmg_bonus.plunge":0.60}
+        4: {"dmg_bonus.plunge":0.75}
     }
 )
 
