@@ -162,6 +162,7 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Гладиатор":"glad",
         "Заблудший в метели":"blizzard_strayer",
         "Золотая труппа":"golden_troupe",
+        "Клятва долгой ночи":"long_night_oath"
     },
 }
 

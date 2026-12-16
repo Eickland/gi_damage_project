@@ -36,6 +36,7 @@
 | Ризли | `wriothesley` |
 | Сайно | `cyno` |
 | Сандроне | `sandrone` |
+| Сяо | `xiao` |
 | Ху Тао | `hutao` |
 | Цзы Бай | `zibai` |
 

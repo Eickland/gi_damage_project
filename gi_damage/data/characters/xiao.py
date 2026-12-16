@@ -21,6 +21,8 @@ E_MV_C3 = 5.372*1.5
 HIGH_PLUNGE_MV = 4.0402             # талант 10, высокое падение
 PLUNGE_COLLISION_MV = 1.6176
 
+FEATHERED_FIGHT_MV = 4.5
+
 E_TIME = 0.4
 BURST_TIME = 1.0
 PLUNGE_TIME = 1.19
@@ -34,8 +36,12 @@ def _xiao_burst_buff(ctx) -> float:
         return BANE_OF_EVIL_BUFF_C3
     return BANE_OF_EVIL_BUFF
 
-def _xiao_skill_buff(uses: int) -> float:
-    return uses*0.15
+def _xiao_plunge_collision_mp(ctx) -> float:
+    return 1.2 if ctx.has(ENLIGHTENED_RESONANCE) else 1
+
+
+def _xiao_collision_mv(ctx) -> float:
+    return PLUNGE_COLLISION_MV * _xiao_plunge_collision_mp(ctx)
 
 XIAO_KIT = Character(
     name=XIAO_NAME,
@@ -55,13 +61,40 @@ XIAO_KIT = Character(
     buffs=(
         Buff(S.DMG_BONUS, 0.225, target=SELF, requires=(ON,),
              source="Conqueror of Evil: Tamer of Demons"),
-        Buff(S.DMG_BONUS, _xiao_burst_buff, target=SELF, requires=(ON,PLUNGE,),
+        Buff("dmg_bonus.plunge", _xiao_burst_buff, target=SELF, requires=(ON,),
              source="Bane of All Evil"),
-        Buff("dmg_bonus.skill", _xiao_skill_buff, target=SELF, requires=(ON,),
-             source="Dissolution Eon: Heaven Fall"),
+        Buff("dmg_bonus.skill", 0.15, target=SELF, requires=(ON,HEAVEN_FALL_1,),
+             source="Dissolution Eon: Heaven Fall +15%"),
+        Buff("dmg_bonus.skill", 0.30, target=SELF, requires=(ON,HEAVEN_FALL_2,),
+             source="Dissolution Eon: Heaven Fall 30%"),
+        Buff("dmg_bonus.skill", 0.45, target=SELF, requires=(ON,HEAVEN_FALL_3,),
+             source="Dissolution Eon: Heaven Fall 45%"),
     ),
     sources=(),
     constellations={
     },
     note="Легендарный персонаж (5★), C0 стоит 1 кост. ДД от падающих атак.",
     )
+
+XIAO_COMBO_DICT = {
+    "2e_10p_accord" : with_rotation(XIAO_KIT,
+                            sources=(
+                                elemental("Lemniscatic","atk",E_MV,"anemo","skill",
+                                          [occ(1,ON),
+                                           occ(1,ON,HEAVEN_FALL_1)]),
+                                elemental("Whirlwind Plunge","atk",HIGH_PLUNGE_MV,"anemo","plunge",
+                                          [occ(6,ON,TTDS,PLUNGE,CLEANSING,XIANYUN_FLAT_PLUNGE_BUFF),
+                                           occ(2,ON,TTDS,PLUNGE),
+                                           occ(2,ON,PLUNGE)]),
+                                elemental("Whirlwind Plunge collision","atk",_xiao_collision_mv,"anemo","plunge",
+                                          [occ(6,ON,TTDS,PLUNGE,BANEWARD),
+                                           occ(2,ON,TTDS,PLUNGE,XIANYUN_FLAT_PLUNGE_BUFF),
+                                           occ(2,ON,PLUNGE)]),
+                                elemental("Feathered Fight","atk",FEATHERED_FIGHT_MV,"anemo","plunge",
+                                          [occ(3,ON,TTDS,PLUNGE,BANEWARD),]),
+                            ))
+}
+
+XIAO_ROTATION_TIMES = {
+    "2e_10p_accord":10*PLUNGE_TIME+1*BURST_TIME+2*E_TIME
+}

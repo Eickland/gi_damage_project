@@ -194,10 +194,6 @@ PING_KIT = Character(
                 Buff(S.CRIT_VALUE, 1.0, target=TEAM,
                      source="C6: +100% крит. урона команде"),
             ),
-            sources=(
-                elemental("C6: Удар посоха", "atk", 3.6, "hydro", "normal",
-                          [occ(7, ON)]),
-            ),
         ),
     },
     note="Легендарный персонаж (5★), C0 стоит 1 кост. Гидро-саппорт Ли Юэ.",

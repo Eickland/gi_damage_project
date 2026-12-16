@@ -37,6 +37,7 @@ DD_FOLDERS: dict[str, str] = {
     "Ризли": "wriothesley",
     "Сайно": "cyno",
     "Сандроне": "sandrone",
+    "Сяо": "xiao",
     "Ху Тао": "hutao",
     "Цзы Бай": "zibai",
 }
@@ -515,6 +516,7 @@ CATALOG: tuple[TeamGroup, ...] = (
         TeamEntry('hutao_yelan_mona_fischl', dd='Ху Тао'),
         TeamEntry('hutao_yelan_xilonen_ping', dd='Ху Тао'),
         TeamEntry('hutao_yelan_xilonen_xingqiu', dd='Ху Тао'),
+        TeamEntry('xiao_ping_faruzan_xianyun', dd='Сяо'),
     )),
     TeamGroup('Черновики', DRAFT, (
         TeamEntry('nefer_columbina_lauma_nilou', dd='Нефер'),

@@ -368,6 +368,16 @@ STELLAR_SET = ArtifactSet(
     note="",
 )
 
+LONG_NIGHT_OATH = ArtifactSet(
+    name="Клятва долгой ночи",
+    pieces=4,
+    stats_by_pieces={
+        2: {"dmg_bonus.plunge":0.25},
+        
+        4: {"dmg_bonus.plunge":0.60}
+    }
+)
+
 def _empyrean_team_bonus(ctx) -> float:
     """30% урона только просветлённым при резонансе Ли Юэ (2+ просветлённых)."""
     return (0.30 if ctx.has(ENLIGHTENED_RESONANCE) and ctx.has(ENLIGHTENED)

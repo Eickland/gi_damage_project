@@ -65,10 +65,10 @@ XIANYUN_KIT = Character(
     buffs=(
         Buff("res_reduction", 0.40, target=TEAM,requires=(ON,),
              source="Пассивка −40% сопротивления активному персонажу"),
-        Buff("crit_rate.plunge", 0.10, target=TEAM,
+        Buff("crit_rate.plunge", 0.04, target=TEAM,
              requires=(PLUNGE,),
              source="Galefeather Pursuit: +10% КШ падающих атак"),
-        Buff("crit_value.plunge", 0.20, target=TEAM,
+        Buff("crit_value.plunge", 0.08, target=TEAM,
              requires=(PLUNGE,),
              source="Galefeather Pursuit: +10% КШ падающих атак (CV)"),
         Buff("crit_dmg.plunge", 0.28, target=TEAM,
@@ -78,7 +78,7 @@ XIANYUN_KIT = Character(
              requires=(PLUNGE,),
              source="Galefeather Pursuit: +28% КУ падающих атак (CV)"),
         Buff(f"{S.FLAT_DMG}.plunge", _a2_flat, target=TEAM,
-             requires=(PLUNGE,),
+             requires=(PLUNGE,XIANYUN_FLAT_PLUNGE_BUFF,),
              source="Consider, the Adeptus in Her Realm: +200%/400% АТК "
                     "к падающей атаке"),
     ),

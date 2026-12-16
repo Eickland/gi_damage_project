@@ -180,6 +180,14 @@ MOON_OMEN = "moon_omen"
 #: 2+ персонажей Ведьмовства: резонанс фракции (эффекты пока не добавлены).
 WITCHCRAFT_COVEN = "witchcraft_coven"
 
+#Сяо: +15% к урону навыка после каждого применения навыка в течении 7 с (до 3 раз)
+HEAVEN_FALL_1 = "heaven_fall_1"
+HEAVEN_FALL_2 = "heaven_fall_2"
+HEAVEN_FALL_3 = "heaven_fall_3"
+
+
+#Сянь Юнь доп базовый урон к 8 атакам в падении
+XIANYUN_FLAT_PLUNGE_BUFF = "xianyun_flat_plunge_buff"
 __all__ = ["ON", "OFF", "INST", "DREAM", "FROSTGLOW",
            "ARMED", "DA1", "DA2", "DA3", "DA4", "DA5", "DA6","VODYA_LEAD","VODYA_CHORUS","TTDS","VV_CRYO","VV_PYRO"
            ,"VV_HYDRO","VV_ELECTRO","CATS_TAIL","SEVEN_SACRED","MIZUKI_C1","DECODING","SANDRONE_CA_STACKS_1","SANDRONE_CA_STACKS_2","SANDRONE_CA_STACKS_3",
@@ -190,4 +198,4 @@ __all__ = ["ON", "OFF", "INST", "DREAM", "FROSTGLOW",
            "CLEANSING","CLEANSING_OFF","BREAKTHROUGH","ENLIGHTENED",
            "ENLIGHTENED_RESONANCE","BANEWARD","BANEWARD_OFF","PLUNGE",
            "FROSTFLAKE","BLOOM","AIMED","C6","SHENHE_Q","SHENHE_QUILL",
-           "ESCOFFIER_C2"]
+           "ESCOFFIER_C2","HEAVEN_FALL_1","HEAVEN_FALL_2","HEAVEN_FALL_3","XIANYUN_FLAT_PLUNGE_BUFF"]
