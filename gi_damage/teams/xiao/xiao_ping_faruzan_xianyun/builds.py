@@ -17,7 +17,7 @@ from ....data.weapons import (DEATHMATCH, FAV_BOW, FAV_LANCE,
                               TTDS_CATALYSATOR)
 
 FARUZAN_NAME = "Фарузан"
-NAME = "C0R0 Сяо, C0R0 Мадам Пин, C6R0 Фарузан, C0R0 Сянь Юнь"
+NAME = "C1R0 Сяо, C0R0 Мадам Пин, C6R0 Фарузан, C1R0 Сянь Юнь"
 ROTATION = ("Мадам Пин E Q / Фарузан E Q / Сянь Юнь E Q / "
             "Сяо E Q E 10P")
 
@@ -43,12 +43,12 @@ def make_team(name: str = NAME) -> Team:
             "dmg_bonus.anemo": 0.466}),
         time=FARUZAN_TIME)
     xianyun = Build(
-        character=XIANYUN_COMBO_DICT["support"], constellation=0,
+        character=XIANYUN_COMBO_DICT["support"], constellation=1,
         weapon=TTDS_CATALYSATOR.at(5), artifacts=(NOBLESSE,),
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466 * 3}),
         time=XIANYUN_TIME)
     xiao = add_state_tags(Build(
-        character=XIAO_COMBO_DICT["2e_10p_accord"], constellation=0,
+        character=XIAO_COMBO_DICT["2e_10p_accord"], constellation=1,
         weapon=DEATHMATCH.at(1), artifacts=(LONG_NIGHT_OATH,),
         extra_stats=stats_with_preset({
             S.ATK_PCT: 0.466, "dmg_bonus.anemo": 0.466,
