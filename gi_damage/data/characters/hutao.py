@@ -70,8 +70,8 @@ E_ATK_CAP_BASE_ATK = 4.0
 BLOOD_BLOSSOM_MV = 1.152            # Кровавый цветок
 BLOOD_BLOSSOM_MV_C3 = 1.36          # C3: +3 уровня E
 BLOOD_BLOSSOM_C2_HP = 0.10          # C2: +10% макс. HP к урону
-HIGH_PLUNGE_MV = 2.7479             # талант 9, высокое падение
-PLUNGE_COLLISION_MV = 0.50
+HIGH_PLUNGE_MV = 2.915             # талант 10, высокое падение
+PLUNGE_COLLISION_MV = 1.1671
 BURST_LOW_HP_MV = 6.1744            # взрыв при низком HP
 BURST_LOW_HP_MV_C5 = 7.0597         # C5: +3 уровня Q
 
@@ -461,35 +461,35 @@ HUTAO_COMBO_DICT = {
         HUTAO_KIT,
         sources=(
             elemental("N1", "atk", NA_MV[1] * NA_LIYUE_MULT, "pyro", "normal",
-                      [occ(2, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
+                      [occ(2, ON, PARAMITA,TTDS, amplifying=VAPORIZE_PYRO),
                        occ(3, ON, PARAMITA, BANEWARD),
                        occ(1, ON, PARAMITA)]),
             elemental("N2", "atk", NA_MV[2] * NA_LIYUE_MULT, "pyro", "normal",
                       [occ(3, ON, PARAMITA, BANEWARD)]),
             elemental("Заряженная атака (Очищение)", "atk",
                       CHARGED_MV * CA_LIYUE_MULT, "pyro", "charged",
-                      [occ(3, ON, PARAMITA, CLEANSING,
+                      [occ(3, ON, PARAMITA,TTDS, CLEANSING,
                            amplifying=VAPORIZE_PYRO)],
                       extra_tags=(CLEANSING,)),
             elemental("High Plunge", "atk", HIGH_PLUNGE_MV, "pyro", "plunge",
-                      [occ(5, ON, PARAMITA, PLUNGE,
+                      [occ(5, ON, PARAMITA,TTDS, PLUNGE,
                            amplifying=VAPORIZE_PYRO),
                        occ(1, ON, PARAMITA, PLUNGE, BANEWARD,
                            amplifying=VAPORIZE_PYRO)],
                       extra_tags=(PLUNGE,)),
             elemental("Plunge Collision", "atk", PLUNGE_COLLISION_MV, "pyro",
                       "plunge",
-                      [occ(1, ON, PARAMITA, PLUNGE, BANEWARD),
-                       occ(2.25, ON, PARAMITA, PLUNGE)],
+                      [occ(3, ON, PARAMITA,TTDS, PLUNGE, BANEWARD),
+                       occ(3, ON, PARAMITA, PLUNGE)],
                       extra_tags=(PLUNGE,)),
             elemental("Кровавый цветок", "atk", BLOOD_BLOSSOM_MV, "pyro",
                       "skill",
-                      [occ(2.5, ON, PARAMITA, amplifying=VAPORIZE_PYRO)]),
+                      [occ(2.5, ON, PARAMITA,TTDS, amplifying=VAPORIZE_PYRO)]),
         ),
         constellation_sources={
             1: (elemental("C1: Умбра (2 стака)", "atk", umbra_mv(0.60),
                           "pyro", "charged",
-                          [occ(3, ON, PARAMITA,
+                          [occ(3, ON, PARAMITA,TTDS,
                                amplifying=VAPORIZE_PYRO)]),),
         },
     ),
