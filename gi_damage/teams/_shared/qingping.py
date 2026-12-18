@@ -49,7 +49,7 @@ ZHONGLI_MAIN_STATS = {S.HP_PCT: 0.466 * 3}
 
 
 def ping(time_value: float) -> Build:
-    return Build(character=PING_COMBO_DICT["eq_liyue2"], constellation=0,
+    return Build(character=PING_COMBO_DICT["eq_liyue3"], constellation=0,
                  weapon=DEATHMATCH.at(1), artifacts=(EMPYREAN,),
                  extra_stats=stats_with_preset(PING_MAIN_STATS),
                  time=time_value)
@@ -128,7 +128,7 @@ def make_qingping_team(name: str, fourth: Build,
             phase.name, 1,
             builds={
                 HUTAO_NAME: rotation_patch(phase, phase_times[HUTAO_NAME]),
-                PING_NAME: _patch(PING_COMBO_DICT["eq_liyue2"],
+                PING_NAME: _patch(PING_COMBO_DICT["eq_liyue3"],
                                   phase_times[PING_NAME]),
                 QING_NAME: _patch(QING_COMBO_DICT["eq"],
                                   phase_times[QING_NAME]),

@@ -29,7 +29,7 @@ XIAO_TIME = XIAO_ROTATION_TIMES["2e_10p_accord"]
 
 def make_team(name: str = NAME) -> Team:
     ping = Build(
-        character=PING_COMBO_DICT["eq_liyue2"], constellation=0,
+        character=PING_COMBO_DICT["eq_liyue3"], constellation=0,
         weapon=FAV_LANCE.at(5), artifacts=(EMPYREAN,),
         extra_stats=stats_with_preset({
             S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466,

@@ -45,7 +45,7 @@ class PingTest(unittest.TestCase):
             sources = PING_COMBO_DICT[combo].sources
             return sum(o.count for s in sources for o in s.occurrences)
         self.assertEqual(counts("eq"), 18.0)       # E + Q + 16 проявлений
-        self.assertEqual(counts("eq_liyue2"), 26.0)  # E + Q + 24 проявления
+        self.assertEqual(counts("eq_liyue3"), 26.0)  # E + Q + 24 проявления
 
     def test_c3_and_c5(self) -> None:
         c0 = {s.name: s.mv for s in PING_COMBO_DICT["eq"].sources}
@@ -130,7 +130,7 @@ class PingTest(unittest.TestCase):
                 if BANEWARD in o.state]
         self.assertEqual(sum(o.count for o in hits), 8.0)
 
-        ping = Build(character=PING_COMBO_DICT["eq_liyue2"])
+        ping = Build(character=PING_COMBO_DICT["eq_liyue3"])
         hits = [o for s in ping.all_sources() for o in s.occurrences
                 if BANEWARD in o.state]
         self.assertEqual(sum(o.count for o in hits), 8.0)
@@ -170,7 +170,7 @@ class PingTest(unittest.TestCase):
         self.assertEqual(sum(o.count for o in stele.occurrences
                              if CLEANSING in o.state), 8.0)
 
-        ping = Build(character=PING_COMBO_DICT["eq_liyue2"])
+        ping = Build(character=PING_COMBO_DICT["eq_liyue3"])
         lake = next(s for s in ping.all_sources()
                     if s.name == "Vista: Lake Lotus (Очищение)")
         self.assertEqual(sum(o.count for o in lake.occurrences

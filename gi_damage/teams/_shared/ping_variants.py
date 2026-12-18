@@ -24,7 +24,7 @@ PING_MAIN_STATS = {
 }
 
 PING_TEAM_BUILD = Build(
-    character=PING_COMBO_DICT["eq_liyue2"],
+    character=PING_COMBO_DICT["eq_liyue3"],
     constellation=0,
     weapon=DEATHMATCH.at(1),
     artifacts=(EMPYREAN,),

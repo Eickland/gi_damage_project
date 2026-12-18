@@ -51,7 +51,7 @@ def make_team(name: str = NAME, rotation: str | None = None) -> Team:
             S.CRIT_VALUE: 0.622}),
         time=first[YELAN_NAME])
     ping = Build(
-        character=PING_COMBO_DICT["eq_liyue2"], constellation=0,
+        character=PING_COMBO_DICT["eq_liyue3"], constellation=0,
         weapon=DEATHMATCH.at(1), artifacts=(EMPYREAN,),
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466,
                                        "dmg_bonus.hydro": 0.466,
@@ -68,7 +68,7 @@ def make_team(name: str = NAME, rotation: str | None = None) -> Team:
                 YELAN_NAME: lambda b, t=phase_times[YELAN_NAME]: replace(
                     b, character=YELAN_COMBO_DICT["xianyun"], time=t),
                 PING_NAME: lambda b, t=phase_times[PING_NAME]: replace(
-                    b, character=PING_COMBO_DICT["eq_liyue2"], time=t),
+                    b, character=PING_COMBO_DICT["eq_liyue3"], time=t),
             },
             rotation=phase.rotation,
         )

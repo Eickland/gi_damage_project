@@ -9,7 +9,7 @@
     Q Threefold Heart-Strings — 381.6% АТК (C5: 436.17%);
     проявления Энигм — 226.8% / 226.8% / 277.2% АТК
     (C5: 259.23% / 259.23% / 316.84%);
-    комбо "eq" — 16 проявлений, "eq_liyue2" — 24 (2 союзника Ли Юэ).
+    комбо "eq" — 16 проявлений, "eq_liyue3" — 24 (2 союзника Ли Юэ).
 
 Очищение — по 8 усиленных ударов на каждого из Ху Тао / Е Лань / Син Цю /
     Чжунли / Пин (не более 5 стаков одновременно), тег CLEANSING
@@ -200,10 +200,10 @@ PING_KIT = Character(
 )
 
 
-def _ping_sources(liyue2: bool):
-    lake = 5 if liyue2 else 3
-    mountain = 6 if liyue2 else 4
-    zither = 8 if liyue2 else 5
+def _ping_sources(liyue3: bool):
+    lake = 5 if liyue3 else 3
+    mountain = 6 if liyue3 else 4
+    zither = 8 if liyue3 else 5
     # В отряде с Liyue-пассивкой все 5 лотосов идут под Очищением.
     lake_tagged = min(5, lake)
     lake_plain = lake - lake_tagged
@@ -233,5 +233,5 @@ def _ping_sources(liyue2: bool):
 
 PING_COMBO_DICT = {
     "eq": with_rotation(PING_KIT, sources=_ping_sources(False)),
-    "eq_liyue2": with_rotation(PING_KIT, sources=_ping_sources(True)),
+    "eq_liyue3": with_rotation(PING_KIT, sources=_ping_sources(True)),
 }

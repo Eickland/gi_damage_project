@@ -37,7 +37,7 @@ def _ganyu():
     return with_rotation(GANYU_KIT, sources=sources)
 
 def _ping():
-    sources = tag_first(PING_COMBO_DICT["eq_liyue2"].sources,VODYA_LEAD_ELEM, 10)
+    sources = tag_first(PING_COMBO_DICT["eq_liyue3"].sources,VODYA_LEAD_ELEM, 10)
     return with_rotation(PING_KIT, sources=sources)
 
 def make_team(name: str = NAME) -> Team:

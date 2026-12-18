@@ -76,7 +76,7 @@ def _ganyu(shenhe_c: int):
 
 
 def _ping(shenhe_c: int):
-    sources = tag_first(PING_COMBO_DICT["eq_liyue2"].sources,VODYA_LEAD_ELEM, 10)
+    sources = tag_first(PING_COMBO_DICT["eq_liyue3"].sources,VODYA_LEAD_ELEM, 10)
     if shenhe_c >= 6:
         sources = _tag_charged(sources)
         sources = tag_first(sources, SHENHE_QUILL, 10)

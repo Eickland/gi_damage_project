@@ -56,7 +56,7 @@ def _qing():
 
 
 def _ping():
-    sources = off_field_first(PING_COMBO_DICT["eq_liyue2"].sources, 10)
+    sources = off_field_first(PING_COMBO_DICT["eq_liyue3"].sources, 10)
     sources = tag_first(sources, VODYA_LEAD_ELEM, 10)
     return with_rotation(PING_KIT, sources=sources)
 

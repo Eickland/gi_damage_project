@@ -35,15 +35,15 @@ VODYA_TIME = 1.5
 def _ganyu(escoffier_c: int = 0):
     sources = tag_first(GANYU_COMBO_DICT["cryo2_c5"].sources,
                         VODYA_LEAD_ELEM, 25)
-    sources = tag_first(sources, CLEANSING, 8, source_tag=True)
-    sources = tag_first(sources, BANEWARD, 8)
+    sources = tag_first(sources, CLEANSING, 6, source_tag=True)
+    sources = tag_first(sources, BANEWARD, 6)
     if escoffier_c >= 2:
         sources = tag_first(sources, ESCOFFIER_C2, 5)
     return with_rotation(GANYU_KIT, sources=sources)
 
 
 def _ping():
-    sources = tag_first(PING_COMBO_DICT["eq_liyue2"].sources,VODYA_LEAD_ELEM, 10)
+    sources = tag_first(PING_COMBO_DICT["eq"].sources,VODYA_LEAD_ELEM, 10)
     return with_rotation(PING_KIT, sources=sources)
 
 def _escoffier():
