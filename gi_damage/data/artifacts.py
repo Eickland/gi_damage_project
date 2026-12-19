@@ -404,6 +404,17 @@ EMPYREAN = ArtifactSet(
          "(2+ просветлённых).",
 )
 
+RISING_WINDS = ArtifactSet(
+    name="Восходящие ветра",
+    pieces=4,
+    stats_by_pieces={
+        2: {S.ATK_PCT:0.18},
+        
+        4: {S.ATK_PCT:0.25}
+    }
+)
+
+
 ALL = {a.name: a for a in (INSTRUCTOR, VIRIDESCENT, MILLELITH, HEART_OF_FORGE,
                            CELESTIAL_GIFT, SHIMENAWA, HERO_SCROLL, GLADIATOR,
                            EMPYREAN, BLIZZARD, GOLDEN_TROUPE)}

@@ -11,7 +11,7 @@ from ....data.artifacts import (BLIZZARD, EMPYREAN, GOLDEN_TROUPE,
 from ....data.artifacts_presets import (STANDART_SUBSTAT_FULL_HP_PRESET,
                                            stats_with_preset)
 from ....data.characters.escoffier import (ESCOFFIER_COMBO_DICT,
-                                          ESCOFFIER_KIT, ESCOFFIER_NAME)
+                                          ESCOFFIER_NAME)
 from ....data.characters.ganyu import (GANYU_COMBO_DICT, GANYU_EXTRA_E_TIME,
                                       GANYU_KIT, GANYU_NAME)
 from ....data.characters.ping import PING_COMBO_DICT, PING_KIT, PING_NAME
@@ -43,11 +43,16 @@ def _ganyu(escoffier_c: int = 0):
 
 
 def _ping():
-    sources = tag_first(PING_COMBO_DICT["eq"].sources,VODYA_LEAD_ELEM, 10)
+    # 10 стаков Lead Vocal на весь отряд: 5 Эскоффье + 5 Пине.
+    sources = tag_first(PING_COMBO_DICT["eq"].sources,VODYA_LEAD_ELEM, 5)
     return with_rotation(PING_KIT, sources=sources)
 
 def _escoffier():
-    return with_rotation(ESCOFFIER_KIT, sources=tag_first(ESCOFFIER_COMBO_DICT["e_no_q"].sources, VODYA_LEAD_ELEM, 10))
+    combo = ESCOFFIER_COMBO_DICT["e_no_q"]
+    return with_rotation(
+        combo,
+        sources=tag_first(combo.sources, VODYA_LEAD_ELEM, 5),
+    )
 
 def make_team(name: str = NAME, escoffier_c: int = 0) -> Team:
     ganyu = Build(
@@ -57,7 +62,7 @@ def make_team(name: str = NAME, escoffier_c: int = 0) -> Team:
             S.ATK_PCT: 0.466 * 3, "dmg_bonus.cryo": 0.466,
             S.CRIT_VALUE: 0.622}), time=GANYU_TIME)
     escoffier = Build(
-        character=ESCOFFIER_COMBO_DICT["e_no_q"], constellation=escoffier_c,
+        character=_escoffier(), constellation=escoffier_c,
         weapon=FAV_LANCE.at(5), artifacts=(GOLDEN_TROUPE,),
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.cryo": 0.466, S.CRIT_VALUE: 0.622}),
         time=ESCOFFIER_TIME)
@@ -67,7 +72,7 @@ def make_team(name: str = NAME, escoffier_c: int = 0) -> Team:
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466, S.CRIT_VALUE: 0.622}),
         time=PING_TIME)
     vodya = Build(
-        character=VODYA_COMBO_DICT["off_field"], constellation=0,
+        character=VODYA_COMBO_DICT["sc_off_field"], constellation=0,
         weapon=TTDS_CATALYSATOR.at(5), artifacts=(MILLELITH,),
         extra_stats=stats_with_preset({S.HP_PCT: 0.466 * 3},
                                              preset=STANDART_SUBSTAT_FULL_HP_PRESET),

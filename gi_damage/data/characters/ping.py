@@ -224,7 +224,7 @@ def _ping_sources(liyue3: bool):
             [occ(lake_plain, OFF, VV_HYDRO)]))
     sources.extend((
         elemental("Vista: Mountain Pavilion", "atk", VISTA_OFF_MV, "hydro",
-                  "burst", [occ(mountain, OFF, BANEWARD, VV_HYDRO)]),
+                  "burst", [occ(mountain, OFF, BANEWARD_OFF, VV_HYDRO)]),
         elemental("Vista: Arbored Zithersong", "atk", VISTA_SELF_MV, "hydro",
                   "burst", [occ(zither, OFF)]),
     ))

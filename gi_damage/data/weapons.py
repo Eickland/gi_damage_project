@@ -559,7 +559,19 @@ SERPENT_SPINE = Weapon(
     stats={S.CRIT_VALUE: 0.276*2},
     stats_by_refinement={
         1: {
-            "dmg_bonus.cryo": 0.3,
+            "dmg_bonus": 0.3,
+        },
+        2: {
+            "dmg_bonus": 0.35,
+        },
+        3: {
+            "dmg_bonus": 0.4,
+        },
+        4: {
+            "dmg_bonus": 0.45,
+        },
+        5: {
+            "dmg_bonus": 0.5,
         },
     },
     note="",

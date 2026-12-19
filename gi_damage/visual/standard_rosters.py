@@ -56,6 +56,7 @@ KEYS: Dict[str, Tuple[str, ...]] = {
     "Весна": ("vesna",), "Мидзуки": ("mizuki",), "Фарузан": ("faruzan",),
     "Водяница": ("vodya", "vodyanitsa"), "Валера": ("valera",), "Сахароза": ("sucrose",),
     "Диона": ("diona",), "Ци Ци": ("qiqi",), "Николь": ("nicole",), "Шилонен": ("xilonen",),
+    "Чун Юнь": ("chongyun",),
     "Цзы Бай": ("zibai",), "Линея": ("linnea",), "Колумбина": ("columbina",),
     "Иллуги": ("illuga",),
 }

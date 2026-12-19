@@ -58,7 +58,7 @@ def make_team(name: str = NAME) -> Team:
         extra_stats=stats_with_preset({S.ATK_PCT: 0.466, "dmg_bonus.hydro": 0.466, S.CRIT_VALUE: 0.622}),
         time=PING_TIME)
     vodya = Build(
-        character=VODYA_COMBO_DICT["off_field"], constellation=0,
+        character=VODYA_COMBO_DICT["sc_off_field"], constellation=0,
         weapon=TTDS_CATALYSATOR.at(5), artifacts=(MILLELITH,),
         extra_stats=stats_with_preset(
             {S.HP_PCT: 0.466 * 3},

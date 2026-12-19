@@ -13,6 +13,7 @@ from gi_damage.core.entities import Build
 from gi_damage.data.characters.escoffier import (ESCOFFIER_COMBO_DICT,
                                                   ESCOFFIER_KIT,
                                                   ESCOFFIER_NAME)
+from gi_damage.data.tags import VODYA_LEAD_ELEM
 from gi_damage.teams.ganyu.ganyu_escoffier_ping_vodya import builds as team_mod
 
 
@@ -48,6 +49,13 @@ class EscoffierTest(unittest.TestCase):
         result = team_mod.make_team().compute()
         self.assertGreater(result.dps, 0.0)
         self.assertEqual(len(result.characters), 4)
+
+    def test_vodya_tags_are_applied(self) -> None:
+        escoffier = team_mod.make_team().build(ESCOFFIER_NAME)
+        tagged = sum(o.count for s in escoffier.all_sources()
+                     for o in s.occurrences
+                     if VODYA_LEAD_ELEM in o.state)
+        self.assertEqual(tagged, 5.0)
 
 
 if __name__ == "__main__":

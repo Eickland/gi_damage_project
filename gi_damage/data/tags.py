@@ -188,6 +188,9 @@ HEAVEN_FALL_3 = "heaven_fall_3"
 #Фарузан: доп базовый урон от пассивки
 HURRICANE_GUARD = "hurricane_guard"
 
+#Чун Юнь: снижение сопротивления крио на 10% для команды после применения навыка (LAYERED_FROST)
+LAYERED_FROST = "layered_frost"
+
 #Сянь Юнь доп базовый урон к 8 атакам в падении
 XIANYUN_FLAT_PLUNGE_BUFF = "xianyun_flat_plunge_buff"
 __all__ = ["ON", "OFF", "INST", "DREAM", "FROSTGLOW",
@@ -200,4 +203,4 @@ __all__ = ["ON", "OFF", "INST", "DREAM", "FROSTGLOW",
            "CLEANSING","CLEANSING_OFF","BREAKTHROUGH","ENLIGHTENED",
            "ENLIGHTENED_RESONANCE","BANEWARD","BANEWARD_OFF","PLUNGE",
            "FROSTFLAKE","BLOOM","AIMED","C6","SHENHE_Q","SHENHE_QUILL",
-           "ESCOFFIER_C2","HEAVEN_FALL_1","HEAVEN_FALL_2","HEAVEN_FALL_3","XIANYUN_FLAT_PLUNGE_BUFF","HURRICANE_GUARD"]
+           "ESCOFFIER_C2","HEAVEN_FALL_1","HEAVEN_FALL_2","HEAVEN_FALL_3","XIANYUN_FLAT_PLUNGE_BUFF","HURRICANE_GUARD","LAYERED_FROST"]

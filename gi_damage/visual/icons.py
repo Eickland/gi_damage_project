@@ -71,6 +71,7 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Фишль": "fischl",
         "Сяо": "xiao",
         "Янь Фэй": "yanfei",
+        "Чун Юнь": "chongyun",
     },
     "weapons": {
         "Песнь странника": "wanderers_song",
@@ -164,7 +165,8 @@ ALIASES: Dict[str, Dict[str, str]] = {
         "Гладиатор":"glad",
         "Заблудший в метели":"blizzard_strayer",
         "Золотая труппа":"golden_troupe",
-        "Клятва долгой ночи":"long_night_oath"
+        "Клятва долгой ночи":"long_night_oath",
+        "Восходящие ветра":"rising_winds"
     },
 }
 

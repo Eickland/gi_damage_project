@@ -22,7 +22,7 @@ from ....data.tags import TTDS
 from ....data.weapons import (WANDERER_SONG, DEATHMATCH, FAV_BOW,
                              ARTEMISIA, TTDS_CATALYSATOR,CODEX_FAVONIUS)
 
-NAME = "C6R0 Янь Фэй, C0R0 Е Лань, C0R0 мадам Пин, C0R0 Цин Пин"
+NAME = "C6R0 Янь Фэй, C0R0 Е Лань, C0R0 мадам Пин, C6R0 Цин Пин"
 ROTATION = ("Цин Пин EQ /мадам Пин EQ /Е Лань EQ /Янь Фэй E N1C (N2C)6")
 
 PING_TIME = 2.1
