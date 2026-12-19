@@ -28,6 +28,29 @@ class ConstructorTest(unittest.TestCase):
         expected = base.compute().dps
         result = build_card(self.TEAM, {})
         self.assertAlmostEqual(result["card"]["dps"], expected, places=3)
+        self.assertAlmostEqual(result["summary"]["dps"], expected, places=3)
+
+    def test_summary_contains_regular_card_data(self) -> None:
+        result = build_card(self.TEAM, {})
+        summary = result["summary"]
+        card = result["card"]
+        self.assertEqual(summary["name"], card["name"])
+        self.assertEqual(summary["rotation"], card["rotation"])
+        self.assertAlmostEqual(summary["dpr"], card["dpr"], places=3)
+        self.assertEqual(len(summary["characters"]), 4)
+        self.assertEqual(len(summary["characters"]), len(card["characters"]))
+        for brief, full in zip(summary["characters"], card["characters"]):
+            self.assertEqual(brief["name"], full["name"])
+            self.assertEqual(brief["constellation"], full["constellation"])
+            self.assertEqual(brief["weapon"], full["weapon"])
+            self.assertEqual(brief["refinement"], full["refinement"])
+            self.assertEqual(brief["artifacts"], full["artifacts"])
+            self.assertAlmostEqual(brief["damage"], full["damage"], places=3)
+            self.assertAlmostEqual(brief["share"], full["share"], places=6)
+            self.assertGreater(brief["time"], 0.0)
+            self.assertTrue(brief["portrait"].startswith("data:image/"))
+        self.assertTrue(summary["top_sources"])
+        self.assertGreater(summary["top_sources"][0]["damage"], 0.0)
 
     def test_custom_selection(self) -> None:
         result = build_card(self.TEAM, {
@@ -39,6 +62,11 @@ class ConstructorTest(unittest.TestCase):
         self.assertEqual(mitya["weapon"], "Starsealed Edict")
         self.assertIn("Милеллит", mitya["artifacts"])
         self.assertGreater(mitya["substats"]["total"], 0)
+        brief = result["summary"]["characters"][0]
+        self.assertEqual(brief["name"], mitya["name"])
+        self.assertEqual(brief["constellation"], 2)
+        self.assertEqual(brief["weapon"], mitya["weapon"])
+        self.assertEqual(brief["artifacts"], mitya["artifacts"])
 
     def test_unknown_option_rejected(self) -> None:
         with self.assertRaises(ValueError):

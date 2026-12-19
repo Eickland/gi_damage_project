@@ -3,7 +3,9 @@
 Модуль используется HTTP-микросервисом ``scripts.constructor_server``:
 * ``catalog()`` — список уже посчитанных отрядов;
 * ``catalog_team(team_id)`` — доступные оружия/сеты/созвездия/пресеты;
-* ``build_card(team_id, selection)`` — собрать и посчитать выбранный вариант.
+* ``build_card(team_id, selection)`` — собрать и посчитать выбранный вариант;
+  возвращает краткую карточку (``summary``), подробную боевую (``card``) и
+  предупреждения (``warnings``).
 
 Композиция отряда фиксирована: меняются только созвездия, оружие, наборы
 артефактов и пресеты сабстатов. Для пересборки используются те же правила,
@@ -18,11 +20,12 @@ import threading
 from dataclasses import replace
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
-from ..core.engine import Team
+from ..core.engine import Team, TeamResult
 from ..data.artifacts_presets import ARTIFACT_PRESETS, PRESET_ORDER
 from ..teams import catalog
 from . import standard_rosters as SR
-from .combat_card import build_team_card, detect_substat_preset
+from .cards import top_sources
+from .combat_card import ELEMENT_RU, build_team_card, detect_substat_preset
 from .icons import IconStore
 
 # --------------------------------------------------------------------------- #
@@ -309,9 +312,68 @@ def _build_via_make_team(team_id: str, base: Team, resolved: Sequence[dict]) -> 
     return None
 
 
+def build_short_card(team: Team, result: TeamResult,
+                     store: Optional[IconStore] = None,
+                     name: Optional[str] = None) -> dict:
+    """Краткая карточка отряда по уже посчитанному результату.
+
+    Это те же данные, из которых ``cards.render_card`` собирает обычную
+    карточку: экипировка, урон и доля персонажей, время на поле, итоговые
+    DPS/DPR и крупнейшие источники урона. Иконки идут как data-URI, чтобы
+    Go-шаблон мог показать карточку без отдельного хранилища картинок.
+    """
+    store = store or IconStore()
+    dpr = result.dpr or 1.0
+    characters = []
+    for build in team.builds:
+        char_result = result.characters.get(build.name)
+        damage = char_result.total if char_result is not None else 0.0
+        weapon = build.weapon
+        artifacts = list(build.artifacts)
+        setup = result.setup.get(build.name)
+        characters.append({
+            "name": build.name,
+            "element": build.element,
+            "element_label": ELEMENT_RU.get(build.element, build.element),
+            "initials": build.name[:2],
+            "constellation": build.constellation,
+            "weapon": weapon.name if weapon is not None else "",
+            "refinement": weapon.refinement if weapon is not None else 0,
+            "weapon_icon": (
+                store.data_uri("weapons", weapon.name) or ""
+                if weapon is not None else ""
+            ),
+            "artifacts": [artifact.name for artifact in artifacts],
+            "artifact_icons": [
+                store.data_uri("artifacts", artifact.name) or ""
+                for artifact in artifacts
+            ],
+            "portrait": store.data_uri(
+                "characters", build.character.name) or "",
+            "damage": damage,
+            "share": damage / dpr if result.dpr else 0.0,
+            "time": setup.time if setup is not None else build.time,
+        })
+    return {
+        "name": name if name is not None else result.team_name,
+        "dps": result.dps,
+        "dpr": result.dpr,
+        "rotation_time": result.rotation_time,
+        "rotation": (
+            "" if "не знаю" in (result.rotation or "").lower()
+            else (result.rotation or "")
+        ),
+        "characters": characters,
+        "top_sources": [
+            {"name": source, "damage": damage}
+            for source, damage in top_sources(result)
+        ],
+    }
+
+
 def build_card(team_id: str, selection: Mapping[str, Mapping[str, str]],
                store: IconStore | None = None) -> dict:
-    """Собрать карточку по выбору. Возвращает {card, warnings}."""
+    """Собрать карточки по выбору. Возвращает {summary, card, warnings}."""
     base = base_team(team_id)
     catalog = catalog_team(team_id)
     resolved = _selection_for(base, catalog, selection)
@@ -349,9 +411,11 @@ def build_card(team_id: str, selection: Mapping[str, Mapping[str, str]],
 
     team = replace(team, name=base.name)
     result = team.compute()
-    card = build_team_card(team_id, team, store or IconStore(), result)
+    store = store or IconStore()
+    card = build_team_card(team_id, team, store, result)
     # В названии конструктора не должно оставаться старого оружия из
     # базового team_name — показываем только созвездия и имена.
     card["name"] = ", ".join(
         f"C{build.constellation} {build.name}" for build in team.builds)
-    return {"card": card, "warnings": warnings}
+    summary = build_short_card(team, result, store, card["name"])
+    return {"summary": summary, "card": card, "warnings": warnings}
