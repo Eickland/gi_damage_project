@@ -40,6 +40,7 @@ DD_FOLDERS: dict[str, str] = {
     "Сяо": "xiao",
     "Ху Тао": "hutao",
     "Цзы Бай": "zibai",
+    "Янь Фэй": "yanfei",
 }
 
 
@@ -495,6 +496,10 @@ CATALOG: tuple[TeamGroup, ...] = (
         TeamEntry('mizuki_vodya_odette_cmc', dd='Мидзуки', reports=True, cards=True),
     )),
     TeamGroup('Ли Юэ', LIYUE, (
+        TeamEntry('yanfei_yelan_mona_fischl', dd='Янь Фэй'),
+        TeamEntry('yanfei_ping_mona_fischl', dd='Янь Фэй'),
+        TeamEntry('yanfei_yelan_ping_zhongli', dd='Янь Фэй'),
+        TeamEntry('yanfei_yelan_ping_qingping', dd='Янь Фэй'),
         TeamEntry('ganyu_escoffier_ping_qingping', dd='Гань Юй'),
         TeamEntry('ganyu_escoffier_ping_vodya', dd='Гань Юй'),
         TeamEntry('ganyu_qingping_ping_vodya', dd='Гань Юй'),
@@ -514,6 +519,7 @@ CATALOG: tuple[TeamGroup, ...] = (
         TeamEntry('hutao_yelan_citlali_ping', dd='Ху Тао'),
         TeamEntry('hutao_yelan_citlali_xingqiu', dd='Ху Тао'),
         TeamEntry('hutao_yelan_mona_fischl', dd='Ху Тао'),
+        TeamEntry('hutao_ping_mona_fischl', dd='Ху Тао'),
         TeamEntry('hutao_yelan_xilonen_ping', dd='Ху Тао'),
         TeamEntry('hutao_yelan_xilonen_xingqiu', dd='Ху Тао'),
         TeamEntry('xiao_ping_qingping_faruzan', dd='Сяо', family='xiao_dd',

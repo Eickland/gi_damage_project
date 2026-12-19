@@ -21,7 +21,7 @@ WANDERER_SONG = Weapon(
         5: {
             S.ATK_PCT: 0.20,
             S.BASE_EM: 80.0,
-            "dmg_bonus.anemo": 0.16,
+            "dmg_bonus": 0.16,
         },
     },
     note="Усредненный бонус за 6 ротаций",

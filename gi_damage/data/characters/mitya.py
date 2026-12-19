@@ -65,7 +65,7 @@ GRADIENT_DETONATION_SC_EM = 4.032    # Имплозия превращения �
 C4_EM = 3.00                         # C4: 300% МС за каждые 5 поглощённых маяков
 
 MAX_BEACONS = {0: 4, 1: 5}           # максимум маяков: без C1 / с C1
-A1_EM_PER_BEACON = 30.0              # Baseline Stress Test: +30 МС отряду за маяк
+A1_EM_PER_BEACON = 20.0              # Baseline Stress Test: +30 МС отряду за маяк (-10 МС в качесте штрафа за немгновенное настакивания бонуса)
 A4_CRIT_RATE = 0.05 * 4              # Explosive Reagent: +5% КШ × 4 стака
 A3_BASE_INC_PER_EM = 0.00028         # Stellar Jubilee: +0.028% Base SC DMG за 1 МС
 A3_BASE_INC_CAP = 0.14               # … максимум 14%

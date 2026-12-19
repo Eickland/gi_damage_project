@@ -79,10 +79,8 @@ XIAO_KIT = Character(
         ),
         2: Constellation(
             name="Annihilation Eon: Blossom of Kaleidos",number=2,
-            buffs=(Buff(S.CRIT_DMG, 0.70, target=SELF, requires=(ON,),
-                        source="Dissolution Eon: Heaven Fall +15%"),
-                    Buff(S.CRIT_VALUE, 0.70, target=SELF, requires=(ON,),
-                        source="Dissolution Eon: Heaven Fall +15% (CV)"),
+            buffs=(Buff(S.CRIT_DMG, 0.70, target=SELF, requires=(ON,),),
+                    Buff(S.CRIT_VALUE, 0.70, target=SELF, requires=(ON,),),
                         ),
         ),
         3: Constellation(

@@ -555,15 +555,16 @@ HUTAO_COMBO_DICT = {
         sources=(
             elemental("N1", "atk", NA_MV[1] * NA_LIYUE_MULT, "pyro", "normal",
                       [occ(2, ON, PARAMITA, amplifying=VAPORIZE_PYRO),
-                       occ(10, ON, PARAMITA, BANEWARD, TTDS),]),
+                       occ(8, ON, PARAMITA, BANEWARD, TTDS),
+                       occ(2, ON, PARAMITA,),]),
             elemental("N2", "atk", NA_MV[2] * NA_LIYUE_MULT, "pyro", "normal",
-                      [occ(3, ON, PARAMITA, TTDS, amplifying=VAPORIZE_PYRO),
-                       occ(9, ON, PARAMITA),]),
+                      [occ(2, ON, PARAMITA, TTDS, amplifying=VAPORIZE_PYRO),
+                       occ(10, ON, PARAMITA),]),
             elemental("Заряженная атака (Очищение)", "atk",
                       CHARGED_MV * CA_LIYUE_MULT, "pyro", "charged",
-                      [occ(7, ON, PARAMITA, CLEANSING, TTDS,
+                      [occ(6, ON, PARAMITA, CLEANSING, TTDS,
                            amplifying=VAPORIZE_PYRO),
-                        occ(2, ON, PARAMITA,),],
+                        occ(3, ON, PARAMITA,),],
                       extra_tags=(CLEANSING,)),
             elemental("Кровавый цветок", "atk", BLOOD_BLOSSOM_MV, "pyro",
                       "skill",
@@ -630,6 +631,18 @@ HUTAO_ROTATIONS: dict[str, HutaoRotation] = {
             tags=(),
             rotation=(
                 "Е Лань E Q N2 / Фишль E/Q / Мона E Q N1 / "
+                "Ху Тао E 3(N2W N2C) 6(N2CD)"
+            ),
+        ),
+    )),
+
+    "ping_mona_fischl": HutaoRotation(phases=(
+        HutaoRotationPhase(
+            name="Единая ротация",
+            combo="n2w_n2c_less_vape",
+            tags=(),
+            rotation=(
+                "Мадам Пин E Q / Фишль E/Q / Мона E Q N1 / "
                 "Ху Тао E 3(N2W N2C) 6(N2CD)"
             ),
         ),
@@ -888,14 +901,17 @@ HUTAO_ROTATIONS: dict[str, HutaoRotation] = {
 HUTAO_ROTATION_TIMES: dict[str, tuple[dict[str, float], ...]] = {
     "xianyun_yelan_ping": (
         {"Ху Тао": 10.6, "Сянь Юнь": 3.0, "Е Лань": 2.9,
-         "Мадам Пин": 2.5},
+         "Мадам Пин": 2.1},
     ),
     "yelan_mona_fischl": (
         {"Ху Тао": 12.0, "Е Лань": 2.9, "Мона": 2.87, "Фишль": 1.2},
     ),
+    "ping_mona_fischl": (
+        {"Ху Тао": 12.0, "Мадам Пин": 2.1, "Мона": 2.87, "Фишль": 1.2},
+    ),
 
     "pingmo_qing_n2w_n2c": (
-        {"Ху Тао": 12.0, "Е Лань": 2.9, "Мадам Пин": 2.5, "Цин Пин": 1.6},
+        {"Ху Тао": 12.0, "Е Лань": 2.9, "Мадам Пин": 2.1, "Цин Пин": 1.6},
     ),
 
     "xingqiu_zhongli_yelan": (
@@ -923,15 +939,15 @@ HUTAO_ROTATION_TIMES: dict[str, tuple[dict[str, float], ...]] = {
          "Николь": 2.7},
     ),
     "qingping_xingqiu": (
-        {"Ху Тао": 13.1, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+        {"Ху Тао": 13.1, "Мадам Пин": 2.1, "Цин Пин": 1.6,
          "Син Цю": 4.0},
-        {"Ху Тао": 11.7, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+        {"Ху Тао": 11.7, "Мадам Пин": 2.1, "Цин Пин": 1.6,
          "Син Цю": 4.0},
     ),
     "qingping_yelan": (
-        {"Ху Тао": 13.1, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+        {"Ху Тао": 13.1, "Мадам Пин": 2.1, "Цин Пин": 1.6,
          "Е Лань": 3.6},
-        {"Ху Тао": 11.7, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+        {"Ху Тао": 11.7, "Мадам Пин": 2.1, "Цин Пин": 1.6,
          "Е Лань": 3.6},
     ),
     "nicole_sucrose_xingqiu": (
@@ -968,7 +984,7 @@ HUTAO_ROTATION_TIMES: dict[str, tuple[dict[str, float], ...]] = {
          "Син Цю": 3.2},
     ),
     "qingping_xingqiu_less_vape": (
-        {"Ху Тао": 12.0, "Мадам Пин": 2.5, "Цин Пин": 1.6,
+        {"Ху Тао": 12.0, "Мадам Пин": 2.1, "Цин Пин": 1.6,
          "Син Цю": 4.0},
     ),
 }
@@ -982,6 +998,7 @@ HUTAO_TEAM_ROTATIONS: dict[str, str] = {
     "xianyun_yelan_ping": "xianyun_yelan_ping",
     # Исключение: Yelan+Mona остаётся на обычном n2w_n2c.
     "yelan_mona_fischl": "yelan_mona_fischl",
+    "ping_mona_fischl": "ping_mona_fischl",
     "xingqiu_zhongli_yelan": "xingqiu_zhongli_yelan_n2w_n2c",
     "xingqiu_zhongli_yelan_less_vape": "xingqiu_zhongli_yelan_less_vape",
     "yelan_citlali_xingqiu": "yelan_citlali_xingqiu_n2w_n2c",
