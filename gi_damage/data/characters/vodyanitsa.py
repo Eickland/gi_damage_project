@@ -154,10 +154,10 @@ VODYA_COMBO_DICT = {
     "off_field": with_rotation(
         VODYANITSA_KIT,
         sources=(
-            elemental("Использование навыка", "hp", 0.589, "hydro", "skill", [
+            elemental("Использование навыка", "hp", 0.0589, "hydro", "skill", [
                 occ(1, ON),
             ]),
-            elemental("Навык, Horn of Spring", "hp", 0.589, "hydro", "skill", [
+            elemental("Навык, Horn of Spring", "hp", 0.0589, "hydro", "skill", [
                 occ(5, OFF),
             ]),
         ),
@@ -166,10 +166,10 @@ VODYA_COMBO_DICT = {
     "sc_off_field": with_rotation(
         VODYANITSA_KIT,
         sources=(
-            elemental("Использование навыка", "hp", 0.589, "hydro", "skill", [
+            elemental("Использование навыка", "hp", 0.0589, "hydro", "skill", [
                 occ(1, ON),
             ]),
-            elemental("Навык, Horn of Spring", "hp", 0.589, "hydro", "skill", [
+            elemental("Навык, Horn of Spring", "hp", 0.0589, "hydro", "skill", [
                 occ(5, OFF),
             ]),
         ),

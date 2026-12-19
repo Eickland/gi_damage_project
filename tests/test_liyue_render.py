@@ -8,7 +8,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.liyue.render_liyue_teams import discover_liyue_teams
+from scripts.liyue.render_liyue_teams import (
+    dedupe_data_icons,
+    discover_liyue_teams,
+)
 from scripts.liyue.teams import discover_liyue_folders
 
 
@@ -31,6 +34,27 @@ class LiyueDiscoveryTest(unittest.TestCase):
         folders = discover_liyue_folders()
         self.assertIn("hutao_nicole_sucrose_xingqiu", folders)
         self.assertNotIn("cryo_mc_qiqi_danika_odette", folders)
+
+    def test_dedupe_data_icons_keeps_each_uri_once(self) -> None:
+        first = "data:image/png;base64,AAAA"
+        second = "data:image/png;base64,BBBB"
+        page = (
+            '<html><head><style>existing</style></head><body>'
+            f'<img class="pic" src="{first}" alt="Иконка" title="Иконка">'
+            f'<img class="pic" src="{first}" alt="Иконка" title="Иконка">'
+            f'<img class="pic" src="{second}" alt="Другая" title="Другая">'
+            '<img class="pic" src="/static/external.png" alt="Внешняя">'
+            '</body></html>'
+        )
+        result = dedupe_data_icons(page)
+        self.assertEqual(result.count(first), 1)
+        self.assertEqual(result.count(second), 1)
+        self.assertEqual(result.count('class="pic card-icon card-icon-'), 3)
+        self.assertIn('aria-label="Иконка"', result)
+        self.assertIn('aria-label="Другая"', result)
+        self.assertIn('src="/static/external.png"', result)
+        self.assertIn("background-image:url(", result)
+        self.assertEqual(dedupe_data_icons(result), result)
 
 
 if __name__ == "__main__":

@@ -12,8 +12,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import importlib
+import re
 import sys
 from pathlib import Path
 from typing import List, Sequence, Tuple
@@ -32,6 +34,61 @@ from scripts.liyue.teams import discover_liyue_folders
 
 DEFAULT_OUT = LIYUE_DIR / "liyue_teams.html"
 DEFAULT_TITLE = "Отряды Ли Юэ"
+
+_IMG_TAG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+_DATA_SRC = re.compile(r'\bsrc="(data:image/[^"]+)"')
+_CLASS_ATTR = re.compile(r'\bclass="([^"]*)"')
+_ALT_ATTR = re.compile(r'\balt="([^"]*)"')
+_TITLE_ATTR = re.compile(r'\btitle="([^"]*)"')
+
+
+def dedupe_data_icons(page: str) -> str:
+    """Заменить повторяющиеся data-URI иконки на CSS-классы.
+
+    ``render_page`` вставляет полный base64 в каждый ``<img>``, поэтому одна
+    и та же иконка дублируется для каждого появления в отрядах. Здесь HTML
+    остаётся, но ``<img src="data:...">`` становится ``<span>`` с классом,
+    а сам data-URI один раз попадает в ``<style>`` как ``background-image``.
+    """
+    sprites: dict[str, str] = {}
+
+    def replace(match: re.Match[str]) -> str:
+        tag = match.group(0)
+        src = _DATA_SRC.search(tag)
+        if src is None:
+            return tag
+        uri = src.group(1)
+        digest = hashlib.sha256(uri.encode("ascii")).hexdigest()[:12]
+        sprite = "card-icon-" + digest
+        sprites.setdefault(sprite, uri)
+        cls = _CLASS_ATTR.search(tag)
+        alt = _ALT_ATTR.search(tag)
+        title = _TITLE_ATTR.search(tag)
+        classes = (f"{cls.group(1)} " if cls else "") + f"card-icon {sprite}"
+        label = alt.group(1) if alt else (title.group(1) if title else "")
+        title_attr = f' title="{title.group(1)}"' if title else ""
+        return (
+            f'<span class="{classes}" role="img" aria-label="{label}"'
+            f'{title_attr}></span>'
+        )
+
+    result = _IMG_TAG.sub(replace, page)
+    if not sprites:
+        return page
+    rules = [
+        ".card-icon{background-position:center;background-size:cover;"
+        "background-repeat:no-repeat}"
+    ]
+    rules.extend(
+        f'.{sprite}{{background-image:url("{uri}")}}'
+        for sprite, uri in sprites.items()
+    )
+    style = "<style>" + "".join(rules) + "</style>"
+    if "</head>" in result:
+        result = result.replace("</head>", style + "</head>", 1)
+    else:
+        result = style + result
+    return result
 
 
 def discover_liyue_teams() -> List[Tuple[Team, List[str]]]:
@@ -123,6 +180,7 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     page = render_page(results, title=args.title, columns=args.columns,
                        store=store)
+    page = dedupe_data_icons(page)
     summary = summary_html(results)
     marker = '<div class="grid"'
     if marker in page:
