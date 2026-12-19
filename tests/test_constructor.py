@@ -9,6 +9,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gi_damage.visual.constructor import base_team, build_card, catalog_team
+from gi_damage.visual.cards import render_card
+from gi_damage.visual.icons import IconStore
 
 
 class ConstructorTest(unittest.TestCase):
@@ -28,29 +30,19 @@ class ConstructorTest(unittest.TestCase):
         expected = base.compute().dps
         result = build_card(self.TEAM, {})
         self.assertAlmostEqual(result["card"]["dps"], expected, places=3)
-        self.assertAlmostEqual(result["summary"]["dps"], expected, places=3)
+        self.assertIn("summary_html", result)
+        self.assertIn("summary_css", result)
 
-    def test_summary_contains_regular_card_data(self) -> None:
+    def test_summary_html_is_exact_render_card_output(self) -> None:
+        expected = render_card(base_team(self.TEAM).compute(), IconStore())
         result = build_card(self.TEAM, {})
-        summary = result["summary"]
-        card = result["card"]
-        self.assertEqual(summary["name"], card["name"])
-        self.assertEqual(summary["rotation"], card["rotation"])
-        self.assertAlmostEqual(summary["dpr"], card["dpr"], places=3)
-        self.assertEqual(len(summary["characters"]), 4)
-        self.assertEqual(len(summary["characters"]), len(card["characters"]))
-        for brief, full in zip(summary["characters"], card["characters"]):
-            self.assertEqual(brief["name"], full["name"])
-            self.assertEqual(brief["constellation"], full["constellation"])
-            self.assertEqual(brief["weapon"], full["weapon"])
-            self.assertEqual(brief["refinement"], full["refinement"])
-            self.assertEqual(brief["artifacts"], full["artifacts"])
-            self.assertAlmostEqual(brief["damage"], full["damage"], places=3)
-            self.assertAlmostEqual(brief["share"], full["share"], places=6)
-            self.assertGreater(brief["time"], 0.0)
-            self.assertTrue(brief["portrait"].startswith("data:image/"))
-        self.assertTrue(summary["top_sources"])
-        self.assertGreater(summary["top_sources"][0]["damage"], 0.0)
+        self.assertEqual(result["summary_html"], expected)
+        css = result["summary_css"]
+        self.assertIn(".constructor-summary .card", css)
+        self.assertIn(".constructor-summary .body", css)
+        self.assertIn(".constructor-summary .info", css)
+        self.assertNotIn("\nbody{", css)
+        self.assertIn("@media", css)
 
     def test_custom_selection(self) -> None:
         result = build_card(self.TEAM, {
@@ -62,11 +54,7 @@ class ConstructorTest(unittest.TestCase):
         self.assertEqual(mitya["weapon"], "Starsealed Edict")
         self.assertIn("Милеллит", mitya["artifacts"])
         self.assertGreater(mitya["substats"]["total"], 0)
-        brief = result["summary"]["characters"][0]
-        self.assertEqual(brief["name"], mitya["name"])
-        self.assertEqual(brief["constellation"], 2)
-        self.assertEqual(brief["weapon"], mitya["weapon"])
-        self.assertEqual(brief["artifacts"], mitya["artifacts"])
+        self.assertIn("Starsealed Edict", result["summary_html"])
 
     def test_unknown_option_rejected(self) -> None:
         with self.assertRaises(ValueError):

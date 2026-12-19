@@ -8,10 +8,12 @@
     GET  /health          — живость и число отрядов;
     GET  /catalog         — список отрядов;
     GET  /catalog?team=ID — опции выбранного отряда;
-    POST /card            — {team, characters:{...}} -> {summary, card, warnings}.
+    POST /card            — {team, characters:{...}} ->
+                            {summary_html, summary_css, card, warnings}.
 
-Сервер не отдаёт HTML: Go-сервер gi_web получает JSON краткой и подробной
-карточек и рендерит их своими шаблонами.
+Сервер не отдаёт готовую страницу: Go-сервер gi_web получает HTML/CSS
+обычной карточки (``gi_damage.visual.cards.render_card``) и JSON подробной
+боевой карточки.
 """
 
 from __future__ import annotations

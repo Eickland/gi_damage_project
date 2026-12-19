@@ -4,7 +4,8 @@
 * ``catalog()`` — список уже посчитанных отрядов;
 * ``catalog_team(team_id)`` — доступные оружия/сеты/созвездия/пресеты;
 * ``build_card(team_id, selection)`` — собрать и посчитать выбранный вариант;
-  возвращает краткую карточку (``summary``), подробную боевую (``card``) и
+  возвращает HTML/CSS обычной карточки (``summary_html``/``summary_css``,
+  через ``cards.render_card``), подробную боевую (``card``) и
   предупреждения (``warnings``).
 
 Композиция отряда фиксирована: меняются только созвездия, оружие, наборы
@@ -20,12 +21,12 @@ import threading
 from dataclasses import replace
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
-from ..core.engine import Team, TeamResult
+from ..core.engine import Team
 from ..data.artifacts_presets import ARTIFACT_PRESETS, PRESET_ORDER
 from ..teams import catalog
 from . import standard_rosters as SR
-from .cards import top_sources
-from .combat_card import ELEMENT_RU, build_team_card, detect_substat_preset
+from .cards import CSS as CARD_CSS, render_card
+from .combat_card import build_team_card, detect_substat_preset
 from .icons import IconStore
 
 # --------------------------------------------------------------------------- #
@@ -312,68 +313,100 @@ def _build_via_make_team(team_id: str, base: Team, resolved: Sequence[dict]) -> 
     return None
 
 
-def build_short_card(team: Team, result: TeamResult,
-                     store: Optional[IconStore] = None,
-                     name: Optional[str] = None) -> dict:
-    """Краткая карточка отряда по уже посчитанному результату.
+def _scope_card_css(css: str, scope: str) -> str:
+    """Ограничить селекторы ``cards.CSS`` одной обёрткой.
 
-    Это те же данные, из которых ``cards.render_card`` собирает обычную
-    карточку: экипировка, урон и доля персонажей, время на поле, итоговые
-    DPS/DPR и крупнейшие источники урона. Иконки идут как data-URI, чтобы
-    Go-шаблон мог показать карточку без отдельного хранилища картинок.
+    ``render_card`` рассчитан на самостоятельную страницу, поэтому его CSS
+    задаёт переменные ``:root`` и стили ``html, body``. Для встраивания в
+    страницу конструктора переносим эти правила на обёртку карточки, а
+    остальные селекторы делаем её потомками.
     """
-    store = store or IconStore()
-    dpr = result.dpr or 1.0
-    characters = []
-    for build in team.builds:
-        char_result = result.characters.get(build.name)
-        damage = char_result.total if char_result is not None else 0.0
-        weapon = build.weapon
-        artifacts = list(build.artifacts)
-        setup = result.setup.get(build.name)
-        characters.append({
-            "name": build.name,
-            "element": build.element,
-            "element_label": ELEMENT_RU.get(build.element, build.element),
-            "initials": build.name[:2],
-            "constellation": build.constellation,
-            "weapon": weapon.name if weapon is not None else "",
-            "refinement": weapon.refinement if weapon is not None else 0,
-            "weapon_icon": (
-                store.data_uri("weapons", weapon.name) or ""
-                if weapon is not None else ""
-            ),
-            "artifacts": [artifact.name for artifact in artifacts],
-            "artifact_icons": [
-                store.data_uri("artifacts", artifact.name) or ""
-                for artifact in artifacts
-            ],
-            "portrait": store.data_uri(
-                "characters", build.character.name) or "",
-            "damage": damage,
-            "share": damage / dpr if result.dpr else 0.0,
-            "time": setup.time if setup is not None else build.time,
-        })
-    return {
-        "name": name if name is not None else result.team_name,
-        "dps": result.dps,
-        "dpr": result.dpr,
-        "rotation_time": result.rotation_time,
-        "rotation": (
-            "" if "не знаю" in (result.rotation or "").lower()
-            else (result.rotation or "")
-        ),
-        "characters": characters,
-        "top_sources": [
-            {"name": source, "damage": damage}
-            for source, damage in top_sources(result)
-        ],
-    }
+    out: List[str] = []
+    i = 0
+    n = len(css)
+    while i < n:
+        if css.startswith("/*", i):
+            end = css.find("*/", i + 2)
+            if end < 0:
+                out.append(css[i:])
+                break
+            out.append(css[i:end + 2])
+            i = end + 2
+            continue
+        if css[i].isspace():
+            out.append(css[i])
+            i += 1
+            continue
+        j = i
+        while j < n:
+            if css.startswith("/*", j):
+                end = css.find("*/", j + 2)
+                j = n if end < 0 else end + 2
+                continue
+            if css[j] in "{;}":
+                break
+            j += 1
+        if j >= n:
+            out.append(css[i:])
+            break
+        if css[j] != "{":
+            out.append(css[i:j + 1])
+            i = j + 1
+            continue
+        prelude = css[i:j].strip()
+        depth = 1
+        k = j + 1
+        while k < n and depth:
+            if css.startswith("/*", k):
+                end = css.find("*/", k + 2)
+                k = n if end < 0 else end + 2
+                continue
+            if css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+            if depth == 0:
+                break
+            k += 1
+        inner = css[j + 1:k]
+        if prelude.startswith(("@media", "@supports", "@layer")):
+            out.append(prelude + "{" + _scope_card_css(inner, scope) + "}")
+        elif prelude.startswith("@"):
+            out.append(css[i:k + 1])
+        else:
+            selectors = []
+            for raw in prelude.split(","):
+                selector = raw.strip()
+                if not selector:
+                    continue
+                if selector in (":root", "html", "body"):
+                    scoped = scope
+                elif selector == "*":
+                    scoped = scope + " *"
+                else:
+                    scoped = scope + " " + selector
+                if scoped not in selectors:
+                    selectors.append(scoped)
+            out.append(", ".join(selectors) + "{" + inner + "}")
+        i = k + 1
+    return "".join(out)
+
+
+_CARD_CSS_CACHE: Optional[str] = None
+
+
+def _constructor_card_css() -> str:
+    global _CARD_CSS_CACHE
+    if _CARD_CSS_CACHE is None:
+        _CARD_CSS_CACHE = _scope_card_css(
+            CARD_CSS, ".constructor-summary")
+    return _CARD_CSS_CACHE
 
 
 def build_card(team_id: str, selection: Mapping[str, Mapping[str, str]],
                store: IconStore | None = None) -> dict:
-    """Собрать карточки по выбору. Возвращает {summary, card, warnings}."""
+    """Собрать карточки по выбору. Возвращает HTML/CSS обычной карточки,
+    подробную боевую карточку и предупреждения."""
     base = base_team(team_id)
     catalog = catalog_team(team_id)
     resolved = _selection_for(base, catalog, selection)
@@ -417,5 +450,9 @@ def build_card(team_id: str, selection: Mapping[str, Mapping[str, str]],
     # базового team_name — показываем только созвездия и имена.
     card["name"] = ", ".join(
         f"C{build.constellation} {build.name}" for build in team.builds)
-    summary = build_short_card(team, result, store, card["name"])
-    return {"summary": summary, "card": card, "warnings": warnings}
+    return {
+        "summary_html": render_card(result, store),
+        "summary_css": _constructor_card_css(),
+        "card": card,
+        "warnings": warnings,
+    }
